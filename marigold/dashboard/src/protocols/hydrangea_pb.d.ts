@@ -1,5 +1,6 @@
 import * as jspb from 'google-protobuf'
 
+import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty_pb'; // proto import: "google/protobuf/empty.proto"
 
 
 export class Task extends jspb.Message {
@@ -40,6 +41,32 @@ export namespace Task {
     summary: string;
     version: string;
     script: string;
+    argsList: Array<string>;
+  };
+}
+
+export class JobPushRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: JobPushRequest.AsObject);
+  getName(): string;
+  setName(value: string): JobPushRequest;
+
+  getArgsList(): Array<string>;
+  setArgsList(value: Array<string>): JobPushRequest;
+  clearArgsList(): JobPushRequest;
+  addArgs(value: string, index?: number): JobPushRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): JobPushRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: JobPushRequest): JobPushRequest.AsObject;
+  static serializeBinaryToWriter(message: JobPushRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): JobPushRequest;
+  static deserializeBinaryFromReader(message: JobPushRequest, reader: jspb.BinaryReader): JobPushRequest;
+}
+
+export namespace JobPushRequest {
+  export type AsObject = {
+    name: string;
     argsList: Array<string>;
   };
 }

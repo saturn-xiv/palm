@@ -22,9 +22,10 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n#hydrangea/protocols/hydrangea.proto\x12\x11palm.hydrangea.v1\"`\n\x04Task\x12\n\n\x02sn\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x0f\n\x07summary\x18\x03 \x01(\t\x12\x0f\n\x07version\x18\x04 \x01(\t\x12\x0e\n\x06script\x18\x0b \x01(\t\x12\x0c\n\x04\x61rgs\x18\x0c \x03(\t2\x0e\n\x0cStashServiceBh\n/com.github.saturn_xiv.palm.plugins.hydrangea.v1B\x0eHydrangeaProtoP\x01Z\x05./;v2\xaa\x02\x1bPalm.Plugins.Hydrangea.Grpcb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n#hydrangea/protocols/hydrangea.proto\x12\x11palm.hydrangea.v1\x1a\x1bgoogle/protobuf/empty.proto\"`\n\x04Task\x12\n\n\x02sn\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x0f\n\x07summary\x18\x03 \x01(\t\x12\x0f\n\x07version\x18\x04 \x01(\t\x12\x0e\n\x06script\x18\x0b \x01(\t\x12\x0c\n\x04\x61rgs\x18\x0c \x03(\t\",\n\x0eJobPushRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0c\n\x04\x61rgs\x18\x02 \x03(\t2\x0e\n\x0cStashService2Q\n\nJobService\x12\x43\n\x04push\x12!.palm.hydrangea.v1.JobPushRequest\x1a\x16.google.protobuf.Empty\"\x00\x42h\n/com.github.saturn_xiv.palm.plugins.hydrangea.v1B\x0eHydrangeaProtoP\x01Z\x05./;v2\xaa\x02\x1bPalm.Plugins.Hydrangea.Grpcb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -32,8 +33,12 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'hydrangea.protocols.hydrang
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n/com.github.saturn_xiv.palm.plugins.hydrangea.v1B\016HydrangeaProtoP\001Z\005./;v2\252\002\033Palm.Plugins.Hydrangea.Grpc'
-  _globals['_TASK']._serialized_start=58
-  _globals['_TASK']._serialized_end=154
-  _globals['_STASHSERVICE']._serialized_start=156
-  _globals['_STASHSERVICE']._serialized_end=170
+  _globals['_TASK']._serialized_start=87
+  _globals['_TASK']._serialized_end=183
+  _globals['_JOBPUSHREQUEST']._serialized_start=185
+  _globals['_JOBPUSHREQUEST']._serialized_end=229
+  _globals['_STASHSERVICE']._serialized_start=231
+  _globals['_STASHSERVICE']._serialized_end=245
+  _globals['_JOBSERVICE']._serialized_start=247
+  _globals['_JOBSERVICE']._serialized_end=328
 # @@protoc_insertion_point(module_scope)

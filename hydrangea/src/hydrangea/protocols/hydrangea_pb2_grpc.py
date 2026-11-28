@@ -3,6 +3,8 @@
 import grpc
 import warnings
 
+from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
+from hydrangea.protocols import hydrangea_pb2 as hydrangea_dot_protocols_dot_hydrangea__pb2
 
 GRPC_GENERATED_VERSION = '1.85.3'
 GRPC_VERSION = grpc.__version__
@@ -51,3 +53,75 @@ def add_StashServiceServicer_to_server(servicer, server):
  # This class is part of an EXPERIMENTAL API.
 class StashService:
     """Missing associated documentation comment in .proto file."""
+
+
+class JobServiceStub:
+    """Missing associated documentation comment in .proto file."""
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.push = channel.unary_unary(
+                '/palm.hydrangea.v1.JobService/push',
+                request_serializer=hydrangea_dot_protocols_dot_hydrangea__pb2.JobPushRequest.SerializeToString,
+                response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                _registered_method=True)
+
+
+class JobServiceServicer:
+    """Missing associated documentation comment in .proto file."""
+
+    def push(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_JobServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'push': grpc.unary_unary_rpc_method_handler(
+                    servicer.push,
+                    request_deserializer=hydrangea_dot_protocols_dot_hydrangea__pb2.JobPushRequest.FromString,
+                    response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'palm.hydrangea.v1.JobService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('palm.hydrangea.v1.JobService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class JobService:
+    """Missing associated documentation comment in .proto file."""
+
+    @staticmethod
+    def push(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/palm.hydrangea.v1.JobService/push',
+            hydrangea_dot_protocols_dot_hydrangea__pb2.JobPushRequest.SerializeToString,
+            google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

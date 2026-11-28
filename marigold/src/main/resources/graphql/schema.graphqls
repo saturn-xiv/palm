@@ -27,8 +27,8 @@ type Query {
 type Mutation {
   setLocale(lang: String!, string: String!, message: String!): Succeed!
 
-  signUpByEmail(request: SignUpByEmailRequest!): Succeed!
-  signInByEmail(email: String!, password: String!): SignInResponse!
+  signUpByEmail(request: UserSignUpByEmailRequest!): Succeed!
+  signInByEmail(email: String!, password: String!): UserSignInResponse!
   confirmForEmailUser(email: String!): Succeed!
   confirmEmailUserByToken(token: String!): Succeed!
   unlockForEmailUser(email: String!): Succeed!
@@ -37,20 +37,20 @@ type Mutation {
   resetPasswordForEmailUser(token: String!, password: String!): Succeed!
   signInByWechatOauth2(
     client: String!
-    request: SignInByWechatOauth2Request!
-  ): SignInResponse!
+    request: UserSignInByWechatOauth2Request!
+  ): UserSignInResponse!
   signInByWechatMiniProgram(
     client: String!
-    request: SignInByWechatMiniProgramRequest!
-  ): SignInResponse!
+    request: UserSignInByWechatMiniProgramRequest!
+  ): UserSignInResponse!
   setInfoForWechatMiniProgramUser(
     nickname: String!
     avatarUrl: String!
   ): Succeed!
   signInByGoogleOauth2(
     client: String!
-    request: SignInByGoogleOauth2Request!
-  ): SignInResponse!
+    request: UserSignInByGoogleOauth2Request!
+  ): UserSignInResponse!
   revokeGoogleOauth2: Succeed!
 }
 
@@ -88,7 +88,7 @@ type CountryDialCode {
   region: String!
 }
 
-input SignUpByEmailRequest {
+input UserSignUpByEmailRequest {
   name: String!
   email: String!
   password: String!
@@ -96,20 +96,20 @@ input SignUpByEmailRequest {
   timezone: String!
 }
 
-input SignInByWechatOauth2Request {
+input UserSignInByWechatOauth2Request {
   code: String!
   state: String!
   lang: String!
   timezone: String!
 }
 
-input SignInByWechatMiniProgramRequest {
+input UserSignInByWechatMiniProgramRequest {
   code: String!
   lang: String!
   timezone: String!
 }
 
-input SignInByGoogleOauth2Request {
+input UserSignInByGoogleOauth2Request {
   code: String!
   redirectUri: String!
   state: String!
@@ -117,7 +117,7 @@ input SignInByGoogleOauth2Request {
   timezone: String!
 }
 
-type SignInResponse {
+type UserSignInResponse {
   token: String!
   page: PageLayout!
   user: CurrentUser!

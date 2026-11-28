@@ -1,11 +1,14 @@
+import { useState } from "react";
 import Button from "@mui/material/Button";
 import FormLabel from "@mui/material/FormLabel";
 import FormControl from "@mui/material/FormControl";
 import TextField from "@mui/material/TextField";
 import Box from "@mui/material/Box";
+import Alert from "@mui/material/Alert";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { FormattedMessage, useIntl } from "react-intl";
+import dayjs from "dayjs";
 
 import {
   EMAIL_PLACEHOLDER,
@@ -13,20 +16,37 @@ import {
   SignUpByEmailFormSchema,
   type SignUpByEmailFormData,
 } from "../../../../api/portal";
+import { get as get_locale } from "../../../../locales";
+import { sign_up } from "../../../../api/portal/user/by-email";
+import { ROOT_SERVER_ERROR } from "../..";
 
 const Widget = () => {
+  const [succeed, setSucceed] = useState<boolean>(false);
   const intl = useIntl();
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm<SignUpByEmailFormData>({
     resolver: zodResolver(SignUpByEmailFormSchema),
   });
 
-  const onSubmit = (data: SignUpByEmailFormData) => {
-    // TODO
-    console.log(data);
+  const onSubmit = async (data: SignUpByEmailFormData) => {
+    try {
+      await sign_up(
+        data.name,
+        data.email,
+        data.password,
+        get_locale(),
+        dayjs.tz.guess(),
+      );
+      setSucceed(true);
+    } catch (e) {
+      if (e instanceof Error) {
+        setError(ROOT_SERVER_ERROR, { message: e.message });
+      }
+    }
   };
 
   return (
@@ -36,6 +56,14 @@ const Widget = () => {
       noValidate
       sx={{ display: "flex", flexDirection: "column", width: "100%", gap: 2 }}
     >
+      {succeed && (
+        <Alert severity="success">
+          <FormattedMessage id="portal.pages.anonymous.by-email.sign-up.instruction" />
+        </Alert>
+      )}
+      {errors.root?.server && (
+        <Alert severity="error">{errors.root.server.message}</Alert>
+      )}
       <FormControl>
         <FormLabel htmlFor="name">
           <FormattedMessage id="fields.username.label" />
@@ -103,7 +131,12 @@ const Widget = () => {
           color={errors.passwordConfirmation ? "error" : "primary"}
         />
       </FormControl>
-      <Button type="submit" fullWidth variant="contained">
+      <Button
+        disabled={isSubmitting}
+        type="submit"
+        fullWidth
+        variant="contained"
+      >
         <FormattedMessage id="portal.pages.anonymous.users.sign-up.request" />
       </Button>
     </Box>

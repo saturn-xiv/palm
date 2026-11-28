@@ -17,6 +17,8 @@
 
 import * as grpcWeb from 'grpc-web';
 
+import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty_pb'; // proto import: "google/protobuf/empty.proto"
+import * as hydrangea_pb from './hydrangea_pb'; // proto import: "hydrangea.proto"
 
 
 export class StashServiceClient {
@@ -36,6 +38,70 @@ export class StashServiceClient {
     this.hostname_ = hostname.replace(/\/+$/, '');
     this.credentials_ = credentials;
     this.options_ = options;
+  }
+
+}
+
+export class JobServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+  methodDescriptorpush = new grpcWeb.MethodDescriptor(
+    '/palm.hydrangea.v1.JobService/push',
+    grpcWeb.MethodType.UNARY,
+    hydrangea_pb.JobPushRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: hydrangea_pb.JobPushRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  push(
+    request: hydrangea_pb.JobPushRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  push(
+    request: hydrangea_pb.JobPushRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  push(
+    request: hydrangea_pb.JobPushRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.hydrangea.v1.JobService/push',
+        request,
+        metadata || {},
+        this.methodDescriptorpush,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.hydrangea.v1.JobService/push',
+    request,
+    metadata || {},
+    this.methodDescriptorpush);
   }
 
 }

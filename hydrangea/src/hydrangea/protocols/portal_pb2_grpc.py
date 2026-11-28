@@ -3,6 +3,8 @@
 import grpc
 import warnings
 
+from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
+from hydrangea.protocols import portal_pb2 as hydrangea_dot_protocols_dot_portal__pb2
 
 GRPC_GENERATED_VERSION = '1.85.3'
 GRPC_VERSION = grpc.__version__
@@ -22,3 +24,204 @@ if _version_not_supported:
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
     )
+
+
+class AdministratorServiceStub:
+    """Missing associated documentation comment in .proto file."""
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.DbSeeds = channel.unary_unary(
+                '/palm.portal.v1.AdministratorService/DbSeeds',
+                request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+                response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                _registered_method=True)
+        self.ListUser = channel.unary_stream(
+                '/palm.portal.v1.AdministratorService/ListUser',
+                request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+                response_deserializer=hydrangea_dot_protocols_dot_portal__pb2.UserIndexResponse.Item.FromString,
+                _registered_method=True)
+        self.CreateUserByEmail = channel.unary_unary(
+                '/palm.portal.v1.AdministratorService/CreateUserByEmail',
+                request_serializer=hydrangea_dot_protocols_dot_portal__pb2.CreateUserByEmailRequest.SerializeToString,
+                response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                _registered_method=True)
+        self.SetPasswordForEmailUser = channel.unary_unary(
+                '/palm.portal.v1.AdministratorService/SetPasswordForEmailUser',
+                request_serializer=hydrangea_dot_protocols_dot_portal__pb2.SetPasswordForEmailUserRequest.SerializeToString,
+                response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                _registered_method=True)
+
+
+class AdministratorServiceServicer:
+    """Missing associated documentation comment in .proto file."""
+
+    def DbSeeds(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListUser(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreateUserByEmail(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetPasswordForEmailUser(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_AdministratorServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'DbSeeds': grpc.unary_unary_rpc_method_handler(
+                    servicer.DbSeeds,
+                    request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                    response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            ),
+            'ListUser': grpc.unary_stream_rpc_method_handler(
+                    servicer.ListUser,
+                    request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+                    response_serializer=hydrangea_dot_protocols_dot_portal__pb2.UserIndexResponse.Item.SerializeToString,
+            ),
+            'CreateUserByEmail': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateUserByEmail,
+                    request_deserializer=hydrangea_dot_protocols_dot_portal__pb2.CreateUserByEmailRequest.FromString,
+                    response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            ),
+            'SetPasswordForEmailUser': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetPasswordForEmailUser,
+                    request_deserializer=hydrangea_dot_protocols_dot_portal__pb2.SetPasswordForEmailUserRequest.FromString,
+                    response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'palm.portal.v1.AdministratorService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('palm.portal.v1.AdministratorService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class AdministratorService:
+    """Missing associated documentation comment in .proto file."""
+
+    @staticmethod
+    def DbSeeds(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/palm.portal.v1.AdministratorService/DbSeeds',
+            google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListUser(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_stream(
+            request,
+            target,
+            '/palm.portal.v1.AdministratorService/ListUser',
+            google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
+            hydrangea_dot_protocols_dot_portal__pb2.UserIndexResponse.Item.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateUserByEmail(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/palm.portal.v1.AdministratorService/CreateUserByEmail',
+            hydrangea_dot_protocols_dot_portal__pb2.CreateUserByEmailRequest.SerializeToString,
+            google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetPasswordForEmailUser(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/palm.portal.v1.AdministratorService/SetPasswordForEmailUser',
+            hydrangea_dot_protocols_dot_portal__pb2.SetPasswordForEmailUserRequest.SerializeToString,
+            google_dot_protobuf_dot_empty__pb2.Empty.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

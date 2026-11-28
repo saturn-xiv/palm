@@ -1,5 +1,6 @@
 import * as jspb from 'google-protobuf'
 
+import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty_pb'; // proto import: "google/protobuf/empty.proto"
 
 
 export class PasswordBox extends jspb.Message {
@@ -23,6 +24,70 @@ export namespace PasswordBox {
   export type AsObject = {
     payload: string;
     salt: number;
+  };
+}
+
+export class Page extends jspb.Message {
+  constructor();
+  constructor(opt_data?: Page.AsObject);
+  getIndex(): number;
+  setIndex(value: number): Page;
+
+  getSize(): number;
+  setSize(value: number): Page;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): Page.AsObject;
+  static toObject(includeInstance: boolean, msg: Page): Page.AsObject;
+  static serializeBinaryToWriter(message: Page, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): Page;
+  static deserializeBinaryFromReader(message: Page, reader: jspb.BinaryReader): Page;
+}
+
+export namespace Page {
+  export type AsObject = {
+    index: number;
+    size: number;
+  };
+}
+
+export class Pagination extends jspb.Message {
+  constructor();
+  constructor(opt_data?: Pagination.AsObject);
+  getTotal(): number;
+  setTotal(value: number): Pagination;
+
+  getIndex(): number;
+  setIndex(value: number): Pagination;
+
+  getSize(): number;
+  setSize(value: number): Pagination;
+
+  getPages(): number;
+  setPages(value: number): Pagination;
+
+  getNext(): boolean;
+  setNext(value: boolean): Pagination;
+
+  getPrevious(): boolean;
+  setPrevious(value: boolean): Pagination;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): Pagination.AsObject;
+  static toObject(includeInstance: boolean, msg: Pagination): Pagination.AsObject;
+  static serializeBinaryToWriter(message: Pagination, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): Pagination;
+  static deserializeBinaryFromReader(message: Pagination, reader: jspb.BinaryReader): Pagination;
+}
+
+export namespace Pagination {
+  export type AsObject = {
+    total: number;
+    index: number;
+    size: number;
+    pages: number;
+    next: boolean;
+    previous: boolean;
   };
 }
 
@@ -54,12 +119,65 @@ export namespace Oauth2State {
   export enum Type {
     GOOGLE = 0,
     WECHAT = 1,
+    FACEBOOK = 2,
   }
 
   export enum UserCase {
     _USER_NOT_SET = 0,
     USER = 2,
   }
+}
+
+export class CreateUserByEmailRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: CreateUserByEmailRequest.AsObject);
+  getName(): string;
+  setName(value: string): CreateUserByEmailRequest;
+
+  getEmail(): string;
+  setEmail(value: string): CreateUserByEmailRequest;
+
+  getPassword(): string;
+  setPassword(value: string): CreateUserByEmailRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): CreateUserByEmailRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: CreateUserByEmailRequest): CreateUserByEmailRequest.AsObject;
+  static serializeBinaryToWriter(message: CreateUserByEmailRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): CreateUserByEmailRequest;
+  static deserializeBinaryFromReader(message: CreateUserByEmailRequest, reader: jspb.BinaryReader): CreateUserByEmailRequest;
+}
+
+export namespace CreateUserByEmailRequest {
+  export type AsObject = {
+    name: string;
+    email: string;
+    password: string;
+  };
+}
+
+export class SetPasswordForEmailUserRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: SetPasswordForEmailUserRequest.AsObject);
+  getEmail(): string;
+  setEmail(value: string): SetPasswordForEmailUserRequest;
+
+  getPassword(): string;
+  setPassword(value: string): SetPasswordForEmailUserRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): SetPasswordForEmailUserRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: SetPasswordForEmailUserRequest): SetPasswordForEmailUserRequest.AsObject;
+  static serializeBinaryToWriter(message: SetPasswordForEmailUserRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): SetPasswordForEmailUserRequest;
+  static deserializeBinaryFromReader(message: SetPasswordForEmailUserRequest, reader: jspb.BinaryReader): SetPasswordForEmailUserRequest;
+}
+
+export namespace SetPasswordForEmailUserRequest {
+  export type AsObject = {
+    email: string;
+    password: string;
+  };
 }
 
 export class UserIndexResponse extends jspb.Message {
@@ -69,6 +187,11 @@ export class UserIndexResponse extends jspb.Message {
   setItemsList(value: Array<UserIndexResponse.Item>): UserIndexResponse;
   clearItemsList(): UserIndexResponse;
   addItems(value?: UserIndexResponse.Item, index?: number): UserIndexResponse.Item;
+
+  getPagination(): Pagination | undefined;
+  setPagination(value?: Pagination): UserIndexResponse;
+  hasPagination(): boolean;
+  clearPagination(): UserIndexResponse;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): UserIndexResponse.AsObject;
@@ -81,13 +204,23 @@ export class UserIndexResponse extends jspb.Message {
 export namespace UserIndexResponse {
   export type AsObject = {
     itemsList: Array<UserIndexResponse.Item.AsObject>;
+    pagination?: Pagination.AsObject;
   };
 
   export class Item extends jspb.Message {
     constructor();
     constructor(opt_data?: Item.AsObject);
+    getId(): number;
+    setId(value: number): Item;
+
     getSn(): string;
     setSn(value: string): Item;
+
+    getName(): string;
+    setName(value: string): Item;
+
+    getLabel(): string;
+    setLabel(value: string): Item;
 
     getType(): UserIndexResponse.Item.Type;
     setType(value: UserIndexResponse.Item.Type): Item;
@@ -102,7 +235,10 @@ export namespace UserIndexResponse {
 
   export namespace Item {
     export type AsObject = {
+      id: number;
       sn: string;
+      name: string;
+      label: string;
       type: UserIndexResponse.Item.Type;
     };
 
@@ -112,6 +248,7 @@ export namespace UserIndexResponse {
       GOOGLE_OAUTH2 = 11,
       WECHAT_OAUTH2 = 12,
       WECHAT_MINI_PROGRAM = 13,
+      FACEBOOK_OAUTH2 = 14,
     }
   }
 

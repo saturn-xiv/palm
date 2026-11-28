@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { PasswordBox } from "../../protocols/portal_pb";
+
 export interface IPage {
   index: number;
   size: number;
@@ -100,3 +102,15 @@ export const ResetPasswordForEmailUserFormSchema = z
 export type ResetPasswordForEmailUserFormData = z.infer<
   typeof ResetPasswordForEmailUserFormSchema
 >;
+
+export const password_box = (payload: string): string => {
+  const box = new PasswordBox();
+  box.setPayload(payload);
+  box.setSalt(Math.random());
+  const buf: Uint8Array = box.serializeBinary();
+
+  return buf.toBase64({
+    alphabet: "base64url",
+    omitPadding: true,
+  });
+};

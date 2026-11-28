@@ -1,3 +1,4 @@
+from google.protobuf import empty_pb2 as _empty_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
@@ -21,3 +22,11 @@ class Task(_message.Message):
     script: str
     args: _containers.RepeatedScalarFieldContainer[str]
     def __init__(self, sn: _Optional[str] = ..., name: _Optional[str] = ..., summary: _Optional[str] = ..., version: _Optional[str] = ..., script: _Optional[str] = ..., args: _Optional[_Iterable[str]] = ...) -> None: ...
+
+class JobPushRequest(_message.Message):
+    __slots__ = ("name", "args")
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    ARGS_FIELD_NUMBER: _ClassVar[int]
+    name: str
+    args: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, name: _Optional[str] = ..., args: _Optional[_Iterable[str]] = ...) -> None: ...

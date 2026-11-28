@@ -1,5 +1,5 @@
 import graphql from "../../../graphql";
-import { type ISucceeded } from "..";
+import { type ISucceeded, password_box } from "..";
 import { type ISignInResponse } from ".";
 
 export const set_password = async (
@@ -14,7 +14,7 @@ export const set_password = async (
         }
       }
     `,
-    { id, password },
+    { id, password: password_box(password) },
   );
   return res.setPasswordForEmailUser;
 };
@@ -81,7 +81,7 @@ export const reset_password = async (
         }
       }
     `,
-    { token, password },
+    { token, password: password_box(password) },
   );
   return res.resetPasswordForEmailUser;
 };
@@ -170,7 +170,15 @@ export const sign_up = async (
         }
       }
     `,
-    { name, email, password, lang, timezone },
+    {
+      request: {
+        name,
+        email,
+        password: password_box(password),
+        lang,
+        timezone,
+      },
+    },
   );
   return res.signUpByEmail;
 };

@@ -3,6 +3,8 @@ import type { AlertColor } from "@mui/material/Alert";
 
 import { type IRouter } from "..";
 
+export const ROOT_SERVER_ERROR = "root.server";
+
 export interface IAlertMessage {
   content: string;
   severity: AlertColor;
