@@ -29,12 +29,16 @@ type Mutation {
 
   signUpByEmail(request: UserSignUpByEmailRequest!): Succeed!
   signInByEmail(email: String!, password: String!): UserSignInResponse!
-  confirmForEmailUser(email: String!): Succeed!
+  confirmForEmailUser(email: String!, home: String!): Succeed!
   confirmEmailUserByToken(token: String!): Succeed!
-  unlockForEmailUser(email: String!): Succeed!
+  unlockForEmailUser(email: String!, home: String!): Succeed!
   unlockEmailUserByToken(token: String!): Succeed!
-  forgotPasswordForEmailUser(email: String!): Succeed!
-  resetPasswordForEmailUser(token: String!, password: String!): Succeed!
+  forgotPasswordForEmailUser(email: String!, home: String!): Succeed!
+  resetPasswordForEmailUser(
+    token: String!
+    password: String!
+    home: String!
+  ): Succeed!
   signInByWechatOauth2(
     client: String!
     request: UserSignInByWechatOauth2Request!
@@ -94,6 +98,7 @@ input UserSignUpByEmailRequest {
   password: String!
   lang: String!
   timezone: String!
+  home: String!
 }
 
 input UserSignInByWechatOauth2Request {

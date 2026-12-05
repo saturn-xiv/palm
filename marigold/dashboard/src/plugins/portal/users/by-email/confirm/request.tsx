@@ -23,8 +23,7 @@ const Widget = () => {
       </Typography>
       <EmailForm
         submit="portal.pages.anonymous.users.by-email.confirm.request"
-        doSubmit={(email: string) => {
-          // TODO
+        doSubmit={async (email: string) => {
           console.log("confirm", email);
         }}
       />

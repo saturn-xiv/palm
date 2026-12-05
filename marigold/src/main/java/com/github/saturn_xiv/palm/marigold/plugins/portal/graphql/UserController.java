@@ -12,6 +12,7 @@ import com.github.saturn_xiv.palm.marigold.plugins.portal.graphql.responses.Refr
 import com.github.saturn_xiv.palm.marigold.plugins.portal.models.Session;
 import com.github.saturn_xiv.palm.marigold.plugins.portal.services.LayoutService;
 import com.github.saturn_xiv.palm.marigold.plugins.portal.utils.CasbinEnforcer;
+import com.github.saturn_xiv.palm.plugins.portal.v1.UserIndexResponse;
 import com.google.protobuf.InvalidProtocolBufferException;
 
 import jakarta.annotation.Resource;
@@ -31,8 +32,12 @@ public class UserController {
         return new RefreshResponse(page, user);
     }
 
+    public record TokenPayload(UserIndexResponse.Item.Type type) {
+    }
+
     @Resource
     LayoutService layoutService;
     @Resource
     CasbinEnforcer enforcer;
+
 }

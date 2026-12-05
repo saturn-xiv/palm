@@ -2,7 +2,8 @@ package com.github.saturn_xiv.palm.marigold.plugins.portal.graphql.responses;
 
 import java.io.Serializable;
 import java.security.GeneralSecurityException;
-import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -28,7 +29,7 @@ public class Layout implements Serializable {
 
         this.project = new Project(buildProperties.getName(), "https://github.com/saturn-xiv/palm",
                 buildProperties.getVersion());
-        this.buildTime = buildProperties.getTime();
+        this.buildTime = buildProperties.getTime().atOffset(ZoneOffset.UTC);
         try {
             this.author = settings.get(AUTHOR, Author.class);
         } catch (NoSuchElementException | GeneralSecurityException e) {
@@ -70,7 +71,7 @@ public class Layout implements Serializable {
     private String copyright;
     private String locale;
     private List<String> languages;
-    private Instant buildTime;
+    private OffsetDateTime buildTime;
 
     public Optional<String> getFavicon() {
         return favicon;
@@ -152,11 +153,11 @@ public class Layout implements Serializable {
         this.languages = languages;
     }
 
-    public Instant getBuildTime() {
+    public OffsetDateTime getBuildTime() {
         return buildTime;
     }
 
-    public void setBuildTime(Instant buildTime) {
+    public void setBuildTime(OffsetDateTime buildTime) {
         this.buildTime = buildTime;
     }
 

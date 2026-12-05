@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import org.springframework.grpc.server.service.GrpcService;
 
-import com.github.saturn_xiv.palm.marigold.etc.ClientIpInterceptor;
+import com.github.saturn_xiv.palm.marigold.etc.GrpcClientIpInterceptor;
 import com.github.saturn_xiv.palm.marigold.plugins.hydrangea.utils.JobHelper;
 import com.github.saturn_xiv.palm.plugins.hydrangea.v1.JobPushRequest;
 import com.github.saturn_xiv.palm.plugins.hydrangea.v1.JobServiceGrpc.JobServiceImplBase;
@@ -19,7 +19,7 @@ public class JobServiceImpl extends JobServiceImplBase {
 
     @Override
     public void push(JobPushRequest request, StreamObserver<Empty> responseObserver) {
-        final var ip = ClientIpInterceptor.CLIENT_IP.get();
+        final var ip = GrpcClientIpInterceptor.CLIENT_IP.get();
         try {
             jobHelper.execute(request.getName(), ip, request.getArgsList().toArray(new String[0]));
         } catch (IOException e) {

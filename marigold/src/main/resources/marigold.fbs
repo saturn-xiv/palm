@@ -1,0 +1,6 @@
+namespace palm.marigold.v1;
+
+table PasswordBox {
+    salt: double;
+    payload: string;
+}

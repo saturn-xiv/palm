@@ -32,10 +32,10 @@ function generate_dashboard() {
 
     $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/tools/protobuf/protoc \
         -I $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/include/google/protobuf \
-        -I=$WORK_DIR/marigold/src/main/proto \
+        -I $WORK_DIR/marigold/src/main/proto \
         --js_out=import_style=commonjs,binary:$target \
         --grpc-web_out=import_style=typescript,mode=grpcweb:$target \
-        $WORK_DIR/marigold/src/main/proto/*.proto     
+        $WORK_DIR/marigold/src/main/proto/*.proto    
 }
 
 function format_sources() {
@@ -68,6 +68,12 @@ fi
 
 generate_hydrangea
 generate_dashboard
+
+
+flatc -o $WORK_DIR/marigold/src/main/java --java $WORK_DIR/marigold/src/main/resources/marigold.fbs
+flatc -o $WORK_DIR/marigold/dashboard/src/protocols --ts $WORK_DIR/marigold/src/main/resources/marigold.fbs
+mv $WORK_DIR/marigold/dashboard/src/protocols/palm/marigold/v1.ts $WORK_DIR/marigold/dashboard/src/protocols/palm/
+
 format_sources
 
 echo 'done.'

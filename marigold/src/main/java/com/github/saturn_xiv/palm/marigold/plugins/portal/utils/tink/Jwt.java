@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.nio.file.Path;
 import java.security.GeneralSecurityException;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -23,6 +24,7 @@ import com.google.crypto.tink.jwt.VerifiedJwt;
 import com.google.gson.Gson;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.validation.constraints.NotNull;
 
 @Component("portal.u.jwt.tink")
 public class Jwt extends Keyset {
@@ -56,6 +58,12 @@ public class Jwt extends Keyset {
         }
 
         public <S> String sign(String issuer, String subject, List<String> audiences, S payload,
+                        Duration ttl)
+                        throws GeneralSecurityException {
+                return this.sign(issuer, subject, audiences, subject, ttl.toSeconds());
+        }
+
+        public <S> String sign(String issuer, String subject, List<String> audiences, S payload,
                         long ttl)
                         throws GeneralSecurityException {
 
@@ -75,6 +83,13 @@ public class Jwt extends Keyset {
         }
 
         public String sign(String issuer, String subject, List<String> audiences, String payload,
+                        Duration ttl)
+                        throws GeneralSecurityException {
+                return this.sign(issuer, subject, audiences, payload, ttl.toSeconds());
+        }
+
+        public String sign(@NotNull String issuer, @NotNull String subject, List<String> audiences,
+                        @NotNull String payload,
                         long ttl)
                         throws GeneralSecurityException {
 

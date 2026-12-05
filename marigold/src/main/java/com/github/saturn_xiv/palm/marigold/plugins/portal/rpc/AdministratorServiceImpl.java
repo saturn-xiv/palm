@@ -11,7 +11,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.grpc.server.service.GrpcService;
 
-import com.github.saturn_xiv.palm.marigold.etc.ClientIpInterceptor;
+import com.github.saturn_xiv.palm.marigold.etc.GrpcClientIpInterceptor;
 import com.github.saturn_xiv.palm.marigold.plugins.portal.repositories.EmailUserRepository;
 import com.github.saturn_xiv.palm.marigold.plugins.portal.repositories.GoogleOauth2UserRepository;
 import com.github.saturn_xiv.palm.marigold.plugins.portal.repositories.SmsUserRepository;
@@ -87,7 +87,7 @@ public class AdministratorServiceImpl extends AdministratorServiceImplBase {
             return;
         }
         try {
-            final var ip = ClientIpInterceptor.CLIENT_IP.get();
+            final var ip = GrpcClientIpInterceptor.CLIENT_IP.get();
             logger.info("create user {}<{}>", form.name, form.email);
             userService.signUp(form.name, form.email, form.password, Locale.getDefault(), ZoneId.systemDefault(), ip);
             userService.confirm(form.email, ip);
@@ -128,7 +128,7 @@ public class AdministratorServiceImpl extends AdministratorServiceImplBase {
             return;
         }
 
-        final var ip = ClientIpInterceptor.CLIENT_IP.get();
+        final var ip = GrpcClientIpInterceptor.CLIENT_IP.get();
 
         logger.info("set password for user {}", form.email);
         userService.setPassword(form.email, form.password, ip);

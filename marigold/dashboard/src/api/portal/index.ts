@@ -1,6 +1,9 @@
 import { z } from "zod";
+import { Builder as FlatBuilder } from "flatbuffers";
 
-import { PasswordBox } from "../../protocols/portal_pb";
+import { PasswordBox } from "../../protocols/palm/v1";
+
+// import { PasswordBox } from "../../protocols/portal_pb";
 
 export interface IPage {
   index: number;
@@ -103,12 +106,27 @@ export type ResetPasswordForEmailUserFormData = z.infer<
   typeof ResetPasswordForEmailUserFormSchema
 >;
 
-export const password_box = (payload: string): string => {
-  const box = new PasswordBox();
-  box.setPayload(payload);
-  box.setSalt(Math.random());
-  const buf: Uint8Array = box.serializeBinary();
+// export const password_box = (payload: string): string => {
+//   const box = new PasswordBox();
+//   box.setPayload(payload);
+//   box.setSalt(Math.random());
+//   const buf: Uint8Array = box.serializeBinary();
 
+//   return buf.toBase64({
+//     alphabet: "base64url",
+//     omitPadding: true,
+//   });
+// };
+
+export const password_box = (payload: string): string => {
+  const builder = new FlatBuilder(1024);
+  const payload_s = builder.createString(payload);
+  PasswordBox.startPasswordBox(builder);
+  PasswordBox.addPayload(builder, payload_s);
+  PasswordBox.addSalt(builder, Math.random());
+  const it = PasswordBox.endPasswordBox(builder);
+  builder.finish(it);
+  const buf = builder.asUint8Array();
   return buf.toBase64({
     alphabet: "base64url",
     omitPadding: true,

@@ -1,6 +1,7 @@
 package com.github.saturn_xiv.palm.marigold.plugins.portal.graphql;
 
 import java.io.Serializable;
+import java.nio.ByteBuffer;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
@@ -112,7 +113,13 @@ public class HomeController {
         return it.getDefaultFractionDigits();
     }
 
-    public static String password(String raw) throws InvalidProtocolBufferException {
+    public static String password(String raw) {
+        final var buf = ByteBuffer.wrap(Base64.getUrlDecoder().decode(raw));
+        final var box = palm.marigold.v1.PasswordBox.getRootAsPasswordBox(buf);
+        return box.payload();
+    }
+
+    public static String password_by_protobuf(String raw) throws InvalidProtocolBufferException {
         final var buf = Base64.getUrlDecoder().decode(raw);
         final var box = PasswordBox.parseFrom(buf);
         return box.getPayload();

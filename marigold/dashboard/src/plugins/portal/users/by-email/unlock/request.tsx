@@ -23,7 +23,7 @@ const Widget = () => {
       </Typography>
       <EmailForm
         submit="portal.pages.anonymous.users.by-email.unlock.request"
-        doSubmit={(email: string) => {
+        doSubmit={async (email: string) => {
           // TODO
           console.log("unlock", email);
         }}

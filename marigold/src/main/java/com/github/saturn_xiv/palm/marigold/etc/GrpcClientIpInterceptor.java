@@ -17,7 +17,7 @@ import io.grpc.ServerInterceptor;
 
 @Component("grpc.interceptors.client-ip")
 @GlobalServerInterceptor
-public class ClientIpInterceptor implements ServerInterceptor {
+public class GrpcClientIpInterceptor implements ServerInterceptor {
     public static final Context.Key<String> CLIENT_IP = Context.key("client-ip");
 
     @Override

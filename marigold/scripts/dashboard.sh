@@ -18,6 +18,6 @@ npm install --save \
     qrcode @types/qrcode \
     @reduxjs/toolkit react-redux \
     js-cookie @types/js-cookie jwt-decode \
-    flatbuffers google-protobuf @types/google-protobuf grpc-web
+    flatbuffers@25.2.10 google-protobuf @types/google-protobuf grpc-web
 
 exit 0

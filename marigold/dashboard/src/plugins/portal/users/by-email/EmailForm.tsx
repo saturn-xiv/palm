@@ -15,7 +15,7 @@ import {
 
 interface IProps {
   submit: string;
-  doSubmit: (email: string) => void;
+  doSubmit: (email: string) => Promise<void>;
 }
 const Widget = ({ submit, doSubmit }: IProps) => {
   const {
@@ -26,8 +26,8 @@ const Widget = ({ submit, doSubmit }: IProps) => {
     resolver: zodResolver(EmailFormSchema),
   });
 
-  const onSubmit = (data: EmailFormData) => {
-    doSubmit(data.email);
+  const onSubmit = async (data: EmailFormData) => {
+    await doSubmit(data.email);
   };
 
   return (

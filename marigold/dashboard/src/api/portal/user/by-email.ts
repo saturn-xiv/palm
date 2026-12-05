@@ -177,6 +177,7 @@ export const sign_up = async (
         password: password_box(password),
         lang,
         timezone,
+        home: window.location.origin,
       },
     },
   );

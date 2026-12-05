@@ -23,7 +23,7 @@ const Widget = () => {
       </Typography>
       <EmailForm
         submit="portal.pages.anonymous.users.by-email.forgot-password.request"
-        doSubmit={(email: string) => {
+        doSubmit={async (email: string) => {
           // TODO
           console.log("forgot-password", email);
         }}

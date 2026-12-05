@@ -72,6 +72,8 @@ spring:
       password: "change-me"
 palm:
   portal:
+    jwt:
+      issuer: "Palm"
     google:
       oauth2:
         first:

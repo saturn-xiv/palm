@@ -58,7 +58,7 @@ const Widget = () => {
     >
       {succeed && (
         <Alert severity="success">
-          <FormattedMessage id="portal.pages.anonymous.by-email.sign-up.instruction" />
+          <FormattedMessage id="portal.pages.anonymous.users.by-email.sign-up.instruction" />
         </Alert>
       )}
       {errors.root?.server && (
