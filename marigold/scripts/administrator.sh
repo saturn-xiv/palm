@@ -2,7 +2,17 @@
 
 set -e
 
-export GRPC_HOST="127.0.0.1:11004"
+if ! command -v grpcurl >/dev/null 2>&1
+then
+    echo "Please install grpcurl from: https://github.com/fullstorydev/grpcurl"
+    exit 1
+fi
+
+if [[ -z "${GRPC_HOST:-}" ]]
+then
+    echo "Please export GRPC_HOST like: '127.0.0.1:11004'"
+    exit 1
+fi
 
 if [[ "$#" -eq 4 && "$1" == "create-user-by-email" ]]
 then    

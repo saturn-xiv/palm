@@ -61,10 +61,13 @@ function build_dashboard() {
 
 build_python3 hydrangea
 build_java marigold
-build_dashboard wisteria
+build_dashboard marigold
 
 cd $WORK_DIR/
 cp README.md LICENSE $TARGET_DIR/$PACKAGE/
+mkdir $TARGET_DIR/$PACKAGE/scripts
+cd $WORK_DIR/marigold/scripts/
+cp kbrl.sh administrator.sh certificates.sh $TARGET_DIR/$PACKAGE/scripts/
 
 cd $TARGET_DIR/
 tar -cJf $PACKAGE.tar.xz --remove-files $PACKAGE
