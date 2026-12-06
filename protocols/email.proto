@@ -1,0 +1,37 @@
+syntax = "proto3";
+package palm.email.v1;
+
+option csharp_namespace = "Palm.Plugins.EmailPay.Grpc";
+option go_package = "./;v2";
+option java_multiple_files = true;
+option java_outer_classname = "EmailProto";
+option java_package = "com.github.saturn_xiv.palm.plugins.email.v1";
+
+message Task {
+  enum Html {
+    NONE = 0;
+    FOUNDATION = 1;
+  }
+  message Address {
+    optional string name = 1;
+    string email = 2;
+  }
+  message Body {
+    optional Html html = 1;
+    string content = 2;
+  }
+  message Attachment {
+    optional string inline_id = 1;
+    string name = 2;
+    string content_type = 3;
+    bytes content = 9;
+  }
+
+  repeated Address to = 1;
+  optional Address reply_to = 2;
+  repeated Address cc = 3;
+  repeated Address bcc = 4;
+  string subject = 11;
+  Body body = 12;
+  repeated Attachment attachments = 19;
+}

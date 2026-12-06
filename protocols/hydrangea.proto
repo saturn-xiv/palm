@@ -1,0 +1,32 @@
+syntax = "proto3";
+package palm.hydrangea.v1;
+
+option csharp_namespace = "Palm.Plugins.Hydrangea.Grpc";
+option go_package = "./;v2";
+option java_multiple_files = true;
+option java_outer_classname = "HydrangeaProto";
+option java_package = "com.github.saturn_xiv.palm.plugins.hydrangea.v1";
+
+import "google/protobuf/empty.proto";
+
+service StashService {
+  
+}
+
+message Task {
+  string sn = 1;
+  string name = 2;
+  string summary = 3;
+  string version = 4;
+  string script = 11;
+  repeated string args = 12;
+}
+
+service JobService {
+  rpc push(JobPushRequest) returns (google.protobuf.Empty) {}
+}
+
+message JobPushRequest {
+  string name = 1;
+  repeated string args = 2;
+}
