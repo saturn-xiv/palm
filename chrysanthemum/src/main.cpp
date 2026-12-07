@@ -1,9 +1,18 @@
 #include "cstdlib"
 
-#include "chrysanthemum/accounting.hpp"
-#include "chrysanthemum/cms.hpp"
-#include "chrysanthemum/curricula.hpp"
-#include "chrysanthemum/forum.hpp"
-#include "palm/version.hpp"
+#include "chrysanthemum/application.hpp"
 
-int main() { return EXIT_SUCCESS; }
+#include <boost/exception/diagnostic_information.hpp>
+
+int main(int argc, char** argv) {
+  cactus::Application app;
+  try {
+    app.launch(argc, argv);
+    return EXIT_SUCCESS;
+  } catch (const std::exception& ex) {
+    spdlog::error("{}", ex.what());
+  } catch (...) {
+    spdlog::error(boost::current_exception_diagnostic_information());
+  }
+  return EXIT_FAILURE;
+}

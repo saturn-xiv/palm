@@ -4,7 +4,7 @@ add_executable(chrysanthemum ${SOURCE_LIST})
 set_target_properties(chrysanthemum PROPERTIES LINK_FLAGS_RELEASE -s)
 target_link_options(chrysanthemum PRIVATE -static-libgcc -static-libstdc++)
 
-target_link_libraries(chrysanthemum PUBLIC camellia)
+target_link_libraries(chrysanthemum PRIVATE camellia)
 
 target_include_directories(chrysanthemum PUBLIC
   ${PROJECT_SOURCE_DIR}/include
