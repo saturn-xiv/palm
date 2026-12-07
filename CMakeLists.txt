@@ -21,15 +21,6 @@ configure_file(
   include/palm/version.h.in ${PROJECT_SOURCE_DIR}/include/palm/version.hpp
 )
 # --------------------------------------------------------
-find_package(argparse CONFIG REQUIRED)
-find_package(nlohmann_json CONFIG REQUIRED)
-find_package(inja CONFIG REQUIRED)
-find_package(OpenSSL REQUIRED)
-find_package(gRPC CONFIG REQUIRED)
-find_package(unofficial-sodium CONFIG REQUIRED)
-find_package(spdlog CONFIG REQUIRED)
-find_package(Boost CONFIG REQUIRED COMPONENTS exception)
-# --------------------------------------------------------
 # https://github.com/tink-crypto/tink-cc
 FetchContent_Declare(tink
   GIT_REPOSITORY  "https://github.com/tink-crypto/tink-cc.git"

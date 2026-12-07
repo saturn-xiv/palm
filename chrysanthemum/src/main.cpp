@@ -4,8 +4,10 @@
 
 #include <boost/exception/diagnostic_information.hpp>
 
+#include <spdlog/spdlog.h>
+
 int main(int argc, char** argv) {
-  cactus::Application app;
+  const chrysanthemum::Application app;
   try {
     app.launch(argc, argv);
     return EXIT_SUCCESS;

@@ -7,8 +7,8 @@ foreach(sfn ${TEST_SOURCES})
     string(REPLACE ".cpp" "-test" it ${itn})
     add_executable(${it} ${itn})
 
-    target_link_libraries(${it} PRIVATE
-      bougainvillea Catch2::Catch2 Catch2::Catch2WithMain
+    target_link_libraries(${it} PRIVATE camellia
+      Catch2::Catch2 Catch2::Catch2WithMain
     )
     target_link_options(${it} PRIVATE
       -static-libgcc -static-libstdc++ -Wl,--build-id=sha1

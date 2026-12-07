@@ -6,7 +6,7 @@
 namespace chrysanthemum {
 class Application {
  public:
-  void lanuch(int argc, char** argv) const;
+  void launch(int argc, char** argv) const;
 
  private:
   void http(const std::string& config_file, uint16_t port);

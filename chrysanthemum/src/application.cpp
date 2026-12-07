@@ -4,3 +4,7 @@
 #include "chrysanthemum/curricula.hpp"
 #include "chrysanthemum/forum.hpp"
 #include "palm/version.hpp"
+
+void chrysanthemum::Application::launch(int argc, char** argv) const {
+  // TODO
+}
