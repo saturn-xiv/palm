@@ -1,6 +1,7 @@
 /.vscode/
 /tmp/
 /build/
+/.cache/
 /include/palm/version.hpp
 
 /node_modules/
