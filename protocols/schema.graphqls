@@ -1,0 +1,180 @@
+scalar Date
+scalar Time
+scalar DateTime
+scalar Url
+scalar UUID
+
+type Query {
+  apiVersion: String!
+  buildTime: DateTime!
+
+  currencies: [Currency!]!
+  timezones(lang: String!): [Timezone!]!
+  languages(lang: String!): [Language!]!
+  countryDialCodes(lang: String!): [CountryDialCode!]!
+
+  localeByLang(lang: String!): [Locale!]!
+
+  signInByWechatOauth2Url(
+    client: String!
+    redirectUri: String!
+    lang: String!
+  ): String!
+  signInByGoogleOauth2Url(client: String!, redirectUri: String!): String!
+  refresh(lang: String!): RefreshResponse!
+}
+
+type Mutation {
+  setLocale(lang: String!, string: String!, message: String!): Succeed!
+
+  signUpByEmail(request: UserSignUpByEmailRequest!): Succeed!
+  signInByEmail(email: String!, password: String!): UserSignInResponse!
+  confirmForEmailUser(email: String!, home: String!): Succeed!
+  confirmEmailUserByToken(token: String!): Succeed!
+  unlockForEmailUser(email: String!, home: String!): Succeed!
+  unlockEmailUserByToken(token: String!): Succeed!
+  forgotPasswordForEmailUser(email: String!, home: String!): Succeed!
+  resetPasswordForEmailUser(
+    token: String!
+    password: String!
+    home: String!
+  ): Succeed!
+  signInByWechatOauth2(
+    client: String!
+    request: UserSignInByWechatOauth2Request!
+  ): UserSignInResponse!
+  signInByWechatMiniProgram(
+    client: String!
+    request: UserSignInByWechatMiniProgramRequest!
+  ): UserSignInResponse!
+  setInfoForWechatMiniProgramUser(
+    nickname: String!
+    avatarUrl: String!
+  ): Succeed!
+  signInByGoogleOauth2(
+    client: String!
+    request: UserSignInByGoogleOauth2Request!
+  ): UserSignInResponse!
+  revokeGoogleOauth2: Succeed!
+}
+
+type Succeed {
+  createdAt: DateTime!
+}
+
+type Currency {
+  code: String!
+  name(lang: String!): String!
+  fractionDigits: Int!
+}
+
+type Timezone {
+  code: String!
+  name: String!
+}
+
+type Locale {
+  id: ID!
+  lang: String!
+  code: String!
+  message: String!
+  updatedAt: DateTime!
+}
+
+type Language {
+  tag: String!
+  name: String!
+}
+
+type CountryDialCode {
+  name: String!
+  code: Int!
+  region: String!
+}
+
+input UserSignUpByEmailRequest {
+  name: String!
+  email: String!
+  password: String!
+  lang: String!
+  timezone: String!
+  home: String!
+}
+
+input UserSignInByWechatOauth2Request {
+  code: String!
+  state: String!
+  lang: String!
+  timezone: String!
+}
+
+input UserSignInByWechatMiniProgramRequest {
+  code: String!
+  lang: String!
+  timezone: String!
+}
+
+input UserSignInByGoogleOauth2Request {
+  code: String!
+  redirectUri: String!
+  state: String!
+  lang: String!
+  timezone: String!
+}
+
+type UserSignInResponse {
+  token: String!
+  page: PageLayout!
+  user: CurrentUser!
+}
+
+type PageLayout {
+  favicon: String
+  title: String!
+  subhead: String!
+  author: Author!
+  description: String!
+  keywords: [String!]!
+  copyright: String!
+  locale: String!
+  languages: [String!]!
+  project: Project!
+  buildTime: String!
+}
+
+type Project {
+  name: String!
+  url: String!
+  version: String!
+}
+
+type Author {
+  name: String!
+  email: String!
+}
+
+type RefreshResponse {
+  page: PageLayout!
+  user: CurrentUser
+}
+
+type CurrentUser {
+  lang: String!
+  timezone: String!
+  name: String!
+  avatar: String
+  isRoot: Boolean!
+  isAdministrator: Boolean!
+  roles: [String!]!
+  permissions: [Permission!]!
+}
+
+type Resource {
+  type: String!
+  id: ID
+}
+
+type Permission {
+  action: String!
+  resource: Resource!
+}

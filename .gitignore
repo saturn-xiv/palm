@@ -1,5 +1,7 @@
-/node_modules/
-/package-lock.json
-
 /.vscode/
 /tmp/
+/build/
+/include/palm/version.hpp
+
+/node_modules/
+/package-lock.json

@@ -1,0 +1,29 @@
+{
+  "dependencies": [
+    "boost-uuid",
+    "boost-exception",
+    "argparse",
+    "spdlog",
+    "cppcodec",
+    "inja",
+    "nlohmann-json",
+    "tomlplusplus",
+    "yaml-cpp",
+    "pugixml",
+    "openssl",
+    "libsodium",
+    "mailio",
+    "cpr",
+    "libpqxx",
+    { "name": "redis-plus-plus", "features": ["cxx17"] },
+    "librabbitmq",
+    { "name": "aws-sdk-cpp", "features": ["s3", "queues"] },
+    "cpp-httplib",
+    "abseil",
+    { "name": "protobuf", "features": ["libprotoc"] },
+    "grpc",
+    "flatbuffers",
+    { "name": "cppgraphqlgen", "features": ["schemagen", "rapidjson"] },
+    "catch2"
+  ]
+}
