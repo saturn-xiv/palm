@@ -1,0 +1,30 @@
+{
+  "name": "palm",
+  "version": "2026.12.7",
+  "description": "An open-source online education solution.",
+  "homepage": "https://github.com/saturn-xiv/palm",
+  "bugs": {
+    "url": "https://github.com/saturn-xiv/palm/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saturn-xiv/palm.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "@material/web": "^2.5.0",
+    "@picocss/pico": "^2.1.1",
+    "@tabler/core": "^1.8.1",
+    "@tabler/icons": "^3.55.0",
+    "@tabler/icons-webfont": "^3.55.0",
+    "bootstrap": "^5.3.9",
+    "bulma": "^1.0.4",
+    "dayjs": "^1.11.23",
+    "dompurify": "^3.5.1",
+    "foundation-sites": "^6.9.0",
+    "jsdom": "^29.1.1",
+    "marked": "^18.4.0",
+    "qrcode": "^1.5.4"
+  }
+}
