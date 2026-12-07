@@ -11,6 +11,5 @@ target_link_libraries(chrysanthemum PRIVATE camellia
 )
 
 target_include_directories(chrysanthemum PUBLIC
-  ${PROJECT_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}/include
 )

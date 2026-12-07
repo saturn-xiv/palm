@@ -1,3 +1,5 @@
 #pragma once
 
-namespace camellia {}
+namespace camellia {
+bool init(bool debug);
+}

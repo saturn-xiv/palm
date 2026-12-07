@@ -41,6 +41,8 @@ target_link_libraries(camellia PUBLIC bougainvillea
 
 target_include_directories(camellia PUBLIC
   ${CPPCODEC_INCLUDE_DIRS}
+
+  ${PROJECT_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
