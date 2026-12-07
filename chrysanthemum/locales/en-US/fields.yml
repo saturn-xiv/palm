@@ -1,0 +1,25 @@
+email:
+  label: "Email"
+username:
+  label: "Username"
+  placeholder: "Your name"
+password:
+  label: "Password"
+password-confirmation:
+  label: "Password confirmation"
+current-password:
+  label: "Current password"
+new-password:
+  label: "New password"
+code:
+  label: "Code"
+verify-code:
+  label: "Verify code"
+  fetch: "Get verify code"
+country-code:
+  label: "Country code"
+country-dial-code:
+  label: "Country dial code"
+phone-number:
+  label: "Phone number"
+  placeholder: "Your phone number"
