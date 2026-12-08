@@ -2,7 +2,7 @@
 #include <catch2/matchers/catch_matchers.hpp>
 #include <catch2/matchers/catch_matchers_vector.hpp>
 
-#include "camellia/utils.hpp"
+#include "camellia/camellia.hpp"
 
 #include <print>
 

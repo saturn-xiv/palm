@@ -1,5 +1,4 @@
-#include "camellia/sha.hpp"
-#include "camellia/utils.hpp"
+#include "camellia/camellia.hpp"
 
 #include <boost/algorithm/string.hpp>
 

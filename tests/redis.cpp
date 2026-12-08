@@ -2,6 +2,27 @@
 #include <catch2/matchers/catch_matchers.hpp>
 #include <catch2/matchers/catch_matchers_vector.hpp>
 
-#include "camellia/camellia.hpp"
+#include "camellia/cache.hpp"
 
-TEST_CASE("UUID", "[uuid-v4]") { REQUIRE(1 + 1 == 2); }
+template <typename T>
+void __test_cache(const T& client) {
+  const std::string key = "hello";
+  const std::string value = "Hi, Palm!";
+  const auto ttl = std::chrono::days(1);
+
+  client.set(key, value, std::chrono::duration_cast<std::chrono::seconds>(ttl));
+
+  const auto tmp = client.get(key);
+  REQUIRE(tmp.has_value());
+  REQUIRE(tmp.value() == value);
+}
+
+TEST_CASE("Redis Standalone", "[standalone]") {
+  camellia::redis::Standalone client("127.0.0.1", 6379, 0, 32, {"testing"});
+  __test_cache(client);
+}
+
+TEST_CASE("Redis Cluster", "[cluster]") {
+  camellia::redis::Cluster client("127.0.0.1", 6371, 32, {"testing"});
+  __test_cache(client);
+}
