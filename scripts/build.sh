@@ -32,13 +32,13 @@ function build_dashboard() {
 
 function build_deb() {
     local package=${PACKAGE_NAME}_$1
-    echo "building $package"
+    echo "building $package.deb"
 
     cd ${TARGET_DIR}/${package}/
     mkdir -p usr/share/palm/chrysanthemum
     cp -r $WORK_DIR/chrysanthemum/dashboard/dist usr/share/palm/chrysanthemum/dashboard
 
-    mkdir etc/palm
+    mkdir -p etc/palm
     cat <<EOF >etc/palm/chrysanthemum.toml
 [http]
 cookie-key="openssl rand -base64 64"
@@ -86,15 +86,15 @@ case "$ID" in
     done
 
     mkdir -p ${TARGET_DIR}/${PACKAGE_NAME}_amd64/usr/bin
-    cp build/x86_64/chrysanthemum ${TARGET_DIR}/${PACKAGE_NAME}_amd64/usr/bin/
+    cp $WORK_DIR/build/x86_64/chrysanthemum/chrysanthemum ${TARGET_DIR}/${PACKAGE_NAME}_amd64/usr/bin/
     build_deb amd64
 
     mkdir -p ${TARGET_DIR}/${PACKAGE_NAME}_arm64/usr/bin
-    cp build/aarch64/chrysanthemum ${TARGET_DIR}/${PACKAGE_NAME}_arm64/usr/bin/
+    cp $WORK_DIR/build/aarch64/chrysanthemum/chrysanthemum ${TARGET_DIR}/${PACKAGE_NAME}_arm64/usr/bin/
     build_deb arm64
 
     mkdir -p ${TARGET_DIR}/${PACKAGE_NAME}_riscv64/usr/bin
-    cp build/riscv64/chrysanthemum ${TARGET_DIR}/${PACKAGE_NAME}_riscv64/usr/bin/
+    cp $WORK_DIR/build/riscv64/chrysanthemum/chrysanthemum ${TARGET_DIR}/${PACKAGE_NAME}_riscv64/usr/bin/
     build_deb riscv64
     ;;
   arch)
