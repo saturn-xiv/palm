@@ -38,6 +38,7 @@ class Keyset {
 };
 
 // https://github.com/google/tink/blob/master/docs/JWT-HOWTO.md
+// https://www.jwt.io/
 class Jwt final : public Keyset {
  public:
   Jwt() : Keyset("jwt") {}

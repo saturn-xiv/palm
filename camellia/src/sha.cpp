@@ -38,8 +38,8 @@ bool camellia::ssha512::verify(const std::string& hashed,
   if (!hashed.starts_with(camellia::ssha512::PREFIX)) {
     return false;
   }
-  const std::string tmp =
-      boost::algorithm::erase_head_copy(hashed, camellia::ssha512::PREFIX.size());
+  const std::string tmp = boost::algorithm::erase_head_copy(
+      hashed, camellia::ssha512::PREFIX.size());
   const std::vector<uint8_t> buf = cppcodec::base64_rfc4648::decode(tmp);
   if (buf.size() <= SHA512_DIGEST_LENGTH) {
     return false;
