@@ -23,7 +23,7 @@ function build_cpp() {
 function build_dashboard() {
     cd $WORK_DIR/${1}/dashboard/
 
-    if [ ! -d node_modules ]
+    if [[ ! -d node_modules ]]
     then
         npm install --silent
     fi
@@ -73,6 +73,12 @@ EOF
 }
 
 # -----------------------------------------------------------------------------
+
+cd $WORK_DIR/
+if [[ ! -d node_modules ]]
+then
+    npm install --silent
+fi
 
 build_dashboard chrysanthemum
 

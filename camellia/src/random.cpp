@@ -1,6 +1,8 @@
 #include "camellia/random.hpp"
 
 #include <algorithm>
+#include <chrono>
+#include <format>
 #include <random>
 #include <ranges>
 #include <string_view>
@@ -8,6 +10,16 @@
 #include <boost/uuid/uuid.hpp>
 #include <boost/uuid/uuid_generators.hpp>
 #include <boost/uuid/uuid_io.hpp>
+
+std::string camellia::timestamp() {
+  auto now = std::chrono::system_clock::now();
+  auto now_sec = std::chrono::floor<std::chrono::seconds>(now);
+  std::chrono::zoned_time local_sec{std::chrono::current_zone(), now_sec};
+  auto us = std::chrono::duration_cast<std::chrono::microseconds>(now - now_sec)
+                .count();
+  const std::string it = std::format("{:%Y%m%d%H%M%S}{:06}", local_sec, us);
+  return it;
+}
 
 std::string camellia::uuid() {
   thread_local boost::uuids::random_generator gen;

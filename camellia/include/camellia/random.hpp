@@ -6,6 +6,7 @@
 #include <vector>
 
 namespace camellia {
+std::string timestamp();
 std::string uuid();
 namespace random {
 std::vector<uint8_t> bytes(std::size_t len);

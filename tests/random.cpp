@@ -8,6 +8,10 @@
 
 #include <cppcodec/base64_url_unpadded.hpp>
 
+TEST_CASE("Datetime", "[timestamp]") {
+  std::println("timestamp: {}", camellia::timestamp());
+}
+
 TEST_CASE("UUID", "[uuid-v4]") {
   for (auto i = 1; i < 10; i++) {
     std::println("uuid({}): {}", i, camellia::uuid());
