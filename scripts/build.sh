@@ -16,7 +16,7 @@ mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
 
 # https://github.com/tink-crypto/tink-cc/blob/main/cmake/TinkWorkspace.cmake
 function build_cpp() {
-  cmake -DTINK_USE_INSTALLED_ABSEIL=ON -DTINK_USE_INSTALLED_PROTOBUF=ON -DTINK_USE_SYSTEM_OPENSSL=ON -DTINK_BUILD_TESTS=OFF --preset=$1
+  cmake -DTINK_CXX_STANDARD=17 -DTINK_USE_INSTALLED_ABSEIL=ON -DTINK_USE_INSTALLED_PROTOBUF=ON -DTINK_USE_SYSTEM_OPENSSL=ON -DTINK_BUILD_TESTS=OFF --preset=$1
   cmake --build build/$1
 }
 
@@ -104,8 +104,8 @@ case "$ID" in
     build_deb riscv64
     ;;
   arch)
-    export CC=/usr/bin/gcc-15
-    export CXX=/usr/bin/g++-15
+    export CC=/usr/bin/clang
+    export CXX=/usr/bin/clang++
     build_cpp x86_64
     ;;
   *)
