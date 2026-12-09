@@ -8,6 +8,7 @@
 #include <string>
 
 #include <sw/redis++/redis++.h>
+#include <toml++/toml.hpp>
 
 namespace camellia {
 
@@ -46,10 +47,13 @@ class Client {
 std::shared_ptr<Client<sw::redis::Redis>> standalone(
     const std::string& host, uint16_t port, uint8_t db, size_t pool_size,
     std::optional<std::string> namespace_);
+std::shared_ptr<Client<sw::redis::Redis>> standalone(const toml::table& config);
 
 std::shared_ptr<Client<sw::redis::RedisCluster>> cluster(
     const std::string& host, uint16_t port, size_t pool_size,
     std::optional<std::string> namespace_);
+std::shared_ptr<Client<sw::redis::RedisCluster>> cluster(
+    const toml::table& config);
 
 }  // namespace redis
 }  // namespace camellia

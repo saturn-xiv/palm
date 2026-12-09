@@ -3,5 +3,15 @@
 #include "camellia/camellia.hpp"
 
 namespace chrysanthemum {
-namespace portal {}
+std::string version();
+namespace portal {
+namespace env {
+std::shared_ptr<camellia::redis::Client<sw::redis::Redis>> redis(
+    const toml::table& config);
+void postgresql(const toml::table& config);
+void rabbitmq(const toml::table& config);
+void seaweedfs(const toml::table& config);
+void opensearch(const toml::table& config);
+}  // namespace env
+}  // namespace portal
 }  // namespace chrysanthemum

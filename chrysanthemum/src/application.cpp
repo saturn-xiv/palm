@@ -1,6 +1,219 @@
 #include "chrysanthemum/application.hpp"
+#include "chrysanthemum/portal.hpp"
 #include "palm/version.hpp"
 
+#include <stdexcept>
+
+#include <argparse/argparse.hpp>
+
 void chrysanthemum::Application::launch(int argc, char** argv) const {
-  // TODO
+  const std::string version = chrysanthemum::version();
+
+  const std::string VERSION_LONG = "--version";
+  const std::string DEBUG_LONG = "--debug";
+  const std::string CONFIG_SHORT = "-c";
+  const std::string CONFIG_LONG = "--config";
+  const std::string CONFIG_HELP = "configuration file(toml)";
+  const std::string CONFIG_DEFAULT_VALUE = "config.toml";
+  const int PORT_DEFAULT_VALUE = 8080;
+  const std::string PORT_SHORT = "-p";
+  const std::string PORT_LONG = "--port";
+  const std::string PORT_HELP = "port to listen on";
+  const std::string PASSWORD_SHORT = "-p";
+  const std::string PASSWORD_LONG = "--password";
+  const std::string USER_SHORT = "-u";
+  const std::string USER_LONG = "--user-sn";
+  const std::string ROLE_SHORT = "-r";
+  const std::string ROLE_LONG = "--role-code";
+  const std::string NAME_LONG = "--name";
+  const std::string EMAIL_SHORT = "-e";
+  const std::string EMAIL_LONG = "--email";
+
+  argparse::ArgumentParser program(palm::PROJECT_NAME, version,
+                                   argparse::default_arguments::help);
+
+  program.add_description(palm::PROJECT_DESCRIPTION);
+  program.add_epilog(palm::PROJECT_HOME);
+
+  program.add_argument("-v", VERSION_LONG).help("show version").flag();
+  program.add_argument("-d", DEBUG_LONG).help("run on debug mode").flag();
+
+  argparse::ArgumentParser http_command("http");
+  {
+    http_command.add_description("start a HTTP server");
+    http_command.add_argument(CONFIG_SHORT, CONFIG_LONG)
+        .help(CONFIG_HELP)
+        .default_value(CONFIG_DEFAULT_VALUE)
+        .required();
+    http_command.add_argument(PORT_SHORT, PORT_LONG)
+        .help(PORT_HELP)
+        .default_value(PORT_DEFAULT_VALUE)
+        .scan<'i', int>()
+        .required();
+  }
+
+  argparse::ArgumentParser rpc_command("rpc");
+  {
+    rpc_command.add_description("start a gRPC server");
+    rpc_command.add_argument(CONFIG_SHORT, CONFIG_LONG)
+        .help(CONFIG_HELP)
+        .default_value(CONFIG_DEFAULT_VALUE)
+        .required();
+    rpc_command.add_argument(PORT_SHORT, PORT_LONG)
+        .help(PORT_HELP)
+        .default_value(PORT_DEFAULT_VALUE)
+        .scan<'i', int>()
+        .required();
+  }
+
+  argparse::ArgumentParser list_user_command("list-user");
+  {
+    list_user_command.add_description("list all users");
+    list_user_command.add_argument(CONFIG_SHORT, CONFIG_LONG)
+        .help(CONFIG_HELP)
+        .default_value(CONFIG_DEFAULT_VALUE)
+        .required();
+  }
+
+  argparse::ArgumentParser create_user_by_email_command("create-user-by-email");
+  {
+    create_user_by_email_command.add_description("create a new email user");
+    create_user_by_email_command.add_argument(CONFIG_SHORT, CONFIG_LONG)
+        .help(CONFIG_HELP)
+        .default_value(CONFIG_DEFAULT_VALUE)
+        .required();
+    create_user_by_email_command.add_argument("-n", NAME_LONG).required();
+    create_user_by_email_command.add_argument(EMAIL_SHORT, EMAIL_LONG)
+        .required();
+    create_user_by_email_command.add_argument(PASSWORD_SHORT, PASSWORD_LONG)
+        .required();
+  }
+
+  argparse::ArgumentParser set_password_for_email_user_command(
+      "set-password-for-email-user");
+  {
+    set_password_for_email_user_command.add_description(
+        "reset password for an email user");
+    set_password_for_email_user_command.add_argument(CONFIG_SHORT, CONFIG_LONG)
+        .help(CONFIG_HELP)
+        .default_value(CONFIG_DEFAULT_VALUE)
+        .required();
+    set_password_for_email_user_command.add_argument(EMAIL_SHORT, EMAIL_LONG)
+        .required();
+    set_password_for_email_user_command
+        .add_argument(PASSWORD_SHORT, PASSWORD_LONG)
+        .required();
+  }
+
+  argparse::ArgumentParser add_role_for_user_command("add-role-for-user");
+  {
+    add_role_for_user_command.add_description(
+        "add a role(by code) to an user(by UID)");
+    add_role_for_user_command.add_argument(CONFIG_SHORT, CONFIG_LONG)
+        .help(CONFIG_HELP)
+        .default_value(CONFIG_DEFAULT_VALUE)
+        .required();
+    add_role_for_user_command.add_argument(USER_SHORT, USER_LONG).required();
+    add_role_for_user_command.add_argument(ROLE_SHORT, ROLE_LONG).required();
+  }
+
+  argparse::ArgumentParser remove_role_from_user_command(
+      "remove-role-from-user");
+  {
+    remove_role_from_user_command.add_description(
+        "remove a role(by code) from an user(by UID)");
+    remove_role_from_user_command.add_argument(CONFIG_SHORT, CONFIG_LONG)
+        .help(CONFIG_HELP)
+        .default_value(CONFIG_DEFAULT_VALUE)
+        .required();
+    add_role_for_user_command.add_argument(USER_SHORT, USER_LONG).required();
+    add_role_for_user_command.add_argument(ROLE_SHORT, ROLE_LONG).required();
+  }
+
+  program.add_subparser(http_command);
+  program.add_subparser(rpc_command);
+  program.add_subparser(list_user_command);
+  program.add_subparser(create_user_by_email_command);
+  program.add_subparser(set_password_for_email_user_command);
+  program.add_subparser(add_role_for_user_command);
+  program.add_subparser(remove_role_from_user_command);
+
+  program.parse_args(argc, argv);
+
+  if (program.get<bool>(VERSION_LONG) == true) {
+    std::cout << version << std::endl;
+    return;
+  }
+
+  if (!camellia::init(program.get<bool>(DEBUG_LONG))) {
+    return;
+  }
+
+  if (program.is_subcommand_used(http_command)) {
+    const std::string config = http_command.get<std::string>(CONFIG_LONG);
+    const int port = http_command.get<int>(PORT_LONG);
+    this->http(config, static_cast<uint16_t>(port));
+    return;
+  }
+
+  if (program.is_subcommand_used(rpc_command)) {
+    const std::string config = rpc_command.get<std::string>(CONFIG_LONG);
+    const int port = rpc_command.get<int>(PORT_LONG);
+    this->http(config, static_cast<uint16_t>(port));
+    return;
+  }
+
+  if (program.is_subcommand_used(list_user_command)) {
+    const std::string config = list_user_command.get<std::string>(CONFIG_LONG);
+    this->list_user(config);
+    return;
+  }
+
+  if (program.is_subcommand_used(create_user_by_email_command)) {
+    const std::string config =
+        create_user_by_email_command.get<std::string>(CONFIG_LONG);
+    const std::string email =
+        create_user_by_email_command.get<std::string>(EMAIL_LONG);
+    const std::string name =
+        create_user_by_email_command.get<std::string>(NAME_LONG);
+    const std::string password =
+        create_user_by_email_command.get<std::string>(PASSWORD_LONG);
+    this->create_user_by_email(config, email, name, password);
+    return;
+  }
+
+  if (program.is_subcommand_used(set_password_for_email_user_command)) {
+    const std::string config =
+        set_password_for_email_user_command.get<std::string>(CONFIG_LONG);
+    const std::string email =
+        set_password_for_email_user_command.get<std::string>(EMAIL_LONG);
+    const std::string password =
+        set_password_for_email_user_command.get<std::string>(PASSWORD_LONG);
+    this->set_password_for_email_user(config, email, password);
+    return;
+  }
+
+  if (program.is_subcommand_used(add_role_for_user_command)) {
+    const std::string config =
+        add_role_for_user_command.get<std::string>(CONFIG_LONG);
+    const std::string user =
+        add_role_for_user_command.get<std::string>(USER_LONG);
+    const std::string role =
+        add_role_for_user_command.get<std::string>(ROLE_LONG);
+    this->add_role_for_user(config, user, role);
+    return;
+  }
+
+  if (program.is_subcommand_used(remove_role_from_user_command)) {
+    const std::string config =
+        remove_role_from_user_command.get<std::string>(CONFIG_LONG);
+    const std::string user =
+        remove_role_from_user_command.get<std::string>(USER_LONG);
+    const std::string role =
+        remove_role_from_user_command.get<std::string>(ROLE_LONG);
+    this->remove_role_from_user(config, user, role);
+    return;
+  }
+
+  std::cout << program.help().str() << std::endl;
 }
