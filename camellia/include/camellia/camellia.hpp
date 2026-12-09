@@ -2,8 +2,9 @@
 
 #include "camellia/cache.hpp"
 #include "camellia/db.hpp"
-#include "camellia/email.hpp"
 #include "camellia/fs.hpp"
+#include "camellia/github.hpp"
+#include "camellia/gogs.hpp"
 #include "camellia/http.hpp"
 #include "camellia/i18n.hpp"
 #include "camellia/iso4217.hpp"
@@ -11,7 +12,6 @@
 #include "camellia/queue.hpp"
 #include "camellia/random.hpp"
 #include "camellia/sha.hpp"
-#include "camellia/sms.hpp"
 
 namespace bougainvillea {}
 namespace camellia {

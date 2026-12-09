@@ -17,7 +17,6 @@ find_package(httplib CONFIG REQUIRED)
 find_package(cpr CONFIG REQUIRED)
 find_package(libpqxx CONFIG REQUIRED)
 find_package(rabbitmq-c CONFIG REQUIRED)
-find_package(mailio CONFIG REQUIRED)
 find_package(pugixml CONFIG REQUIRED)
 find_package(redis++ CONFIG REQUIRED)
 find_package(tomlplusplus CONFIG REQUIRED)
@@ -33,10 +32,9 @@ target_link_libraries(camellia PUBLIC bougainvillea
   pugixml::static pugixml::pugixml tomlplusplus::tomlplusplus yaml-cpp::yaml-cpp
   spdlog::spdlog_header_only
   libpqxx::pqxx redis++::redis++_static rabbitmq::rabbitmq-static
-  mailio::mailio cpr::cpr
+  cpr::cpr
   OpenSSL::SSL OpenSSL::Crypto unofficial-sodium::sodium
-  tink::static
-  tink::jwt::jwt_key_templates tink::jwt::jwt_mac tink::jwt::jwt_mac_config
+  tink::static tink::jwt::jwt_key_templates tink::jwt::jwt_mac tink::jwt::jwt_mac_config
 )
 
 target_include_directories(camellia PUBLIC
