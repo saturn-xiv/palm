@@ -31,7 +31,7 @@ std::shared_ptr<camellia::postgresql::Pool> camellia::postgresql::open(
   const std::optional<std::string> password =
       config["password"].value<std::string>();
 
-  const size_t pool_size = config["pool-size"].value<uint16_t>().value_or(32);
+  const size_t pool_size = config["pool-size"].value<size_t>().value_or(32);
 
   return camellia::postgresql::open(host, port, user, password, db_name,
                                     pool_size);

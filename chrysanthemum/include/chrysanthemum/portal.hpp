@@ -13,5 +13,9 @@ void rabbitmq(const toml::table& config);
 void seaweedfs(const toml::table& config);
 void opensearch(const toml::table& config);
 }  // namespace env
+namespace dao {
+std::string version(pqxx::work& tx);
+std::string timestamp(pqxx::work& tx);
+}  // namespace dao
 }  // namespace portal
 }  // namespace chrysanthemum

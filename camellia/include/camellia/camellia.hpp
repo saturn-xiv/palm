@@ -1,7 +1,6 @@
 #pragma once
 
 #include "camellia/cache.hpp"
-#include "camellia/db.hpp"
 #include "camellia/fs.hpp"
 #include "camellia/github.hpp"
 #include "camellia/gogs.hpp"
@@ -14,8 +13,9 @@
 #include "camellia/sha.hpp"
 
 namespace bougainvillea {}
+
 namespace camellia {
-bool init(bool debug);
+
 namespace gravatar {
 // https://docs.gravatar.com/rest/hash/
 std::string hash(const std::string& email);

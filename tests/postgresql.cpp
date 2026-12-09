@@ -19,8 +19,9 @@ TEST_CASE("PostgreSql", "[types]") {
     auto [timestamp, version] = tx.query1<std::string, std::string>(
         "SELECT CURRENT_TIMESTAMP, VERSION()");
     tx.commit();
+    REQUIRE(version.length() > 0);
+    REQUIRE(timestamp.length() > 0);
     std::println("version: {}", version);
     std::println("timestamp: {}", timestamp);
   }
-  REQUIRE(1 + 1 == 2);
 }

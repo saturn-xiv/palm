@@ -60,7 +60,7 @@ camellia::redis::cluster(const toml::table& config) {
   const std::string host =
       config["host"].value<std::string>().value_or("127.0.0.1");
   const uint16_t port = config["port"].value<uint16_t>().value_or(6379);
-  const size_t pool_size = config["pool-size"].value<uint16_t>().value_or(32);
+  const size_t pool_size = config["pool-size"].value<size_t>().value_or(32);
   const std::optional<std::string> namespace_ =
       config["namespace"].value<std::string>();
   return camellia::redis::cluster(host, port, pool_size, namespace_);
