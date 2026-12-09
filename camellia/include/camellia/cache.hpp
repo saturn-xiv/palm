@@ -10,14 +10,26 @@
 #include <sw/redis++/redis++.h>
 
 namespace camellia {
-class Cache {
- public:
-  Cache(std::optional<std::string> namespace_) : _namespace(namespace_) {}
-  virtual void set(const std::string& key, const std::string& value,
-                   const std::chrono::seconds& ttl) const = 0;
-  virtual std::optional<std::string> get(const std::string& key) const = 0;
 
- protected:
+namespace redis {
+
+template <typename T>
+class Client {
+ public:
+  Client(const sw::redis::ConnectionOptions& connection_options,
+         const sw::redis::ConnectionPoolOptions& pool_options,
+         std::optional<std::string> namespace_)
+      : _client(connection_options, pool_options), _namespace(namespace_) {}
+
+  inline void set(const std::string& key, const std::string& value,
+                  const std::chrono::seconds& ttl) {
+    this->_client.set(this->key(key), value, ttl);
+  }
+  inline std::optional<std::string> get(const std::string& key) {
+    return this->_client.get(this->key(key));
+  }
+
+ private:
   inline std::string key(const std::string& key) const {
     if (this->_namespace.has_value()) {
       const std::string it =
@@ -27,32 +39,17 @@ class Cache {
     return key;
   }
 
+  T _client;
   std::optional<std::string> _namespace;
 };
-namespace redis {
-class Standalone : public camellia::Cache {
- public:
-  Standalone(const std::string& host, uint16_t port, uint8_t db,
-             size_t pool_size, std::optional<std::string> namespace_);
 
-  void set(const std::string& key, const std::string& value,
-           const std::chrono::seconds& ttl) const override;
-  std::optional<std::string> get(const std::string& key) const override;
+std::shared_ptr<Client<sw::redis::Redis>> standalone(
+    const std::string& host, uint16_t port, uint8_t db, size_t pool_size,
+    std::optional<std::string> namespace_);
 
- private:
-  std::unique_ptr<sw::redis::Redis> _client;
-};
-class Cluster : public camellia::Cache {
- public:
-  Cluster(const std::string& host, uint16_t port, size_t pool_size,
-          std::optional<std::string> namespace_);
+std::shared_ptr<Client<sw::redis::RedisCluster>> cluster(
+    const std::string& host, uint16_t port, size_t pool_size,
+    std::optional<std::string> namespace_);
 
-  void set(const std::string& key, const std::string& value,
-           const std::chrono::seconds& ttl) const override;
-  std::optional<std::string> get(const std::string& key) const override;
-
- private:
-  std::unique_ptr<sw::redis::RedisCluster> _client;
-};
 }  // namespace redis
 }  // namespace camellia
