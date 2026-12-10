@@ -39,8 +39,8 @@ static void send_message(camellia::rabbitmq::Client& client,
   }
 }
 
-#define PALM_CAMELLIA_PRODUCER_QUEUE "echo.q.c.202612091655"
-#define PALM_CAMELLIA_PUBLISHER_EXCHANGE "echo.e.p.202612091714"
+#define PALM_CAMELLIA_PRODUCER_QUEUE "echo.q.c.20261210091347"
+#define PALM_CAMELLIA_PUBLISHER_EXCHANGE "echo.e.p.20261210091354"
 
 // https://www.rabbitmq.com/tutorials/tutorial-one-python#sending
 TEST_CASE("RabbitMQ", "[producer]") {
@@ -53,8 +53,7 @@ TEST_CASE("RabbitMQ", "[consumer]") {
   auto client = open_rabbitmq();
   REQUIRE(client.has_value());
   {
-    const auto res =
-        client->declare_queue(PALM_CAMELLIA_PRODUCER_QUEUE, true, false, false);
+    const auto res = client->declare_queue(PALM_CAMELLIA_PRODUCER_QUEUE);
     REQUIRE(res.has_value());
   }
   EchoConsumer consumer;
@@ -66,21 +65,13 @@ TEST_CASE("RabbitMQ", "[publisher]") {
   REQUIRE(client.has_value());
   send_message(*client, PALM_CAMELLIA_PUBLISHER_EXCHANGE, "");
 }
-/*
-FIXME
-sudo rabbitmqctl list_vhosts
-sudo rabbitmqctl list_bindings --vhost palm.testing
-sudo rabbitmqctl list_queues --vhost palm.testing
-sudo rabbitmqctl list_exchanges --vhost palm.testing
-*/
+
 TEST_CASE("RabbitMQ", "[subscriber]") {
-  const std::string queue = "echo.q.s.202612091715";
   auto client = open_rabbitmq();
   REQUIRE(client.has_value());
   {
     const auto res = client->declare_exchange(
-        PALM_CAMELLIA_PUBLISHER_EXCHANGE, camellia::rabbitmq::Client::FANOUT,
-        true, false);
+        PALM_CAMELLIA_PUBLISHER_EXCHANGE, camellia::rabbitmq::Client::FANOUT);
     if (!res) {
       std::println("declare exchange ({}, {}): {}",
                    PALM_CAMELLIA_PUBLISHER_EXCHANGE,
@@ -88,22 +79,24 @@ TEST_CASE("RabbitMQ", "[subscriber]") {
     }
     REQUIRE(res.has_value());
   }
+  const auto queue = client->declare_queue();
   {
-    const auto res = client->declare_queue(queue, true, false, false);
-    if (!res) {
-      std::println("declare queue {}: {}", queue, res.error());
+    if (!queue) {
+      std::println("declare anonymous queue {}", queue.error());
     }
-    REQUIRE(res.has_value());
+    REQUIRE(queue.has_value());
+    std::println("anonymous queues {} created", queue.value());
   }
 
+  std::this_thread::sleep_for(std::chrono::seconds(1));
   {
-    const auto res = client->bind(queue, PALM_CAMELLIA_PUBLISHER_EXCHANGE, "");
+    const auto res = client->bind(queue.value(), PALM_CAMELLIA_PUBLISHER_EXCHANGE, "");
     if (!res) {
-      std::println("bind exchange ({},{}): {}", queue,
+      std::println("bind exchange ({},{}): {}", queue.value(),
                    PALM_CAMELLIA_PUBLISHER_EXCHANGE, res.error());
     }
     REQUIRE(res.has_value());
   }
   EchoConsumer consumer;
-  client->consume(queue, consumer, false);
+  client->consume(queue.value(), consumer, false);
 }

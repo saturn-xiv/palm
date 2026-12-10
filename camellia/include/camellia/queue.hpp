@@ -56,12 +56,9 @@ class Client {
       const std::string& password, const std::string& virtual_host);
 
   std::expected<void, std::string> declare_exchange(const std::string& name,
-                                                    const std::string type,
-                                                    bool durable,
-                                                    bool auto_delete);
-  std::expected<void, std::string> declare_queue(const std::string& name,
-                                                 bool durable, bool exclusive,
-                                                 bool auto_delete);
+                                                    const std::string type);
+  std::expected<void, std::string> declare_queue(const std::string& name);
+  std::expected<std::string, std::string> declare_queue();
   std::expected<void, std::string> bind(const std::string& queue,
                                         const std::string& exchange,
                                         const std::string& routing_key);

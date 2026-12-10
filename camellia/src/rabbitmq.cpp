@@ -131,8 +131,7 @@ std::expected<void, std::string> camellia::rabbitmq::Client::publish(
 
 std::expected<void, std::string> camellia::rabbitmq::Client::bind(
     const std::string& queue, const std::string& exchange,
-    const std::string& routing_key) {
-  spdlog::error("##### q({}) e({}) r({})", queue, exchange, routing_key);
+    const std::string& routing_key) {  
   amqp_queue_bind(_connection.get(), _channel, to_amqp_bytes(queue),
                   to_amqp_bytes(exchange), to_amqp_bytes(routing_key),
                   amqp_empty_table);
@@ -140,22 +139,35 @@ std::expected<void, std::string> camellia::rabbitmq::Client::bind(
 }
 
 std::expected<void, std::string> camellia::rabbitmq::Client::declare_exchange(
-    const std::string& name, const std::string type, bool durable,
-    bool auto_delete) {
+    const std::string& name, const std::string type) {
   spdlog::debug("declare exchange ({},{})", name, type);
   amqp_exchange_declare(_connection.get(), _channel, to_amqp_bytes(name),
-                        to_amqp_bytes(type), 0, to_amqp_boolean(durable),
-                        to_amqp_boolean(auto_delete), 0, amqp_empty_table);
+                        to_amqp_bytes(type), 0, 1, 0, 0, amqp_empty_table);
   return check_rpc_reply(amqp_get_rpc_reply(_connection.get()),
                          "Declare exchange");
 }
 
+std::expected<std::string, std::string>
+camellia::rabbitmq::Client::declare_queue() {
+  spdlog::debug("declare an anonymous queue");
+  amqp_queue_declare_ok_t* res =
+      amqp_queue_declare(_connection.get(), _channel, amqp_empty_bytes, 0, 0, 1,
+                         1, amqp_empty_table);
+  {
+    auto reply =
+        check_rpc_reply(amqp_get_rpc_reply(_connection.get()), "Declare queue");
+    if (!reply) {
+      return std::unexpected(reply.error());
+    }
+  }
+  return std::string(to_string(res->queue));
+}
+
 std::expected<void, std::string> camellia::rabbitmq::Client::declare_queue(
-    const std::string& name, bool durable, bool exclusive, bool auto_delete) {
+    const std::string& name) {
   spdlog::debug("declare queue {}", name);
-  amqp_queue_declare(_connection.get(), _channel, to_amqp_bytes(name), 0,
-                     to_amqp_boolean(durable), to_amqp_boolean(exclusive),
-                     to_amqp_boolean(auto_delete), amqp_empty_table);
+  amqp_queue_declare(_connection.get(), _channel, to_amqp_bytes(name), 0, 1, 0,
+                     0, amqp_empty_table);
   return check_rpc_reply(amqp_get_rpc_reply(_connection.get()),
                          "Declare queue");
 }
