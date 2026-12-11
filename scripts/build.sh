@@ -4,6 +4,9 @@ set -e
 
 source /etc/os-release
 
+export CC=/usr/bin/clang
+export CXX=/usr/bin/clang++
+
 export WORK_DIR=$PWD
 export PACKAGE_NAME=palm_"$(git describe --tags --always --dirty)+${VERSION_CODENAME}"
 export TARGET_DIR=$WORK_DIR/tmp
@@ -104,8 +107,6 @@ case "$ID" in
     build_deb riscv64
     ;;
   arch)
-    export CC=/usr/bin/clang
-    export CXX=/usr/bin/clang++
     build_cpp x86_64
     ;;
   *)

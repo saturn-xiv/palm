@@ -1,6 +1,7 @@
 #pragma once
 
 #include "camellia/camellia.hpp"
+#include "portal.grpc.pb.h"
 
 namespace chrysanthemum {
 std::string version();

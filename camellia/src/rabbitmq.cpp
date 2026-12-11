@@ -131,7 +131,7 @@ std::expected<void, std::string> camellia::rabbitmq::Client::publish(
 
 std::expected<void, std::string> camellia::rabbitmq::Client::bind(
     const std::string& queue, const std::string& exchange,
-    const std::string& routing_key) {  
+    const std::string& routing_key) {
   amqp_queue_bind(_connection.get(), _channel, to_amqp_bytes(queue),
                   to_amqp_bytes(exchange), to_amqp_bytes(routing_key),
                   amqp_empty_table);

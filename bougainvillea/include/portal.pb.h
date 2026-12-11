@@ -20,7 +20,6 @@
 #include "google/protobuf/io/coded_stream.h"
 #include "google/protobuf/arena.h"
 #include "google/protobuf/arenastring.h"
-#include "google/protobuf/generated_message_bases.h"
 #include "google/protobuf/generated_message_tctable_decl.h"
 #include "google/protobuf/generated_message_util.h"
 #include "google/protobuf/metadata_lite.h"
@@ -31,7 +30,6 @@
 #include "google/protobuf/extension_set.h"  // IWYU pragma: export
 #include "google/protobuf/generated_enum_reflection.h"
 #include "google/protobuf/unknown_field_set.h"
-#include "google/protobuf/empty.pb.h"
 // @@protoc_insertion_point(includes)
 
 // Must be included last.
@@ -58,20 +56,10 @@ extern const ::google::protobuf::internal::DescriptorTable descriptor_table_port
 namespace palm {
 namespace portal {
 namespace v1 {
-enum Oauth2State_Type : int;
-extern const uint32_t Oauth2State_Type_internal_data_[];
-enum UserIndexResponse_Item_Type : int;
-extern const uint32_t UserIndexResponse_Item_Type_internal_data_[];
-enum UserToken_Audience : int;
-extern const uint32_t UserToken_Audience_internal_data_[];
-class CreateUserByEmailRequest;
-struct CreateUserByEmailRequestDefaultTypeInternal;
-extern CreateUserByEmailRequestDefaultTypeInternal _CreateUserByEmailRequest_default_instance_;
-extern const ::google::protobuf::internal::ClassDataFull CreateUserByEmailRequest_class_data_;
-class Oauth2State;
-struct Oauth2StateDefaultTypeInternal;
-extern Oauth2StateDefaultTypeInternal _Oauth2State_default_instance_;
-extern const ::google::protobuf::internal::ClassDataFull Oauth2State_class_data_;
+enum UserOauth2State_Type : int;
+extern const uint32_t UserOauth2State_Type_internal_data_[];
+enum UserType : int;
+extern const uint32_t UserType_internal_data_[];
 class Page;
 struct PageDefaultTypeInternal;
 extern PageDefaultTypeInternal _Page_default_instance_;
@@ -84,157 +72,106 @@ class PasswordBox;
 struct PasswordBoxDefaultTypeInternal;
 extern PasswordBoxDefaultTypeInternal _PasswordBox_default_instance_;
 extern const ::google::protobuf::internal::ClassDataFull PasswordBox_class_data_;
-class SetPasswordForEmailUserRequest;
-struct SetPasswordForEmailUserRequestDefaultTypeInternal;
-extern SetPasswordForEmailUserRequestDefaultTypeInternal _SetPasswordForEmailUserRequest_default_instance_;
-extern const ::google::protobuf::internal::ClassDataFull SetPasswordForEmailUserRequest_class_data_;
-class UserIndexResponse;
-struct UserIndexResponseDefaultTypeInternal;
-extern UserIndexResponseDefaultTypeInternal _UserIndexResponse_default_instance_;
-extern const ::google::protobuf::internal::ClassDataFull UserIndexResponse_class_data_;
-class UserIndexResponse_Item;
-struct UserIndexResponse_ItemDefaultTypeInternal;
-extern UserIndexResponse_ItemDefaultTypeInternal _UserIndexResponse_Item_default_instance_;
-extern const ::google::protobuf::internal::ClassDataFull UserIndexResponse_Item_class_data_;
-class UserToken;
-struct UserTokenDefaultTypeInternal;
-extern UserTokenDefaultTypeInternal _UserToken_default_instance_;
-extern const ::google::protobuf::internal::ClassDataFull UserToken_class_data_;
-class UserToken_Payload;
-struct UserToken_PayloadDefaultTypeInternal;
-extern UserToken_PayloadDefaultTypeInternal _UserToken_Payload_default_instance_;
-extern const ::google::protobuf::internal::ClassDataFull UserToken_Payload_class_data_;
+class UserOauth2State;
+struct UserOauth2StateDefaultTypeInternal;
+extern UserOauth2StateDefaultTypeInternal _UserOauth2State_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull UserOauth2State_class_data_;
+class UserTokenPayload;
+struct UserTokenPayloadDefaultTypeInternal;
+extern UserTokenPayloadDefaultTypeInternal _UserTokenPayload_default_instance_;
+extern const ::google::protobuf::internal::ClassDataFull UserTokenPayload_class_data_;
 }  // namespace v1
 }  // namespace portal
 }  // namespace palm
 namespace google {
 namespace protobuf {
 template <>
-internal::EnumTraitsT<::palm::portal::v1::Oauth2State_Type_internal_data_>
-    internal::EnumTraitsImpl::value<::palm::portal::v1::Oauth2State_Type>;
+internal::EnumTraitsT<::palm::portal::v1::UserOauth2State_Type_internal_data_>
+    internal::EnumTraitsImpl::value<::palm::portal::v1::UserOauth2State_Type>;
 template <>
-internal::EnumTraitsT<::palm::portal::v1::UserIndexResponse_Item_Type_internal_data_>
-    internal::EnumTraitsImpl::value<::palm::portal::v1::UserIndexResponse_Item_Type>;
-template <>
-internal::EnumTraitsT<::palm::portal::v1::UserToken_Audience_internal_data_>
-    internal::EnumTraitsImpl::value<::palm::portal::v1::UserToken_Audience>;
+internal::EnumTraitsT<::palm::portal::v1::UserType_internal_data_>
+    internal::EnumTraitsImpl::value<::palm::portal::v1::UserType>;
 }  // namespace protobuf
 }  // namespace google
 
 namespace palm {
 namespace portal {
 namespace v1 {
-enum Oauth2State_Type : int {
-  Oauth2State_Type_GOOGLE = 0,
-  Oauth2State_Type_WECHAT = 1,
-  Oauth2State_Type_FACEBOOK = 2,
-  Oauth2State_Type_Oauth2State_Type_INT_MIN_SENTINEL_DO_NOT_USE_ =
+enum UserOauth2State_Type : int {
+  UserOauth2State_Type_GOOGLE = 0,
+  UserOauth2State_Type_WECHAT = 1,
+  UserOauth2State_Type_FACEBOOK = 2,
+  UserOauth2State_Type_UserOauth2State_Type_INT_MIN_SENTINEL_DO_NOT_USE_ =
       ::std::numeric_limits<::int32_t>::min(),
-  Oauth2State_Type_Oauth2State_Type_INT_MAX_SENTINEL_DO_NOT_USE_ =
+  UserOauth2State_Type_UserOauth2State_Type_INT_MAX_SENTINEL_DO_NOT_USE_ =
       ::std::numeric_limits<::int32_t>::max(),
 };
 
-extern const uint32_t Oauth2State_Type_internal_data_[];
-inline constexpr Oauth2State_Type Oauth2State_Type_Type_MIN =
-    static_cast<Oauth2State_Type>(0);
-inline constexpr Oauth2State_Type Oauth2State_Type_Type_MAX =
-    static_cast<Oauth2State_Type>(2);
-inline bool Oauth2State_Type_IsValid(int value) {
+extern const uint32_t UserOauth2State_Type_internal_data_[];
+inline constexpr UserOauth2State_Type UserOauth2State_Type_Type_MIN =
+    static_cast<UserOauth2State_Type>(0);
+inline constexpr UserOauth2State_Type UserOauth2State_Type_Type_MAX =
+    static_cast<UserOauth2State_Type>(2);
+inline bool UserOauth2State_Type_IsValid(int value) {
   return 0 <= value && value <= 2;
 }
-inline constexpr int Oauth2State_Type_Type_ARRAYSIZE = 2 + 1;
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Oauth2State_Type_descriptor();
+inline constexpr int UserOauth2State_Type_Type_ARRAYSIZE = 2 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserOauth2State_Type_descriptor();
 template <typename T>
-const ::std::string& Oauth2State_Type_Name(T value) {
-  static_assert(::std::is_same<T, Oauth2State_Type>::value ||
+const ::std::string& UserOauth2State_Type_Name(T value) {
+  static_assert(::std::is_same<T, UserOauth2State_Type>::value ||
                     ::std::is_integral<T>::value,
                 "Incorrect type passed to Type_Name().");
-  return Oauth2State_Type_Name(static_cast<Oauth2State_Type>(value));
+  return UserOauth2State_Type_Name(static_cast<UserOauth2State_Type>(value));
 }
 template <>
-inline const ::std::string& Oauth2State_Type_Name(Oauth2State_Type value) {
-  return ::google::protobuf::internal::NameOfDenseEnum<Oauth2State_Type_descriptor, 0, 2>(
+inline const ::std::string& UserOauth2State_Type_Name(UserOauth2State_Type value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<UserOauth2State_Type_descriptor, 0, 2>(
       static_cast<int>(value));
 }
-inline bool Oauth2State_Type_Parse(
-    ::absl::string_view name, Oauth2State_Type* PROTOBUF_NONNULL value) {
-  return ::google::protobuf::internal::ParseNamedEnum<Oauth2State_Type>(Oauth2State_Type_descriptor(), name,
+inline bool UserOauth2State_Type_Parse(
+    ::absl::string_view name, UserOauth2State_Type* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<UserOauth2State_Type>(UserOauth2State_Type_descriptor(), name,
                                            value);
 }
-enum UserIndexResponse_Item_Type : int {
-  UserIndexResponse_Item_Type_EMAIL = 0,
-  UserIndexResponse_Item_Type_SMS = 1,
-  UserIndexResponse_Item_Type_GOOGLE_OAUTH2 = 11,
-  UserIndexResponse_Item_Type_WECHAT_OAUTH2 = 12,
-  UserIndexResponse_Item_Type_WECHAT_MINI_PROGRAM = 13,
-  UserIndexResponse_Item_Type_FACEBOOK_OAUTH2 = 14,
-  UserIndexResponse_Item_Type_UserIndexResponse_Item_Type_INT_MIN_SENTINEL_DO_NOT_USE_ =
+enum UserType : int {
+  EMAIL = 0,
+  SMS = 1,
+  GOOGLE_OAUTH2 = 11,
+  WECHAT_OAUTH2 = 12,
+  WECHAT_MINI_PROGRAM = 13,
+  FACEBOOK_OAUTH2 = 14,
+  UserType_INT_MIN_SENTINEL_DO_NOT_USE_ =
       ::std::numeric_limits<::int32_t>::min(),
-  UserIndexResponse_Item_Type_UserIndexResponse_Item_Type_INT_MAX_SENTINEL_DO_NOT_USE_ =
+  UserType_INT_MAX_SENTINEL_DO_NOT_USE_ =
       ::std::numeric_limits<::int32_t>::max(),
 };
 
-extern const uint32_t UserIndexResponse_Item_Type_internal_data_[];
-inline constexpr UserIndexResponse_Item_Type UserIndexResponse_Item_Type_Type_MIN =
-    static_cast<UserIndexResponse_Item_Type>(0);
-inline constexpr UserIndexResponse_Item_Type UserIndexResponse_Item_Type_Type_MAX =
-    static_cast<UserIndexResponse_Item_Type>(14);
-inline bool UserIndexResponse_Item_Type_IsValid(int value) {
+extern const uint32_t UserType_internal_data_[];
+inline constexpr UserType UserType_MIN =
+    static_cast<UserType>(0);
+inline constexpr UserType UserType_MAX =
+    static_cast<UserType>(14);
+inline bool UserType_IsValid(int value) {
   return 0 <= value && value <= 14 && ((30723u >> value) & 1) != 0;
 }
-inline constexpr int UserIndexResponse_Item_Type_Type_ARRAYSIZE = 14 + 1;
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserIndexResponse_Item_Type_descriptor();
+inline constexpr int UserType_ARRAYSIZE = 14 + 1;
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserType_descriptor();
 template <typename T>
-const ::std::string& UserIndexResponse_Item_Type_Name(T value) {
-  static_assert(::std::is_same<T, UserIndexResponse_Item_Type>::value ||
+const ::std::string& UserType_Name(T value) {
+  static_assert(::std::is_same<T, UserType>::value ||
                     ::std::is_integral<T>::value,
-                "Incorrect type passed to Type_Name().");
-  return UserIndexResponse_Item_Type_Name(static_cast<UserIndexResponse_Item_Type>(value));
+                "Incorrect type passed to UserType_Name().");
+  return UserType_Name(static_cast<UserType>(value));
 }
 template <>
-inline const ::std::string& UserIndexResponse_Item_Type_Name(UserIndexResponse_Item_Type value) {
-  return ::google::protobuf::internal::NameOfDenseEnum<UserIndexResponse_Item_Type_descriptor, 0, 14>(
+inline const ::std::string& UserType_Name(UserType value) {
+  return ::google::protobuf::internal::NameOfDenseEnum<UserType_descriptor, 0, 14>(
       static_cast<int>(value));
 }
-inline bool UserIndexResponse_Item_Type_Parse(
-    ::absl::string_view name, UserIndexResponse_Item_Type* PROTOBUF_NONNULL value) {
-  return ::google::protobuf::internal::ParseNamedEnum<UserIndexResponse_Item_Type>(UserIndexResponse_Item_Type_descriptor(), name,
-                                           value);
-}
-enum UserToken_Audience : int {
-  UserToken_Audience_SIGN_IN = 0,
-  UserToken_Audience_HYDRANGEA_JOB = 1,
-  UserToken_Audience_UserToken_Audience_INT_MIN_SENTINEL_DO_NOT_USE_ =
-      ::std::numeric_limits<::int32_t>::min(),
-  UserToken_Audience_UserToken_Audience_INT_MAX_SENTINEL_DO_NOT_USE_ =
-      ::std::numeric_limits<::int32_t>::max(),
-};
-
-extern const uint32_t UserToken_Audience_internal_data_[];
-inline constexpr UserToken_Audience UserToken_Audience_Audience_MIN =
-    static_cast<UserToken_Audience>(0);
-inline constexpr UserToken_Audience UserToken_Audience_Audience_MAX =
-    static_cast<UserToken_Audience>(1);
-inline bool UserToken_Audience_IsValid(int value) {
-  return 0 <= value && value <= 1;
-}
-inline constexpr int UserToken_Audience_Audience_ARRAYSIZE = 1 + 1;
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserToken_Audience_descriptor();
-template <typename T>
-const ::std::string& UserToken_Audience_Name(T value) {
-  static_assert(::std::is_same<T, UserToken_Audience>::value ||
-                    ::std::is_integral<T>::value,
-                "Incorrect type passed to Audience_Name().");
-  return UserToken_Audience_Name(static_cast<UserToken_Audience>(value));
-}
-template <>
-inline const ::std::string& UserToken_Audience_Name(UserToken_Audience value) {
-  return ::google::protobuf::internal::NameOfDenseEnum<UserToken_Audience_descriptor, 0, 1>(
-      static_cast<int>(value));
-}
-inline bool UserToken_Audience_Parse(
-    ::absl::string_view name, UserToken_Audience* PROTOBUF_NONNULL value) {
-  return ::google::protobuf::internal::ParseNamedEnum<UserToken_Audience>(UserToken_Audience_descriptor(), name,
+inline bool UserType_Parse(
+    ::absl::string_view name, UserType* PROTOBUF_NONNULL value) {
+  return ::google::protobuf::internal::ParseNamedEnum<UserType>(UserType_descriptor(), name,
                                            value);
 }
 
@@ -243,30 +180,30 @@ inline bool UserToken_Audience_Parse(
 
 // -------------------------------------------------------------------
 
-class UserToken_Payload final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:palm.portal.v1.UserToken.Payload) */ {
+class UserTokenPayload final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:palm.portal.v1.UserTokenPayload) */ {
  public:
-  inline UserToken_Payload() : UserToken_Payload(nullptr) {}
-  ~UserToken_Payload() PROTOBUF_FINAL;
+  inline UserTokenPayload() : UserTokenPayload(nullptr) {}
+  ~UserTokenPayload() PROTOBUF_FINAL;
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(UserToken_Payload* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+  void operator delete(UserTokenPayload* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
     SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(UserToken_Payload));
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(UserTokenPayload));
   }
 #endif
 
   template <typename = void>
-  explicit PROTOBUF_CONSTEXPR UserToken_Payload(::google::protobuf::internal::ConstantInitialized);
+  explicit PROTOBUF_CONSTEXPR UserTokenPayload(::google::protobuf::internal::ConstantInitialized);
 
-  inline UserToken_Payload(const UserToken_Payload& from) : UserToken_Payload(nullptr, from) {}
-  inline UserToken_Payload(UserToken_Payload&& from) noexcept
-      : UserToken_Payload(nullptr, ::std::move(from)) {}
-  inline UserToken_Payload& operator=(const UserToken_Payload& from) {
+  inline UserTokenPayload(const UserTokenPayload& from) : UserTokenPayload(nullptr, from) {}
+  inline UserTokenPayload(UserTokenPayload&& from) noexcept
+      : UserTokenPayload(nullptr, ::std::move(from)) {}
+  inline UserTokenPayload& operator=(const UserTokenPayload& from) {
     CopyFrom(from);
     return *this;
   }
-  inline UserToken_Payload& operator=(UserToken_Payload&& from) noexcept {
+  inline UserTokenPayload& operator=(UserTokenPayload&& from) noexcept {
     if (this == &from) return *this;
     if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
       InternalSwap(&from);
@@ -294,13 +231,13 @@ class UserToken_Payload final : public ::google::protobuf::Message
   static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const UserToken_Payload& default_instance() {
-    return *reinterpret_cast<const UserToken_Payload*>(
-        &_UserToken_Payload_default_instance_);
+  static const UserTokenPayload& default_instance() {
+    return *reinterpret_cast<const UserTokenPayload*>(
+        &_UserTokenPayload_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 8;
-  friend void swap(UserToken_Payload& a, UserToken_Payload& b) { a.Swap(&b); }
-  inline void Swap(UserToken_Payload* PROTOBUF_NONNULL other) {
+  static constexpr int kIndexInFileMessages = 4;
+  friend void swap(UserTokenPayload& a, UserTokenPayload& b) { a.Swap(&b); }
+  inline void Swap(UserTokenPayload* PROTOBUF_NONNULL other) {
     if (other == this) return;
     if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
       InternalSwap(other);
@@ -308,7 +245,7 @@ class UserToken_Payload final : public ::google::protobuf::Message
       ::google::protobuf::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(UserToken_Payload* PROTOBUF_NONNULL other) {
+  void UnsafeArenaSwap(UserTokenPayload* PROTOBUF_NONNULL other) {
     if (other == this) return;
     ABSL_DCHECK(GetArena() == other->GetArena());
     InternalSwap(other);
@@ -316,13 +253,13 @@ class UserToken_Payload final : public ::google::protobuf::Message
 
   // implements Message ----------------------------------------------
 
-  UserToken_Payload* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<UserToken_Payload>(arena);
+  UserTokenPayload* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<UserTokenPayload>(arena);
   }
   using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const UserToken_Payload& from);
+  void CopyFrom(const UserTokenPayload& from);
   using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const UserToken_Payload& from) { UserToken_Payload::MergeImpl(*this, from); }
+  void MergeFrom(const UserTokenPayload& from) { UserTokenPayload::MergeImpl(*this, from); }
 
   private:
   static void MergeImpl(::google::protobuf::MessageLite& to_msg,
@@ -358,17 +295,17 @@ class UserToken_Payload final : public ::google::protobuf::Message
   private:
   void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
   static void SharedDtor(MessageLite& self);
-  void InternalSwap(UserToken_Payload* PROTOBUF_NONNULL other);
+  void InternalSwap(UserTokenPayload* PROTOBUF_NONNULL other);
  private:
   template <typename T>
   friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "palm.portal.v1.UserToken.Payload"; }
+  static ::absl::string_view FullMessageName() { return "palm.portal.v1.UserTokenPayload"; }
 
-  explicit UserToken_Payload(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  UserToken_Payload(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const UserToken_Payload& from);
-  UserToken_Payload(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, UserToken_Payload&& from) noexcept
-      : UserToken_Payload(arena) {
+  explicit UserTokenPayload(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  UserTokenPayload(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const UserTokenPayload& from);
+  UserTokenPayload(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, UserTokenPayload&& from) noexcept
+      : UserTokenPayload(arena) {
     *this = ::std::move(from);
   }
   const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
@@ -387,17 +324,17 @@ class UserToken_Payload final : public ::google::protobuf::Message
   enum : int {
     kTypeFieldNumber = 1,
   };
-  // .palm.portal.v1.UserIndexResponse.Item.Type type = 1;
+  // .palm.portal.v1.UserType type = 1;
   void clear_type() ;
-  ::palm::portal::v1::UserIndexResponse_Item_Type type() const;
-  void set_type(::palm::portal::v1::UserIndexResponse_Item_Type value);
+  ::palm::portal::v1::UserType type() const;
+  void set_type(::palm::portal::v1::UserType value);
 
   private:
-  ::palm::portal::v1::UserIndexResponse_Item_Type _internal_type() const;
-  void _internal_set_type(::palm::portal::v1::UserIndexResponse_Item_Type value);
+  ::palm::portal::v1::UserType _internal_type() const;
+  void _internal_set_type(::palm::portal::v1::UserType value);
 
   public:
-  // @@protoc_insertion_point(class_scope:palm.portal.v1.UserToken.Payload)
+  // @@protoc_insertion_point(class_scope:palm.portal.v1.UserTokenPayload)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
@@ -420,7 +357,7 @@ class UserToken_Payload final : public ::google::protobuf::Message
     inline explicit Impl_(
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const UserToken_Payload& from_msg);
+        const UserTokenPayload& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
     int type_;
@@ -430,32 +367,33 @@ class UserToken_Payload final : public ::google::protobuf::Message
   friend struct ::TableStruct_portal_2eproto;
 };
 
-extern const ::google::protobuf::internal::ClassDataFull UserToken_Payload_class_data_;
+extern const ::google::protobuf::internal::ClassDataFull UserTokenPayload_class_data_;
 // -------------------------------------------------------------------
 
-class UserToken final : public ::google::protobuf::internal::ZeroFieldsBase
-/* @@protoc_insertion_point(class_definition:palm.portal.v1.UserToken) */ {
+class UserOauth2State final : public ::google::protobuf::Message
+/* @@protoc_insertion_point(class_definition:palm.portal.v1.UserOauth2State) */ {
  public:
-  inline UserToken() : UserToken(nullptr) {}
+  inline UserOauth2State() : UserOauth2State(nullptr) {}
+  ~UserOauth2State() PROTOBUF_FINAL;
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(UserToken* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
+  void operator delete(UserOauth2State* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
     SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(UserToken));
+    ::google::protobuf::internal::SizedDelete(msg, sizeof(UserOauth2State));
   }
 #endif
 
   template <typename = void>
-  explicit PROTOBUF_CONSTEXPR UserToken(::google::protobuf::internal::ConstantInitialized);
+  explicit PROTOBUF_CONSTEXPR UserOauth2State(::google::protobuf::internal::ConstantInitialized);
 
-  inline UserToken(const UserToken& from) : UserToken(nullptr, from) {}
-  inline UserToken(UserToken&& from) noexcept
-      : UserToken(nullptr, ::std::move(from)) {}
-  inline UserToken& operator=(const UserToken& from) {
+  inline UserOauth2State(const UserOauth2State& from) : UserOauth2State(nullptr, from) {}
+  inline UserOauth2State(UserOauth2State&& from) noexcept
+      : UserOauth2State(nullptr, ::std::move(from)) {}
+  inline UserOauth2State& operator=(const UserOauth2State& from) {
     CopyFrom(from);
     return *this;
   }
-  inline UserToken& operator=(UserToken&& from) noexcept {
+  inline UserOauth2State& operator=(UserOauth2State&& from) noexcept {
     if (this == &from) return *this;
     if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
       InternalSwap(&from);
@@ -483,13 +421,13 @@ class UserToken final : public ::google::protobuf::internal::ZeroFieldsBase
   static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
     return default_instance().GetMetadata().reflection;
   }
-  static const UserToken& default_instance() {
-    return *reinterpret_cast<const UserToken*>(
-        &_UserToken_default_instance_);
+  static const UserOauth2State& default_instance() {
+    return *reinterpret_cast<const UserOauth2State*>(
+        &_UserOauth2State_default_instance_);
   }
-  static constexpr int kIndexInFileMessages = 9;
-  friend void swap(UserToken& a, UserToken& b) { a.Swap(&b); }
-  inline void Swap(UserToken* PROTOBUF_NONNULL other) {
+  static constexpr int kIndexInFileMessages = 3;
+  friend void swap(UserOauth2State& a, UserOauth2State& b) { a.Swap(&b); }
+  inline void Swap(UserOauth2State* PROTOBUF_NONNULL other) {
     if (other == this) return;
     if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
       InternalSwap(other);
@@ -497,7 +435,7 @@ class UserToken final : public ::google::protobuf::internal::ZeroFieldsBase
       ::google::protobuf::internal::GenericSwap(this, other);
     }
   }
-  void UnsafeArenaSwap(UserToken* PROTOBUF_NONNULL other) {
+  void UnsafeArenaSwap(UserOauth2State* PROTOBUF_NONNULL other) {
     if (other == this) return;
     ABSL_DCHECK(GetArena() == other->GetArena());
     InternalSwap(other);
@@ -505,169 +443,13 @@ class UserToken final : public ::google::protobuf::internal::ZeroFieldsBase
 
   // implements Message ----------------------------------------------
 
-  UserToken* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::internal::ZeroFieldsBase::DefaultConstruct<UserToken>(arena);
-  }
-  using ::google::protobuf::internal::ZeroFieldsBase::CopyFrom;
-  inline void CopyFrom(const UserToken& from) {
-    ::google::protobuf::internal::ZeroFieldsBase::CopyImpl(*this, from);
-  }
-  using ::google::protobuf::internal::ZeroFieldsBase::MergeFrom;
-  void MergeFrom(const UserToken& from) {
-    ::google::protobuf::internal::ZeroFieldsBase::MergeImpl(*this, from);
-  }
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "palm.portal.v1.UserToken"; }
-
-  explicit UserToken(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  UserToken(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const UserToken& from);
-  UserToken(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, UserToken&& from) noexcept
-      : UserToken(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-  using Payload = UserToken_Payload;
-  using Audience = UserToken_Audience;
-  static constexpr Audience SIGN_IN = UserToken_Audience_SIGN_IN;
-  static constexpr Audience HYDRANGEA_JOB = UserToken_Audience_HYDRANGEA_JOB;
-  static inline bool Audience_IsValid(int value) {
-    return UserToken_Audience_IsValid(value);
-  }
-  static constexpr Audience Audience_MIN = UserToken_Audience_Audience_MIN;
-  static constexpr Audience Audience_MAX = UserToken_Audience_Audience_MAX;
-  static constexpr int Audience_ARRAYSIZE = UserToken_Audience_Audience_ARRAYSIZE;
-  static inline const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Audience_descriptor() {
-    return UserToken_Audience_descriptor();
-  }
-  template <typename T>
-  static inline const ::std::string& Audience_Name(T value) {
-    return UserToken_Audience_Name(value);
-  }
-  static inline bool Audience_Parse(
-      ::absl::string_view name, Audience* PROTOBUF_NONNULL value) {
-    return UserToken_Audience_Parse(name, value);
-  }
-
-  // accessors -------------------------------------------------------
-  // @@protoc_insertion_point(class_scope:palm.portal.v1.UserToken)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 0,
-                                   0, 0,
-                                   2>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  friend struct ::TableStruct_portal_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull UserToken_class_data_;
-// -------------------------------------------------------------------
-
-class UserIndexResponse_Item final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:palm.portal.v1.UserIndexResponse.Item) */ {
- public:
-  inline UserIndexResponse_Item() : UserIndexResponse_Item(nullptr) {}
-  ~UserIndexResponse_Item() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(UserIndexResponse_Item* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(UserIndexResponse_Item));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR UserIndexResponse_Item(::google::protobuf::internal::ConstantInitialized);
-
-  inline UserIndexResponse_Item(const UserIndexResponse_Item& from) : UserIndexResponse_Item(nullptr, from) {}
-  inline UserIndexResponse_Item(UserIndexResponse_Item&& from) noexcept
-      : UserIndexResponse_Item(nullptr, ::std::move(from)) {}
-  inline UserIndexResponse_Item& operator=(const UserIndexResponse_Item& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline UserIndexResponse_Item& operator=(UserIndexResponse_Item&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const UserIndexResponse_Item& default_instance() {
-    return *reinterpret_cast<const UserIndexResponse_Item*>(
-        &_UserIndexResponse_Item_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 6;
-  friend void swap(UserIndexResponse_Item& a, UserIndexResponse_Item& b) { a.Swap(&b); }
-  inline void Swap(UserIndexResponse_Item* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(UserIndexResponse_Item* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  UserIndexResponse_Item* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<UserIndexResponse_Item>(arena);
+  UserOauth2State* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
+    return ::google::protobuf::Message::DefaultConstruct<UserOauth2State>(arena);
   }
   using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const UserIndexResponse_Item& from);
+  void CopyFrom(const UserOauth2State& from);
   using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const UserIndexResponse_Item& from) { UserIndexResponse_Item::MergeImpl(*this, from); }
+  void MergeFrom(const UserOauth2State& from) { UserOauth2State::MergeImpl(*this, from); }
 
   private:
   static void MergeImpl(::google::protobuf::MessageLite& to_msg,
@@ -703,17 +485,17 @@ class UserIndexResponse_Item final : public ::google::protobuf::Message
   private:
   void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
   static void SharedDtor(MessageLite& self);
-  void InternalSwap(UserIndexResponse_Item* PROTOBUF_NONNULL other);
+  void InternalSwap(UserOauth2State* PROTOBUF_NONNULL other);
  private:
   template <typename T>
   friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "palm.portal.v1.UserIndexResponse.Item"; }
+  static ::absl::string_view FullMessageName() { return "palm.portal.v1.UserOauth2State"; }
 
-  explicit UserIndexResponse_Item(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  UserIndexResponse_Item(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const UserIndexResponse_Item& from);
-  UserIndexResponse_Item(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, UserIndexResponse_Item&& from) noexcept
-      : UserIndexResponse_Item(arena) {
+  explicit UserOauth2State(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
+  UserOauth2State(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const UserOauth2State& from);
+  UserOauth2State(
+      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, UserOauth2State&& from) noexcept
+      : UserOauth2State(arena) {
     *this = ::std::move(from);
   }
   const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
@@ -727,325 +509,65 @@ class UserIndexResponse_Item final : public ::google::protobuf::Message
 
   ::google::protobuf::Metadata GetMetadata() const;
   // nested types ----------------------------------------------------
-  using Type = UserIndexResponse_Item_Type;
-  static constexpr Type EMAIL = UserIndexResponse_Item_Type_EMAIL;
-  static constexpr Type SMS = UserIndexResponse_Item_Type_SMS;
-  static constexpr Type GOOGLE_OAUTH2 = UserIndexResponse_Item_Type_GOOGLE_OAUTH2;
-  static constexpr Type WECHAT_OAUTH2 = UserIndexResponse_Item_Type_WECHAT_OAUTH2;
-  static constexpr Type WECHAT_MINI_PROGRAM = UserIndexResponse_Item_Type_WECHAT_MINI_PROGRAM;
-  static constexpr Type FACEBOOK_OAUTH2 = UserIndexResponse_Item_Type_FACEBOOK_OAUTH2;
+  using Type = UserOauth2State_Type;
+  static constexpr Type GOOGLE = UserOauth2State_Type_GOOGLE;
+  static constexpr Type WECHAT = UserOauth2State_Type_WECHAT;
+  static constexpr Type FACEBOOK = UserOauth2State_Type_FACEBOOK;
   static inline bool Type_IsValid(int value) {
-    return UserIndexResponse_Item_Type_IsValid(value);
+    return UserOauth2State_Type_IsValid(value);
   }
-  static constexpr Type Type_MIN = UserIndexResponse_Item_Type_Type_MIN;
-  static constexpr Type Type_MAX = UserIndexResponse_Item_Type_Type_MAX;
-  static constexpr int Type_ARRAYSIZE = UserIndexResponse_Item_Type_Type_ARRAYSIZE;
+  static constexpr Type Type_MIN = UserOauth2State_Type_Type_MIN;
+  static constexpr Type Type_MAX = UserOauth2State_Type_Type_MAX;
+  static constexpr int Type_ARRAYSIZE = UserOauth2State_Type_Type_ARRAYSIZE;
   static inline const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Type_descriptor() {
-    return UserIndexResponse_Item_Type_descriptor();
+    return UserOauth2State_Type_descriptor();
   }
   template <typename T>
   static inline const ::std::string& Type_Name(T value) {
-    return UserIndexResponse_Item_Type_Name(value);
+    return UserOauth2State_Type_Name(value);
   }
   static inline bool Type_Parse(
       ::absl::string_view name, Type* PROTOBUF_NONNULL value) {
-    return UserIndexResponse_Item_Type_Parse(name, value);
+    return UserOauth2State_Type_Parse(name, value);
   }
 
   // accessors -------------------------------------------------------
   enum : int {
-    kSnFieldNumber = 2,
-    kNameFieldNumber = 3,
-    kLabelFieldNumber = 4,
-    kIdFieldNumber = 1,
-    kTypeFieldNumber = 99,
+    kUserFieldNumber = 2,
+    kTypeFieldNumber = 1,
   };
-  // string sn = 2;
-  void clear_sn() ;
-  const ::std::string& sn() const;
+  // optional string user = 2;
+  bool has_user() const;
+  void clear_user() ;
+  const ::std::string& user() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_sn(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_sn();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_sn();
-  void set_allocated_sn(::std::string* PROTOBUF_NULLABLE value);
+  void set_user(Arg_&& arg, Args_... args);
+  ::std::string* PROTOBUF_NONNULL mutable_user();
+  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_user();
+  void set_allocated_user(::std::string* PROTOBUF_NULLABLE value);
 
   private:
-  const ::std::string& _internal_sn() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_sn(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_sn();
+  const ::std::string& _internal_user() const;
+  PROTOBUF_ALWAYS_INLINE void _internal_set_user(const ::std::string& value);
+  ::std::string* PROTOBUF_NONNULL _internal_mutable_user();
 
   public:
-  // string name = 3;
-  void clear_name() ;
-  const ::std::string& name() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_name(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_name();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
-  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_name() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
-
-  public:
-  // string label = 4;
-  void clear_label() ;
-  const ::std::string& label() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_label(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_label();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_label();
-  void set_allocated_label(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_label() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_label(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_label();
-
-  public:
-  // int32 id = 1;
-  void clear_id() ;
-  ::int32_t id() const;
-  void set_id(::int32_t value);
-
-  private:
-  ::int32_t _internal_id() const;
-  void _internal_set_id(::int32_t value);
-
-  public:
-  // .palm.portal.v1.UserIndexResponse.Item.Type type = 99;
+  // .palm.portal.v1.UserOauth2State.Type type = 1;
   void clear_type() ;
-  ::palm::portal::v1::UserIndexResponse_Item_Type type() const;
-  void set_type(::palm::portal::v1::UserIndexResponse_Item_Type value);
+  ::palm::portal::v1::UserOauth2State_Type type() const;
+  void set_type(::palm::portal::v1::UserOauth2State_Type value);
 
   private:
-  ::palm::portal::v1::UserIndexResponse_Item_Type _internal_type() const;
-  void _internal_set_type(::palm::portal::v1::UserIndexResponse_Item_Type value);
+  ::palm::portal::v1::UserOauth2State_Type _internal_type() const;
+  void _internal_set_type(::palm::portal::v1::UserOauth2State_Type value);
 
   public:
-  // @@protoc_insertion_point(class_scope:palm.portal.v1.UserIndexResponse.Item)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 5,
-                                   0, 57,
-                                   7>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const UserIndexResponse_Item& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr sn_;
-    ::google::protobuf::internal::ArenaStringPtr name_;
-    ::google::protobuf::internal::ArenaStringPtr label_;
-    ::int32_t id_;
-    int type_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_portal_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull UserIndexResponse_Item_class_data_;
-// -------------------------------------------------------------------
-
-class SetPasswordForEmailUserRequest final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:palm.portal.v1.SetPasswordForEmailUserRequest) */ {
- public:
-  inline SetPasswordForEmailUserRequest() : SetPasswordForEmailUserRequest(nullptr) {}
-  ~SetPasswordForEmailUserRequest() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(SetPasswordForEmailUserRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(SetPasswordForEmailUserRequest));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR SetPasswordForEmailUserRequest(::google::protobuf::internal::ConstantInitialized);
-
-  inline SetPasswordForEmailUserRequest(const SetPasswordForEmailUserRequest& from) : SetPasswordForEmailUserRequest(nullptr, from) {}
-  inline SetPasswordForEmailUserRequest(SetPasswordForEmailUserRequest&& from) noexcept
-      : SetPasswordForEmailUserRequest(nullptr, ::std::move(from)) {}
-  inline SetPasswordForEmailUserRequest& operator=(const SetPasswordForEmailUserRequest& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline SetPasswordForEmailUserRequest& operator=(SetPasswordForEmailUserRequest&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const SetPasswordForEmailUserRequest& default_instance() {
-    return *reinterpret_cast<const SetPasswordForEmailUserRequest*>(
-        &_SetPasswordForEmailUserRequest_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 5;
-  friend void swap(SetPasswordForEmailUserRequest& a, SetPasswordForEmailUserRequest& b) { a.Swap(&b); }
-  inline void Swap(SetPasswordForEmailUserRequest* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(SetPasswordForEmailUserRequest* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  SetPasswordForEmailUserRequest* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<SetPasswordForEmailUserRequest>(arena);
-  }
-  using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const SetPasswordForEmailUserRequest& from);
-  using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const SetPasswordForEmailUserRequest& from) { SetPasswordForEmailUserRequest::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  private:
-  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ::size_t ByteSizeLong() const final;
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(SetPasswordForEmailUserRequest* PROTOBUF_NONNULL other);
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "palm.portal.v1.SetPasswordForEmailUserRequest"; }
-
-  explicit SetPasswordForEmailUserRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  SetPasswordForEmailUserRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const SetPasswordForEmailUserRequest& from);
-  SetPasswordForEmailUserRequest(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, SetPasswordForEmailUserRequest&& from) noexcept
-      : SetPasswordForEmailUserRequest(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kEmailFieldNumber = 1,
-    kPasswordFieldNumber = 2,
-  };
-  // string email = 1;
-  void clear_email() ;
-  const ::std::string& email() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_email(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_email();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_email();
-  void set_allocated_email(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_email() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_email(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_email();
-
-  public:
-  // string password = 2;
-  void clear_password() ;
-  const ::std::string& password() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_password(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_password();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_password();
-  void set_allocated_password(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_password() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_password(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_password();
-
-  public:
-  // @@protoc_insertion_point(class_scope:palm.portal.v1.SetPasswordForEmailUserRequest)
+  // @@protoc_insertion_point(class_scope:palm.portal.v1.UserOauth2State)
  private:
   class _Internal;
   friend class ::google::protobuf::internal::TcParser;
   static const ::google::protobuf::internal::TcParseTable<1, 2,
-                                   0, 67,
+                                   0, 43,
                                    2>
       _table_;
 
@@ -1063,18 +585,18 @@ class SetPasswordForEmailUserRequest final : public ::google::protobuf::Message
     inline explicit Impl_(
         ::google::protobuf::internal::InternalVisibility visibility,
         ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const SetPasswordForEmailUserRequest& from_msg);
+        const UserOauth2State& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr email_;
-    ::google::protobuf::internal::ArenaStringPtr password_;
+    ::google::protobuf::internal::ArenaStringPtr user_;
+    int type_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_portal_2eproto;
 };
 
-extern const ::google::protobuf::internal::ClassDataFull SetPasswordForEmailUserRequest_class_data_;
+extern const ::google::protobuf::internal::ClassDataFull UserOauth2State_class_data_;
 // -------------------------------------------------------------------
 
 class PasswordBox final : public ::google::protobuf::Message
@@ -1433,44 +955,44 @@ class Pagination final : public ::google::protobuf::Message
     kNextFieldNumber = 5,
     kPreviousFieldNumber = 6,
   };
-  // int32 total = 1;
+  // uint32 total = 1;
   void clear_total() ;
-  ::int32_t total() const;
-  void set_total(::int32_t value);
+  ::uint32_t total() const;
+  void set_total(::uint32_t value);
 
   private:
-  ::int32_t _internal_total() const;
-  void _internal_set_total(::int32_t value);
+  ::uint32_t _internal_total() const;
+  void _internal_set_total(::uint32_t value);
 
   public:
-  // int32 index = 2;
+  // uint32 index = 2;
   void clear_index() ;
-  ::int32_t index() const;
-  void set_index(::int32_t value);
+  ::uint32_t index() const;
+  void set_index(::uint32_t value);
 
   private:
-  ::int32_t _internal_index() const;
-  void _internal_set_index(::int32_t value);
+  ::uint32_t _internal_index() const;
+  void _internal_set_index(::uint32_t value);
 
   public:
-  // int32 size = 3;
+  // uint32 size = 3;
   void clear_size() ;
-  ::int32_t size() const;
-  void set_size(::int32_t value);
+  ::uint32_t size() const;
+  void set_size(::uint32_t value);
 
   private:
-  ::int32_t _internal_size() const;
-  void _internal_set_size(::int32_t value);
+  ::uint32_t _internal_size() const;
+  void _internal_set_size(::uint32_t value);
 
   public:
-  // int32 pages = 4;
+  // uint32 pages = 4;
   void clear_pages() ;
-  ::int32_t pages() const;
-  void set_pages(::int32_t value);
+  ::uint32_t pages() const;
+  void set_pages(::uint32_t value);
 
   private:
-  ::int32_t _internal_pages() const;
-  void _internal_set_pages(::int32_t value);
+  ::uint32_t _internal_pages() const;
+  void _internal_set_pages(::uint32_t value);
 
   public:
   // bool next = 5;
@@ -1519,10 +1041,10 @@ class Pagination final : public ::google::protobuf::Message
         const Pagination& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::int32_t total_;
-    ::int32_t index_;
-    ::int32_t size_;
-    ::int32_t pages_;
+    ::uint32_t total_;
+    ::uint32_t index_;
+    ::uint32_t size_;
+    ::uint32_t pages_;
     bool next_;
     bool previous_;
     PROTOBUF_TSAN_DECLARE_MEMBER
@@ -1679,24 +1201,24 @@ class Page final : public ::google::protobuf::Message
     kIndexFieldNumber = 1,
     kSizeFieldNumber = 2,
   };
-  // int32 index = 1;
+  // uint32 index = 1;
   void clear_index() ;
-  ::int32_t index() const;
-  void set_index(::int32_t value);
+  ::uint32_t index() const;
+  void set_index(::uint32_t value);
 
   private:
-  ::int32_t _internal_index() const;
-  void _internal_set_index(::int32_t value);
+  ::uint32_t _internal_index() const;
+  void _internal_set_index(::uint32_t value);
 
   public:
-  // int32 size = 2;
+  // uint32 size = 2;
   void clear_size() ;
-  ::int32_t size() const;
-  void set_size(::int32_t value);
+  ::uint32_t size() const;
+  void set_size(::uint32_t value);
 
   private:
-  ::int32_t _internal_size() const;
-  void _internal_set_size(::int32_t value);
+  ::uint32_t _internal_size() const;
+  void _internal_set_size(::uint32_t value);
 
   public:
   // @@protoc_insertion_point(class_scope:palm.portal.v1.Page)
@@ -1725,8 +1247,8 @@ class Page final : public ::google::protobuf::Message
         const Page& from_msg);
     ::google::protobuf::internal::HasBits<1> _has_bits_;
     ::google::protobuf::internal::CachedSize _cached_size_;
-    ::int32_t index_;
-    ::int32_t size_;
+    ::uint32_t index_;
+    ::uint32_t size_;
     PROTOBUF_TSAN_DECLARE_MEMBER
   };
   union { Impl_ _impl_; };
@@ -1734,679 +1256,6 @@ class Page final : public ::google::protobuf::Message
 };
 
 extern const ::google::protobuf::internal::ClassDataFull Page_class_data_;
-// -------------------------------------------------------------------
-
-class Oauth2State final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:palm.portal.v1.Oauth2State) */ {
- public:
-  inline Oauth2State() : Oauth2State(nullptr) {}
-  ~Oauth2State() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(Oauth2State* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(Oauth2State));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR Oauth2State(::google::protobuf::internal::ConstantInitialized);
-
-  inline Oauth2State(const Oauth2State& from) : Oauth2State(nullptr, from) {}
-  inline Oauth2State(Oauth2State&& from) noexcept
-      : Oauth2State(nullptr, ::std::move(from)) {}
-  inline Oauth2State& operator=(const Oauth2State& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline Oauth2State& operator=(Oauth2State&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const Oauth2State& default_instance() {
-    return *reinterpret_cast<const Oauth2State*>(
-        &_Oauth2State_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 3;
-  friend void swap(Oauth2State& a, Oauth2State& b) { a.Swap(&b); }
-  inline void Swap(Oauth2State* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(Oauth2State* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  Oauth2State* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<Oauth2State>(arena);
-  }
-  using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const Oauth2State& from);
-  using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const Oauth2State& from) { Oauth2State::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  private:
-  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ::size_t ByteSizeLong() const final;
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(Oauth2State* PROTOBUF_NONNULL other);
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "palm.portal.v1.Oauth2State"; }
-
-  explicit Oauth2State(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  Oauth2State(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Oauth2State& from);
-  Oauth2State(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, Oauth2State&& from) noexcept
-      : Oauth2State(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-  using Type = Oauth2State_Type;
-  static constexpr Type GOOGLE = Oauth2State_Type_GOOGLE;
-  static constexpr Type WECHAT = Oauth2State_Type_WECHAT;
-  static constexpr Type FACEBOOK = Oauth2State_Type_FACEBOOK;
-  static inline bool Type_IsValid(int value) {
-    return Oauth2State_Type_IsValid(value);
-  }
-  static constexpr Type Type_MIN = Oauth2State_Type_Type_MIN;
-  static constexpr Type Type_MAX = Oauth2State_Type_Type_MAX;
-  static constexpr int Type_ARRAYSIZE = Oauth2State_Type_Type_ARRAYSIZE;
-  static inline const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Type_descriptor() {
-    return Oauth2State_Type_descriptor();
-  }
-  template <typename T>
-  static inline const ::std::string& Type_Name(T value) {
-    return Oauth2State_Type_Name(value);
-  }
-  static inline bool Type_Parse(
-      ::absl::string_view name, Type* PROTOBUF_NONNULL value) {
-    return Oauth2State_Type_Parse(name, value);
-  }
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kUserFieldNumber = 2,
-    kTypeFieldNumber = 1,
-  };
-  // optional string user = 2;
-  bool has_user() const;
-  void clear_user() ;
-  const ::std::string& user() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_user(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_user();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_user();
-  void set_allocated_user(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_user() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_user(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_user();
-
-  public:
-  // .palm.portal.v1.Oauth2State.Type type = 1;
-  void clear_type() ;
-  ::palm::portal::v1::Oauth2State_Type type() const;
-  void set_type(::palm::portal::v1::Oauth2State_Type value);
-
-  private:
-  ::palm::portal::v1::Oauth2State_Type _internal_type() const;
-  void _internal_set_type(::palm::portal::v1::Oauth2State_Type value);
-
-  public:
-  // @@protoc_insertion_point(class_scope:palm.portal.v1.Oauth2State)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<1, 2,
-                                   0, 39,
-                                   2>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const Oauth2State& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr user_;
-    int type_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_portal_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull Oauth2State_class_data_;
-// -------------------------------------------------------------------
-
-class CreateUserByEmailRequest final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:palm.portal.v1.CreateUserByEmailRequest) */ {
- public:
-  inline CreateUserByEmailRequest() : CreateUserByEmailRequest(nullptr) {}
-  ~CreateUserByEmailRequest() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(CreateUserByEmailRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(CreateUserByEmailRequest));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR CreateUserByEmailRequest(::google::protobuf::internal::ConstantInitialized);
-
-  inline CreateUserByEmailRequest(const CreateUserByEmailRequest& from) : CreateUserByEmailRequest(nullptr, from) {}
-  inline CreateUserByEmailRequest(CreateUserByEmailRequest&& from) noexcept
-      : CreateUserByEmailRequest(nullptr, ::std::move(from)) {}
-  inline CreateUserByEmailRequest& operator=(const CreateUserByEmailRequest& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline CreateUserByEmailRequest& operator=(CreateUserByEmailRequest&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const CreateUserByEmailRequest& default_instance() {
-    return *reinterpret_cast<const CreateUserByEmailRequest*>(
-        &_CreateUserByEmailRequest_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 4;
-  friend void swap(CreateUserByEmailRequest& a, CreateUserByEmailRequest& b) { a.Swap(&b); }
-  inline void Swap(CreateUserByEmailRequest* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(CreateUserByEmailRequest* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  CreateUserByEmailRequest* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<CreateUserByEmailRequest>(arena);
-  }
-  using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const CreateUserByEmailRequest& from);
-  using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const CreateUserByEmailRequest& from) { CreateUserByEmailRequest::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  private:
-  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ::size_t ByteSizeLong() const final;
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(CreateUserByEmailRequest* PROTOBUF_NONNULL other);
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "palm.portal.v1.CreateUserByEmailRequest"; }
-
-  explicit CreateUserByEmailRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  CreateUserByEmailRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const CreateUserByEmailRequest& from);
-  CreateUserByEmailRequest(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, CreateUserByEmailRequest&& from) noexcept
-      : CreateUserByEmailRequest(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kNameFieldNumber = 1,
-    kEmailFieldNumber = 2,
-    kPasswordFieldNumber = 3,
-  };
-  // string name = 1;
-  void clear_name() ;
-  const ::std::string& name() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_name(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_name();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_name();
-  void set_allocated_name(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_name() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_name(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_name();
-
-  public:
-  // string email = 2;
-  void clear_email() ;
-  const ::std::string& email() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_email(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_email();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_email();
-  void set_allocated_email(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_email() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_email(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_email();
-
-  public:
-  // string password = 3;
-  void clear_password() ;
-  const ::std::string& password() const;
-  template <typename Arg_ = const ::std::string&, typename... Args_>
-  void set_password(Arg_&& arg, Args_... args);
-  ::std::string* PROTOBUF_NONNULL mutable_password();
-  [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_password();
-  void set_allocated_password(::std::string* PROTOBUF_NULLABLE value);
-
-  private:
-  const ::std::string& _internal_password() const;
-  PROTOBUF_ALWAYS_INLINE void _internal_set_password(const ::std::string& value);
-  ::std::string* PROTOBUF_NONNULL _internal_mutable_password();
-
-  public:
-  // @@protoc_insertion_point(class_scope:palm.portal.v1.CreateUserByEmailRequest)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<2, 3,
-                                   0, 65,
-                                   2>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const CreateUserByEmailRequest& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::internal::ArenaStringPtr name_;
-    ::google::protobuf::internal::ArenaStringPtr email_;
-    ::google::protobuf::internal::ArenaStringPtr password_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_portal_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull CreateUserByEmailRequest_class_data_;
-// -------------------------------------------------------------------
-
-class UserIndexResponse final : public ::google::protobuf::Message
-/* @@protoc_insertion_point(class_definition:palm.portal.v1.UserIndexResponse) */ {
- public:
-  inline UserIndexResponse() : UserIndexResponse(nullptr) {}
-  ~UserIndexResponse() PROTOBUF_FINAL;
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-  void operator delete(UserIndexResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
-    SharedDtor(*msg);
-    ::google::protobuf::internal::SizedDelete(msg, sizeof(UserIndexResponse));
-  }
-#endif
-
-  template <typename = void>
-  explicit PROTOBUF_CONSTEXPR UserIndexResponse(::google::protobuf::internal::ConstantInitialized);
-
-  inline UserIndexResponse(const UserIndexResponse& from) : UserIndexResponse(nullptr, from) {}
-  inline UserIndexResponse(UserIndexResponse&& from) noexcept
-      : UserIndexResponse(nullptr, ::std::move(from)) {}
-  inline UserIndexResponse& operator=(const UserIndexResponse& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline UserIndexResponse& operator=(UserIndexResponse&& from) noexcept {
-    if (this == &from) return *this;
-    if (::google::protobuf::internal::CanMoveWithInternalSwap(GetArena(), from.GetArena())) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  inline const ::google::protobuf::UnknownFieldSet& unknown_fields() const
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance);
-  }
-  inline ::google::protobuf::UnknownFieldSet* PROTOBUF_NONNULL mutable_unknown_fields()
-      ABSL_ATTRIBUTE_LIFETIME_BOUND {
-    return _internal_metadata_.mutable_unknown_fields<::google::protobuf::UnknownFieldSet>();
-  }
-
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL descriptor() {
-    return GetDescriptor();
-  }
-  static const ::google::protobuf::Descriptor* PROTOBUF_NONNULL GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::google::protobuf::Reflection* PROTOBUF_NONNULL GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const UserIndexResponse& default_instance() {
-    return *reinterpret_cast<const UserIndexResponse*>(
-        &_UserIndexResponse_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages = 7;
-  friend void swap(UserIndexResponse& a, UserIndexResponse& b) { a.Swap(&b); }
-  inline void Swap(UserIndexResponse* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    if (::google::protobuf::internal::CanUseInternalSwap(GetArena(), other->GetArena())) {
-      InternalSwap(other);
-    } else {
-      ::google::protobuf::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(UserIndexResponse* PROTOBUF_NONNULL other) {
-    if (other == this) return;
-    ABSL_DCHECK(GetArena() == other->GetArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  UserIndexResponse* PROTOBUF_NONNULL New(::google::protobuf::Arena* PROTOBUF_NULLABLE arena = nullptr) const {
-    return ::google::protobuf::Message::DefaultConstruct<UserIndexResponse>(arena);
-  }
-  using ::google::protobuf::Message::CopyFrom;
-  void CopyFrom(const UserIndexResponse& from);
-  using ::google::protobuf::Message::MergeFrom;
-  void MergeFrom(const UserIndexResponse& from) { UserIndexResponse::MergeImpl(*this, from); }
-
-  private:
-  static void MergeImpl(::google::protobuf::MessageLite& to_msg,
-                        const ::google::protobuf::MessageLite& from_msg);
-
-  public:
-  bool IsInitialized() const {
-    return true;
-  }
-  ABSL_ATTRIBUTE_REINITIALIZES void Clear() PROTOBUF_FINAL;
-  #if defined(PROTOBUF_CUSTOM_VTABLE)
-  private:
-  static ::size_t ByteSizeLong(const ::google::protobuf::MessageLite& msg);
-  static ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      const ::google::protobuf::MessageLite& msg, ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream);
-
-  public:
-  ::size_t ByteSizeLong() const { return ByteSizeLong(*this); }
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-    return _InternalSerialize(*this, target, stream);
-  }
-  #else   // PROTOBUF_CUSTOM_VTABLE
-  ::size_t ByteSizeLong() const final;
-  ::uint8_t* PROTOBUF_NONNULL _InternalSerialize(
-      ::uint8_t* PROTOBUF_NONNULL target,
-      ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const final;
-  #endif  // PROTOBUF_CUSTOM_VTABLE
-  int GetCachedSize() const { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static void SharedDtor(MessageLite& self);
-  void InternalSwap(UserIndexResponse* PROTOBUF_NONNULL other);
- private:
-  template <typename T>
-  friend ::absl::string_view(::google::protobuf::internal::GetAnyMessageName)();
-  static ::absl::string_view FullMessageName() { return "palm.portal.v1.UserIndexResponse"; }
-
-  explicit UserIndexResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  UserIndexResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const UserIndexResponse& from);
-  UserIndexResponse(
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, UserIndexResponse&& from) noexcept
-      : UserIndexResponse(arena) {
-    *this = ::std::move(from);
-  }
-  const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL GetClassData() const PROTOBUF_FINAL;
-  static void* PROTOBUF_NONNULL PlacementNew_(
-      const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-      ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-  static constexpr auto InternalNewImpl_();
-
- public:
-  static constexpr auto InternalGenerateClassData_();
-
-  ::google::protobuf::Metadata GetMetadata() const;
-  // nested types ----------------------------------------------------
-  using Item = UserIndexResponse_Item;
-
-  // accessors -------------------------------------------------------
-  enum : int {
-    kItemsFieldNumber = 1,
-    kPaginationFieldNumber = 9,
-  };
-  // repeated .palm.portal.v1.UserIndexResponse.Item items = 1;
-  int items_size() const;
-  private:
-  int _internal_items_size() const;
-
-  public:
-  void clear_items() ;
-  ::palm::portal::v1::UserIndexResponse_Item* PROTOBUF_NONNULL mutable_items(int index);
-  ::google::protobuf::RepeatedPtrField<::palm::portal::v1::UserIndexResponse_Item>* PROTOBUF_NONNULL mutable_items();
-
-  private:
-  const ::google::protobuf::RepeatedPtrField<::palm::portal::v1::UserIndexResponse_Item>& _internal_items() const;
-  ::google::protobuf::RepeatedPtrField<::palm::portal::v1::UserIndexResponse_Item>* PROTOBUF_NONNULL _internal_mutable_items();
-  public:
-  const ::palm::portal::v1::UserIndexResponse_Item& items(int index) const;
-  ::palm::portal::v1::UserIndexResponse_Item* PROTOBUF_NONNULL add_items();
-  const ::google::protobuf::RepeatedPtrField<::palm::portal::v1::UserIndexResponse_Item>& items() const;
-  // .palm.portal.v1.Pagination pagination = 9;
-  bool has_pagination() const;
-  void clear_pagination() ;
-  const ::palm::portal::v1::Pagination& pagination() const;
-  [[nodiscard]] ::palm::portal::v1::Pagination* PROTOBUF_NULLABLE release_pagination();
-  ::palm::portal::v1::Pagination* PROTOBUF_NONNULL mutable_pagination();
-  void set_allocated_pagination(::palm::portal::v1::Pagination* PROTOBUF_NULLABLE value);
-  void unsafe_arena_set_allocated_pagination(::palm::portal::v1::Pagination* PROTOBUF_NULLABLE value);
-  ::palm::portal::v1::Pagination* PROTOBUF_NULLABLE unsafe_arena_release_pagination();
-
-  private:
-  const ::palm::portal::v1::Pagination& _internal_pagination() const;
-  ::palm::portal::v1::Pagination* PROTOBUF_NONNULL _internal_mutable_pagination();
-
-  public:
-  // @@protoc_insertion_point(class_scope:palm.portal.v1.UserIndexResponse)
- private:
-  class _Internal;
-  friend class ::google::protobuf::internal::TcParser;
-  static const ::google::protobuf::internal::TcParseTable<0, 2,
-                                   2, 0,
-                                   2>
-      _table_;
-
-  friend class ::google::protobuf::MessageLite;
-  friend class ::google::protobuf::Arena;
-  template <typename T>
-  friend class ::google::protobuf::Arena::InternalHelper;
-  using InternalArenaConstructable_ = void;
-  using DestructorSkippable_ = void;
-  struct Impl_ {
-    inline explicit constexpr Impl_(::google::protobuf::internal::ConstantInitialized) noexcept;
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena);
-    inline explicit Impl_(
-        ::google::protobuf::internal::InternalVisibility visibility,
-        ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-        const UserIndexResponse& from_msg);
-    ::google::protobuf::internal::HasBits<1> _has_bits_;
-    ::google::protobuf::internal::CachedSize _cached_size_;
-    ::google::protobuf::RepeatedPtrField< ::palm::portal::v1::UserIndexResponse_Item > items_;
-    ::palm::portal::v1::Pagination* PROTOBUF_NULLABLE pagination_;
-    PROTOBUF_TSAN_DECLARE_MEMBER
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_portal_2eproto;
-};
-
-extern const ::google::protobuf::internal::ClassDataFull UserIndexResponse_class_data_;
 
 // ===================================================================
 
@@ -2518,52 +1367,52 @@ inline void PasswordBox::_internal_set_salt(double value) {
 
 // Page
 
-// int32 index = 1;
+// uint32 index = 1;
 inline void Page::clear_index() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.index_ = 0;
+  _impl_.index_ = 0u;
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000001U);
 }
-inline ::int32_t Page::index() const {
+inline ::uint32_t Page::index() const {
   // @@protoc_insertion_point(field_get:palm.portal.v1.Page.index)
   return _internal_index();
 }
-inline void Page::set_index(::int32_t value) {
+inline void Page::set_index(::uint32_t value) {
   _internal_set_index(value);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   // @@protoc_insertion_point(field_set:palm.portal.v1.Page.index)
 }
-inline ::int32_t Page::_internal_index() const {
+inline ::uint32_t Page::_internal_index() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.index_;
 }
-inline void Page::_internal_set_index(::int32_t value) {
+inline void Page::_internal_set_index(::uint32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.index_ = value;
 }
 
-// int32 size = 2;
+// uint32 size = 2;
 inline void Page::clear_size() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.size_ = 0;
+  _impl_.size_ = 0u;
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000002U);
 }
-inline ::int32_t Page::size() const {
+inline ::uint32_t Page::size() const {
   // @@protoc_insertion_point(field_get:palm.portal.v1.Page.size)
   return _internal_size();
 }
-inline void Page::set_size(::int32_t value) {
+inline void Page::set_size(::uint32_t value) {
   _internal_set_size(value);
   SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_set:palm.portal.v1.Page.size)
 }
-inline ::int32_t Page::_internal_size() const {
+inline ::uint32_t Page::_internal_size() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.size_;
 }
-inline void Page::_internal_set_size(::int32_t value) {
+inline void Page::_internal_set_size(::uint32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.size_ = value;
 }
@@ -2572,102 +1421,102 @@ inline void Page::_internal_set_size(::int32_t value) {
 
 // Pagination
 
-// int32 total = 1;
+// uint32 total = 1;
 inline void Pagination::clear_total() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.total_ = 0;
+  _impl_.total_ = 0u;
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000001U);
 }
-inline ::int32_t Pagination::total() const {
+inline ::uint32_t Pagination::total() const {
   // @@protoc_insertion_point(field_get:palm.portal.v1.Pagination.total)
   return _internal_total();
 }
-inline void Pagination::set_total(::int32_t value) {
+inline void Pagination::set_total(::uint32_t value) {
   _internal_set_total(value);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   // @@protoc_insertion_point(field_set:palm.portal.v1.Pagination.total)
 }
-inline ::int32_t Pagination::_internal_total() const {
+inline ::uint32_t Pagination::_internal_total() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.total_;
 }
-inline void Pagination::_internal_set_total(::int32_t value) {
+inline void Pagination::_internal_set_total(::uint32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.total_ = value;
 }
 
-// int32 index = 2;
+// uint32 index = 2;
 inline void Pagination::clear_index() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.index_ = 0;
+  _impl_.index_ = 0u;
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000002U);
 }
-inline ::int32_t Pagination::index() const {
+inline ::uint32_t Pagination::index() const {
   // @@protoc_insertion_point(field_get:palm.portal.v1.Pagination.index)
   return _internal_index();
 }
-inline void Pagination::set_index(::int32_t value) {
+inline void Pagination::set_index(::uint32_t value) {
   _internal_set_index(value);
   SetHasBit(_impl_._has_bits_[0], 0x00000002U);
   // @@protoc_insertion_point(field_set:palm.portal.v1.Pagination.index)
 }
-inline ::int32_t Pagination::_internal_index() const {
+inline ::uint32_t Pagination::_internal_index() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.index_;
 }
-inline void Pagination::_internal_set_index(::int32_t value) {
+inline void Pagination::_internal_set_index(::uint32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.index_ = value;
 }
 
-// int32 size = 3;
+// uint32 size = 3;
 inline void Pagination::clear_size() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.size_ = 0;
+  _impl_.size_ = 0u;
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000004U);
 }
-inline ::int32_t Pagination::size() const {
+inline ::uint32_t Pagination::size() const {
   // @@protoc_insertion_point(field_get:palm.portal.v1.Pagination.size)
   return _internal_size();
 }
-inline void Pagination::set_size(::int32_t value) {
+inline void Pagination::set_size(::uint32_t value) {
   _internal_set_size(value);
   SetHasBit(_impl_._has_bits_[0], 0x00000004U);
   // @@protoc_insertion_point(field_set:palm.portal.v1.Pagination.size)
 }
-inline ::int32_t Pagination::_internal_size() const {
+inline ::uint32_t Pagination::_internal_size() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.size_;
 }
-inline void Pagination::_internal_set_size(::int32_t value) {
+inline void Pagination::_internal_set_size(::uint32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.size_ = value;
 }
 
-// int32 pages = 4;
+// uint32 pages = 4;
 inline void Pagination::clear_pages() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.pages_ = 0;
+  _impl_.pages_ = 0u;
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000008U);
 }
-inline ::int32_t Pagination::pages() const {
+inline ::uint32_t Pagination::pages() const {
   // @@protoc_insertion_point(field_get:palm.portal.v1.Pagination.pages)
   return _internal_pages();
 }
-inline void Pagination::set_pages(::int32_t value) {
+inline void Pagination::set_pages(::uint32_t value) {
   _internal_set_pages(value);
   SetHasBit(_impl_._has_bits_[0], 0x00000008U);
   // @@protoc_insertion_point(field_set:palm.portal.v1.Pagination.pages)
 }
-inline ::int32_t Pagination::_internal_pages() const {
+inline ::uint32_t Pagination::_internal_pages() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.pages_;
 }
-inline void Pagination::_internal_set_pages(::int32_t value) {
+inline void Pagination::_internal_set_pages(::uint32_t value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.pages_ = value;
 }
@@ -2724,78 +1573,78 @@ inline void Pagination::_internal_set_previous(bool value) {
 
 // -------------------------------------------------------------------
 
-// Oauth2State
+// UserOauth2State
 
-// .palm.portal.v1.Oauth2State.Type type = 1;
-inline void Oauth2State::clear_type() {
+// .palm.portal.v1.UserOauth2State.Type type = 1;
+inline void UserOauth2State::clear_type() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.type_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000002U);
 }
-inline ::palm::portal::v1::Oauth2State_Type Oauth2State::type() const {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.Oauth2State.type)
+inline ::palm::portal::v1::UserOauth2State_Type UserOauth2State::type() const {
+  // @@protoc_insertion_point(field_get:palm.portal.v1.UserOauth2State.type)
   return _internal_type();
 }
-inline void Oauth2State::set_type(::palm::portal::v1::Oauth2State_Type value) {
+inline void UserOauth2State::set_type(::palm::portal::v1::UserOauth2State_Type value) {
   _internal_set_type(value);
   SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  // @@protoc_insertion_point(field_set:palm.portal.v1.Oauth2State.type)
+  // @@protoc_insertion_point(field_set:palm.portal.v1.UserOauth2State.type)
 }
-inline ::palm::portal::v1::Oauth2State_Type Oauth2State::_internal_type() const {
+inline ::palm::portal::v1::UserOauth2State_Type UserOauth2State::_internal_type() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return static_cast<::palm::portal::v1::Oauth2State_Type>(_impl_.type_);
+  return static_cast<::palm::portal::v1::UserOauth2State_Type>(_impl_.type_);
 }
-inline void Oauth2State::_internal_set_type(::palm::portal::v1::Oauth2State_Type value) {
+inline void UserOauth2State::_internal_set_type(::palm::portal::v1::UserOauth2State_Type value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.type_ = value;
 }
 
 // optional string user = 2;
-inline bool Oauth2State::has_user() const {
+inline bool UserOauth2State::has_user() const {
   bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000001U);
   return value;
 }
-inline void Oauth2State::clear_user() {
+inline void UserOauth2State::clear_user() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.user_.ClearToEmpty();
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000001U);
 }
-inline const ::std::string& Oauth2State::user() const
+inline const ::std::string& UserOauth2State::user() const
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.Oauth2State.user)
+  // @@protoc_insertion_point(field_get:palm.portal.v1.UserOauth2State.user)
   return _internal_user();
 }
 template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void Oauth2State::set_user(Arg_&& arg, Args_... args) {
+PROTOBUF_ALWAYS_INLINE void UserOauth2State::set_user(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   _impl_.user_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.Oauth2State.user)
+  // @@protoc_insertion_point(field_set:palm.portal.v1.UserOauth2State.user)
 }
-inline ::std::string* PROTOBUF_NONNULL Oauth2State::mutable_user()
+inline ::std::string* PROTOBUF_NONNULL UserOauth2State::mutable_user()
     ABSL_ATTRIBUTE_LIFETIME_BOUND {
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
   ::std::string* _s = _internal_mutable_user();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.Oauth2State.user)
+  // @@protoc_insertion_point(field_mutable:palm.portal.v1.UserOauth2State.user)
   return _s;
 }
-inline const ::std::string& Oauth2State::_internal_user() const {
+inline const ::std::string& UserOauth2State::_internal_user() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
   return _impl_.user_.Get();
 }
-inline void Oauth2State::_internal_set_user(const ::std::string& value) {
+inline void UserOauth2State::_internal_set_user(const ::std::string& value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.user_.Set(value, GetArena());
 }
-inline ::std::string* PROTOBUF_NONNULL Oauth2State::_internal_mutable_user() {
+inline ::std::string* PROTOBUF_NONNULL UserOauth2State::_internal_mutable_user() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   return _impl_.user_.Mutable( GetArena());
 }
-inline ::std::string* PROTOBUF_NULLABLE Oauth2State::release_user() {
+inline ::std::string* PROTOBUF_NULLABLE UserOauth2State::release_user() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.Oauth2State.user)
+  // @@protoc_insertion_point(field_release:palm.portal.v1.UserOauth2State.user)
   if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
     return nullptr;
   }
@@ -2806,7 +1655,7 @@ inline ::std::string* PROTOBUF_NULLABLE Oauth2State::release_user() {
   }
   return released;
 }
-inline void Oauth2State::set_allocated_user(::std::string* PROTOBUF_NULLABLE value) {
+inline void UserOauth2State::set_allocated_user(::std::string* PROTOBUF_NULLABLE value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   if (value != nullptr) {
     SetHasBit(_impl_._has_bits_[0], 0x00000001U);
@@ -2817,782 +1666,37 @@ inline void Oauth2State::set_allocated_user(::std::string* PROTOBUF_NULLABLE val
   if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.user_.IsDefault()) {
     _impl_.user_.Set("", GetArena());
   }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.Oauth2State.user)
+  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.UserOauth2State.user)
 }
 
 // -------------------------------------------------------------------
 
-// CreateUserByEmailRequest
+// UserTokenPayload
 
-// string name = 1;
-inline void CreateUserByEmailRequest::clear_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.name_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000001U);
-}
-inline const ::std::string& CreateUserByEmailRequest::name() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.CreateUserByEmailRequest.name)
-  return _internal_name();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void CreateUserByEmailRequest::set_name(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.CreateUserByEmailRequest.name)
-}
-inline ::std::string* PROTOBUF_NONNULL CreateUserByEmailRequest::mutable_name()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  ::std::string* _s = _internal_mutable_name();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.CreateUserByEmailRequest.name)
-  return _s;
-}
-inline const ::std::string& CreateUserByEmailRequest::_internal_name() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.name_.Get();
-}
-inline void CreateUserByEmailRequest::_internal_set_name(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.name_.Set(value, GetArena());
-}
-inline ::std::string* PROTOBUF_NONNULL CreateUserByEmailRequest::_internal_mutable_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.name_.Mutable( GetArena());
-}
-inline ::std::string* PROTOBUF_NULLABLE CreateUserByEmailRequest::release_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.CreateUserByEmailRequest.name)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-  auto* released = _impl_.name_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.name_.Set("", GetArena());
-  }
-  return released;
-}
-inline void CreateUserByEmailRequest::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-  }
-  _impl_.name_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
-    _impl_.name_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.CreateUserByEmailRequest.name)
-}
-
-// string email = 2;
-inline void CreateUserByEmailRequest::clear_email() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.email_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000002U);
-}
-inline const ::std::string& CreateUserByEmailRequest::email() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.CreateUserByEmailRequest.email)
-  return _internal_email();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void CreateUserByEmailRequest::set_email(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.email_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.CreateUserByEmailRequest.email)
-}
-inline ::std::string* PROTOBUF_NONNULL CreateUserByEmailRequest::mutable_email()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::std::string* _s = _internal_mutable_email();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.CreateUserByEmailRequest.email)
-  return _s;
-}
-inline const ::std::string& CreateUserByEmailRequest::_internal_email() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.email_.Get();
-}
-inline void CreateUserByEmailRequest::_internal_set_email(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.email_.Set(value, GetArena());
-}
-inline ::std::string* PROTOBUF_NONNULL CreateUserByEmailRequest::_internal_mutable_email() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.email_.Mutable( GetArena());
-}
-inline ::std::string* PROTOBUF_NULLABLE CreateUserByEmailRequest::release_email() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.CreateUserByEmailRequest.email)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  auto* released = _impl_.email_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.email_.Set("", GetArena());
-  }
-  return released;
-}
-inline void CreateUserByEmailRequest::set_allocated_email(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-  _impl_.email_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.email_.IsDefault()) {
-    _impl_.email_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.CreateUserByEmailRequest.email)
-}
-
-// string password = 3;
-inline void CreateUserByEmailRequest::clear_password() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.password_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000004U);
-}
-inline const ::std::string& CreateUserByEmailRequest::password() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.CreateUserByEmailRequest.password)
-  return _internal_password();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void CreateUserByEmailRequest::set_password(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  _impl_.password_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.CreateUserByEmailRequest.password)
-}
-inline ::std::string* PROTOBUF_NONNULL CreateUserByEmailRequest::mutable_password()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  ::std::string* _s = _internal_mutable_password();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.CreateUserByEmailRequest.password)
-  return _s;
-}
-inline const ::std::string& CreateUserByEmailRequest::_internal_password() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.password_.Get();
-}
-inline void CreateUserByEmailRequest::_internal_set_password(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.password_.Set(value, GetArena());
-}
-inline ::std::string* PROTOBUF_NONNULL CreateUserByEmailRequest::_internal_mutable_password() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.password_.Mutable( GetArena());
-}
-inline ::std::string* PROTOBUF_NULLABLE CreateUserByEmailRequest::release_password() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.CreateUserByEmailRequest.password)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
-  auto* released = _impl_.password_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.password_.Set("", GetArena());
-  }
-  return released;
-}
-inline void CreateUserByEmailRequest::set_allocated_password(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
-  }
-  _impl_.password_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.password_.IsDefault()) {
-    _impl_.password_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.CreateUserByEmailRequest.password)
-}
-
-// -------------------------------------------------------------------
-
-// SetPasswordForEmailUserRequest
-
-// string email = 1;
-inline void SetPasswordForEmailUserRequest::clear_email() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.email_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000001U);
-}
-inline const ::std::string& SetPasswordForEmailUserRequest::email() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.SetPasswordForEmailUserRequest.email)
-  return _internal_email();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void SetPasswordForEmailUserRequest::set_email(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.email_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.SetPasswordForEmailUserRequest.email)
-}
-inline ::std::string* PROTOBUF_NONNULL SetPasswordForEmailUserRequest::mutable_email()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  ::std::string* _s = _internal_mutable_email();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.SetPasswordForEmailUserRequest.email)
-  return _s;
-}
-inline const ::std::string& SetPasswordForEmailUserRequest::_internal_email() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.email_.Get();
-}
-inline void SetPasswordForEmailUserRequest::_internal_set_email(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.email_.Set(value, GetArena());
-}
-inline ::std::string* PROTOBUF_NONNULL SetPasswordForEmailUserRequest::_internal_mutable_email() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.email_.Mutable( GetArena());
-}
-inline ::std::string* PROTOBUF_NULLABLE SetPasswordForEmailUserRequest::release_email() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.SetPasswordForEmailUserRequest.email)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-  auto* released = _impl_.email_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.email_.Set("", GetArena());
-  }
-  return released;
-}
-inline void SetPasswordForEmailUserRequest::set_allocated_email(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-  }
-  _impl_.email_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.email_.IsDefault()) {
-    _impl_.email_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.SetPasswordForEmailUserRequest.email)
-}
-
-// string password = 2;
-inline void SetPasswordForEmailUserRequest::clear_password() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.password_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000002U);
-}
-inline const ::std::string& SetPasswordForEmailUserRequest::password() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.SetPasswordForEmailUserRequest.password)
-  return _internal_password();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void SetPasswordForEmailUserRequest::set_password(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.password_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.SetPasswordForEmailUserRequest.password)
-}
-inline ::std::string* PROTOBUF_NONNULL SetPasswordForEmailUserRequest::mutable_password()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::std::string* _s = _internal_mutable_password();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.SetPasswordForEmailUserRequest.password)
-  return _s;
-}
-inline const ::std::string& SetPasswordForEmailUserRequest::_internal_password() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.password_.Get();
-}
-inline void SetPasswordForEmailUserRequest::_internal_set_password(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.password_.Set(value, GetArena());
-}
-inline ::std::string* PROTOBUF_NONNULL SetPasswordForEmailUserRequest::_internal_mutable_password() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.password_.Mutable( GetArena());
-}
-inline ::std::string* PROTOBUF_NULLABLE SetPasswordForEmailUserRequest::release_password() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.SetPasswordForEmailUserRequest.password)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  auto* released = _impl_.password_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.password_.Set("", GetArena());
-  }
-  return released;
-}
-inline void SetPasswordForEmailUserRequest::set_allocated_password(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-  _impl_.password_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.password_.IsDefault()) {
-    _impl_.password_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.SetPasswordForEmailUserRequest.password)
-}
-
-// -------------------------------------------------------------------
-
-// UserIndexResponse_Item
-
-// int32 id = 1;
-inline void UserIndexResponse_Item::clear_id() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.id_ = 0;
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000008U);
-}
-inline ::int32_t UserIndexResponse_Item::id() const {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.UserIndexResponse.Item.id)
-  return _internal_id();
-}
-inline void UserIndexResponse_Item::set_id(::int32_t value) {
-  _internal_set_id(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000008U);
-  // @@protoc_insertion_point(field_set:palm.portal.v1.UserIndexResponse.Item.id)
-}
-inline ::int32_t UserIndexResponse_Item::_internal_id() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.id_;
-}
-inline void UserIndexResponse_Item::_internal_set_id(::int32_t value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.id_ = value;
-}
-
-// string sn = 2;
-inline void UserIndexResponse_Item::clear_sn() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.sn_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000001U);
-}
-inline const ::std::string& UserIndexResponse_Item::sn() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.UserIndexResponse.Item.sn)
-  return _internal_sn();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void UserIndexResponse_Item::set_sn(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.sn_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.UserIndexResponse.Item.sn)
-}
-inline ::std::string* PROTOBUF_NONNULL UserIndexResponse_Item::mutable_sn()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  ::std::string* _s = _internal_mutable_sn();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.UserIndexResponse.Item.sn)
-  return _s;
-}
-inline const ::std::string& UserIndexResponse_Item::_internal_sn() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.sn_.Get();
-}
-inline void UserIndexResponse_Item::_internal_set_sn(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.sn_.Set(value, GetArena());
-}
-inline ::std::string* PROTOBUF_NONNULL UserIndexResponse_Item::_internal_mutable_sn() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.sn_.Mutable( GetArena());
-}
-inline ::std::string* PROTOBUF_NULLABLE UserIndexResponse_Item::release_sn() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.UserIndexResponse.Item.sn)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000001U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-  auto* released = _impl_.sn_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.sn_.Set("", GetArena());
-  }
-  return released;
-}
-inline void UserIndexResponse_Item::set_allocated_sn(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000001U);
-  }
-  _impl_.sn_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.sn_.IsDefault()) {
-    _impl_.sn_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.UserIndexResponse.Item.sn)
-}
-
-// string name = 3;
-inline void UserIndexResponse_Item::clear_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.name_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000002U);
-}
-inline const ::std::string& UserIndexResponse_Item::name() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.UserIndexResponse.Item.name)
-  return _internal_name();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void UserIndexResponse_Item::set_name(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.name_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.UserIndexResponse.Item.name)
-}
-inline ::std::string* PROTOBUF_NONNULL UserIndexResponse_Item::mutable_name()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::std::string* _s = _internal_mutable_name();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.UserIndexResponse.Item.name)
-  return _s;
-}
-inline const ::std::string& UserIndexResponse_Item::_internal_name() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.name_.Get();
-}
-inline void UserIndexResponse_Item::_internal_set_name(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.name_.Set(value, GetArena());
-}
-inline ::std::string* PROTOBUF_NONNULL UserIndexResponse_Item::_internal_mutable_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.name_.Mutable( GetArena());
-}
-inline ::std::string* PROTOBUF_NULLABLE UserIndexResponse_Item::release_name() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.UserIndexResponse.Item.name)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000002U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  auto* released = _impl_.name_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.name_.Set("", GetArena());
-  }
-  return released;
-}
-inline void UserIndexResponse_Item::set_allocated_name(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-  _impl_.name_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.name_.IsDefault()) {
-    _impl_.name_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.UserIndexResponse.Item.name)
-}
-
-// string label = 4;
-inline void UserIndexResponse_Item::clear_label() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.label_.ClearToEmpty();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000004U);
-}
-inline const ::std::string& UserIndexResponse_Item::label() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.UserIndexResponse.Item.label)
-  return _internal_label();
-}
-template <typename Arg_, typename... Args_>
-PROTOBUF_ALWAYS_INLINE void UserIndexResponse_Item::set_label(Arg_&& arg, Args_... args) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  _impl_.label_.Set(static_cast<Arg_&&>(arg), args..., GetArena());
-  // @@protoc_insertion_point(field_set:palm.portal.v1.UserIndexResponse.Item.label)
-}
-inline ::std::string* PROTOBUF_NONNULL UserIndexResponse_Item::mutable_label()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  ::std::string* _s = _internal_mutable_label();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.UserIndexResponse.Item.label)
-  return _s;
-}
-inline const ::std::string& UserIndexResponse_Item::_internal_label() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.label_.Get();
-}
-inline void UserIndexResponse_Item::_internal_set_label(const ::std::string& value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.label_.Set(value, GetArena());
-}
-inline ::std::string* PROTOBUF_NONNULL UserIndexResponse_Item::_internal_mutable_label() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _impl_.label_.Mutable( GetArena());
-}
-inline ::std::string* PROTOBUF_NULLABLE UserIndexResponse_Item::release_label() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.UserIndexResponse.Item.label)
-  if (!CheckHasBit(_impl_._has_bits_[0], 0x00000004U)) {
-    return nullptr;
-  }
-  ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
-  auto* released = _impl_.label_.Release();
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString()) {
-    _impl_.label_.Set("", GetArena());
-  }
-  return released;
-}
-inline void UserIndexResponse_Item::set_allocated_label(::std::string* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000004U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000004U);
-  }
-  _impl_.label_.SetAllocated(value, GetArena());
-  if (::google::protobuf::internal::DebugHardenForceCopyDefaultString() && _impl_.label_.IsDefault()) {
-    _impl_.label_.Set("", GetArena());
-  }
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.UserIndexResponse.Item.label)
-}
-
-// .palm.portal.v1.UserIndexResponse.Item.Type type = 99;
-inline void UserIndexResponse_Item::clear_type() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.type_ = 0;
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000010U);
-}
-inline ::palm::portal::v1::UserIndexResponse_Item_Type UserIndexResponse_Item::type() const {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.UserIndexResponse.Item.type)
-  return _internal_type();
-}
-inline void UserIndexResponse_Item::set_type(::palm::portal::v1::UserIndexResponse_Item_Type value) {
-  _internal_set_type(value);
-  SetHasBit(_impl_._has_bits_[0], 0x00000010U);
-  // @@protoc_insertion_point(field_set:palm.portal.v1.UserIndexResponse.Item.type)
-}
-inline ::palm::portal::v1::UserIndexResponse_Item_Type UserIndexResponse_Item::_internal_type() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return static_cast<::palm::portal::v1::UserIndexResponse_Item_Type>(_impl_.type_);
-}
-inline void UserIndexResponse_Item::_internal_set_type(::palm::portal::v1::UserIndexResponse_Item_Type value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.type_ = value;
-}
-
-// -------------------------------------------------------------------
-
-// UserIndexResponse
-
-// repeated .palm.portal.v1.UserIndexResponse.Item items = 1;
-inline int UserIndexResponse::_internal_items_size() const {
-  return _internal_items().size();
-}
-inline int UserIndexResponse::items_size() const {
-  return _internal_items_size();
-}
-inline void UserIndexResponse::clear_items() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  _impl_.items_.Clear();
-  ClearHasBitForRepeated(_impl_._has_bits_[0],
-                  0x00000001U);
-}
-inline ::palm::portal::v1::UserIndexResponse_Item* PROTOBUF_NONNULL UserIndexResponse::mutable_items(int index)
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.UserIndexResponse.items)
-  return _internal_mutable_items()->Mutable(index);
-}
-inline ::google::protobuf::RepeatedPtrField<::palm::portal::v1::UserIndexResponse_Item>* PROTOBUF_NONNULL UserIndexResponse::mutable_items()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_mutable_list:palm.portal.v1.UserIndexResponse.items)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  return _internal_mutable_items();
-}
-inline const ::palm::portal::v1::UserIndexResponse_Item& UserIndexResponse::items(int index) const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.UserIndexResponse.items)
-  return _internal_items().Get(index);
-}
-inline ::palm::portal::v1::UserIndexResponse_Item* PROTOBUF_NONNULL UserIndexResponse::add_items()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  ::palm::portal::v1::UserIndexResponse_Item* _add =
-      _internal_mutable_items()->InternalAddWithArena(
-          ::google::protobuf::MessageLite::internal_visibility(), GetArena());
-  SetHasBitForRepeated(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_add:palm.portal.v1.UserIndexResponse.items)
-  return _add;
-}
-inline const ::google::protobuf::RepeatedPtrField<::palm::portal::v1::UserIndexResponse_Item>& UserIndexResponse::items() const
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_list:palm.portal.v1.UserIndexResponse.items)
-  return _internal_items();
-}
-inline const ::google::protobuf::RepeatedPtrField<::palm::portal::v1::UserIndexResponse_Item>&
-UserIndexResponse::_internal_items() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return _impl_.items_;
-}
-inline ::google::protobuf::RepeatedPtrField<::palm::portal::v1::UserIndexResponse_Item>* PROTOBUF_NONNULL
-UserIndexResponse::_internal_mutable_items() {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  return &_impl_.items_;
-}
-
-// .palm.portal.v1.Pagination pagination = 9;
-inline bool UserIndexResponse::has_pagination() const {
-  bool value = CheckHasBit(_impl_._has_bits_[0], 0x00000002U);
-  PROTOBUF_ASSUME(!value || _impl_.pagination_ != nullptr);
-  return value;
-}
-inline void UserIndexResponse::clear_pagination() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (_impl_.pagination_ != nullptr) _impl_.pagination_->Clear();
-  ClearHasBit(_impl_._has_bits_[0],
-                  0x00000002U);
-}
-inline const ::palm::portal::v1::Pagination& UserIndexResponse::_internal_pagination() const {
-  ::google::protobuf::internal::TSanRead(&_impl_);
-  const ::palm::portal::v1::Pagination* p = _impl_.pagination_;
-  return p != nullptr ? *p : reinterpret_cast<const ::palm::portal::v1::Pagination&>(::palm::portal::v1::_Pagination_default_instance_);
-}
-inline const ::palm::portal::v1::Pagination& UserIndexResponse::pagination() const ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.UserIndexResponse.pagination)
-  return _internal_pagination();
-}
-inline void UserIndexResponse::unsafe_arena_set_allocated_pagination(
-    ::palm::portal::v1::Pagination* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (GetArena() == nullptr) {
-    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.pagination_);
-  }
-  _impl_.pagination_ = reinterpret_cast<::palm::portal::v1::Pagination*>(value);
-  if (value != nullptr) {
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:palm.portal.v1.UserIndexResponse.pagination)
-}
-inline ::palm::portal::v1::Pagination* PROTOBUF_NULLABLE UserIndexResponse::release_pagination() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::palm::portal::v1::Pagination* released = _impl_.pagination_;
-  _impl_.pagination_ = nullptr;
-  if (::google::protobuf::internal::DebugHardenForceCopyInRelease()) {
-    auto* old = reinterpret_cast<::google::protobuf::MessageLite*>(released);
-    released = ::google::protobuf::internal::DuplicateIfNonNull(released);
-    if (GetArena() == nullptr) {
-      delete old;
-    }
-  } else {
-    if (GetArena() != nullptr) {
-      released = ::google::protobuf::internal::DuplicateIfNonNull(released);
-    }
-  }
-  return released;
-}
-inline ::palm::portal::v1::Pagination* PROTOBUF_NULLABLE UserIndexResponse::unsafe_arena_release_pagination() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  // @@protoc_insertion_point(field_release:palm.portal.v1.UserIndexResponse.pagination)
-
-  ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::palm::portal::v1::Pagination* temp = _impl_.pagination_;
-  _impl_.pagination_ = nullptr;
-  return temp;
-}
-inline ::palm::portal::v1::Pagination* PROTOBUF_NONNULL UserIndexResponse::_internal_mutable_pagination() {
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (_impl_.pagination_ == nullptr) {
-    auto* p = ::google::protobuf::Message::DefaultConstruct<::palm::portal::v1::Pagination>(GetArena());
-    _impl_.pagination_ = reinterpret_cast<::palm::portal::v1::Pagination*>(p);
-  }
-  return _impl_.pagination_;
-}
-inline ::palm::portal::v1::Pagination* PROTOBUF_NONNULL UserIndexResponse::mutable_pagination()
-    ABSL_ATTRIBUTE_LIFETIME_BOUND {
-  SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  ::palm::portal::v1::Pagination* _msg = _internal_mutable_pagination();
-  // @@protoc_insertion_point(field_mutable:palm.portal.v1.UserIndexResponse.pagination)
-  return _msg;
-}
-inline void UserIndexResponse::set_allocated_pagination(::palm::portal::v1::Pagination* PROTOBUF_NULLABLE value) {
-  ::google::protobuf::Arena* message_arena = GetArena();
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  if (message_arena == nullptr) {
-    delete reinterpret_cast<::google::protobuf::MessageLite*>(_impl_.pagination_);
-  }
-
-  if (value != nullptr) {
-    ::google::protobuf::Arena* submessage_arena = value->GetArena();
-    if (message_arena != submessage_arena) {
-      value = ::google::protobuf::internal::GetOwnedMessage(message_arena, value, submessage_arena);
-    }
-    SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  } else {
-    ClearHasBit(_impl_._has_bits_[0], 0x00000002U);
-  }
-
-  _impl_.pagination_ = reinterpret_cast<::palm::portal::v1::Pagination*>(value);
-  // @@protoc_insertion_point(field_set_allocated:palm.portal.v1.UserIndexResponse.pagination)
-}
-
-// -------------------------------------------------------------------
-
-// UserToken_Payload
-
-// .palm.portal.v1.UserIndexResponse.Item.Type type = 1;
-inline void UserToken_Payload::clear_type() {
+// .palm.portal.v1.UserType type = 1;
+inline void UserTokenPayload::clear_type() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.type_ = 0;
   ClearHasBit(_impl_._has_bits_[0],
                   0x00000001U);
 }
-inline ::palm::portal::v1::UserIndexResponse_Item_Type UserToken_Payload::type() const {
-  // @@protoc_insertion_point(field_get:palm.portal.v1.UserToken.Payload.type)
+inline ::palm::portal::v1::UserType UserTokenPayload::type() const {
+  // @@protoc_insertion_point(field_get:palm.portal.v1.UserTokenPayload.type)
   return _internal_type();
 }
-inline void UserToken_Payload::set_type(::palm::portal::v1::UserIndexResponse_Item_Type value) {
+inline void UserTokenPayload::set_type(::palm::portal::v1::UserType value) {
   _internal_set_type(value);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  // @@protoc_insertion_point(field_set:palm.portal.v1.UserToken.Payload.type)
+  // @@protoc_insertion_point(field_set:palm.portal.v1.UserTokenPayload.type)
 }
-inline ::palm::portal::v1::UserIndexResponse_Item_Type UserToken_Payload::_internal_type() const {
+inline ::palm::portal::v1::UserType UserTokenPayload::_internal_type() const {
   ::google::protobuf::internal::TSanRead(&_impl_);
-  return static_cast<::palm::portal::v1::UserIndexResponse_Item_Type>(_impl_.type_);
+  return static_cast<::palm::portal::v1::UserType>(_impl_.type_);
 }
-inline void UserToken_Payload::_internal_set_type(::palm::portal::v1::UserIndexResponse_Item_Type value) {
+inline void UserTokenPayload::_internal_set_type(::palm::portal::v1::UserType value) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.type_ = value;
 }
-
-// -------------------------------------------------------------------
-
-// UserToken
 
 #ifdef __GNUC__
 #pragma GCC diagnostic pop
@@ -3608,22 +1712,16 @@ namespace google {
 namespace protobuf {
 
 template <>
-struct is_proto_enum<::palm::portal::v1::Oauth2State_Type> : std::true_type {};
+struct is_proto_enum<::palm::portal::v1::UserOauth2State_Type> : std::true_type {};
 template <>
-inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::palm::portal::v1::Oauth2State_Type>() {
-  return ::palm::portal::v1::Oauth2State_Type_descriptor();
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::palm::portal::v1::UserOauth2State_Type>() {
+  return ::palm::portal::v1::UserOauth2State_Type_descriptor();
 }
 template <>
-struct is_proto_enum<::palm::portal::v1::UserIndexResponse_Item_Type> : std::true_type {};
+struct is_proto_enum<::palm::portal::v1::UserType> : std::true_type {};
 template <>
-inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::palm::portal::v1::UserIndexResponse_Item_Type>() {
-  return ::palm::portal::v1::UserIndexResponse_Item_Type_descriptor();
-}
-template <>
-struct is_proto_enum<::palm::portal::v1::UserToken_Audience> : std::true_type {};
-template <>
-inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::palm::portal::v1::UserToken_Audience>() {
-  return ::palm::portal::v1::UserToken_Audience_descriptor();
+inline const EnumDescriptor* PROTOBUF_NONNULL GetEnumDescriptor<::palm::portal::v1::UserType>() {
+  return ::palm::portal::v1::UserType_descriptor();
 }
 
 }  // namespace protobuf

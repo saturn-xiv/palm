@@ -90,7 +90,8 @@ TEST_CASE("RabbitMQ", "[subscriber]") {
 
   std::this_thread::sleep_for(std::chrono::seconds(1));
   {
-    const auto res = client->bind(queue.value(), PALM_CAMELLIA_PUBLISHER_EXCHANGE, "");
+    const auto res =
+        client->bind(queue.value(), PALM_CAMELLIA_PUBLISHER_EXCHANGE, "");
     if (!res) {
       std::println("bind exchange ({},{}): {}", queue.value(),
                    PALM_CAMELLIA_PUBLISHER_EXCHANGE, res.error());

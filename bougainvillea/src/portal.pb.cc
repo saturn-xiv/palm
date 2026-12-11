@@ -28,113 +28,58 @@ namespace palm {
 namespace portal {
 namespace v1 {
 
-inline constexpr UserToken_Payload::Impl_::Impl_(
+inline constexpr UserTokenPayload::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
-        type_{static_cast< ::palm::portal::v1::UserIndexResponse_Item_Type >(0)} {}
+        type_{static_cast< ::palm::portal::v1::UserType >(0)} {}
 
 template <typename>
-PROTOBUF_CONSTEXPR UserToken_Payload::UserToken_Payload(::_pbi::ConstantInitialized)
+PROTOBUF_CONSTEXPR UserTokenPayload::UserTokenPayload(::_pbi::ConstantInitialized)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(UserToken_Payload_class_data_.base()),
+    : ::google::protobuf::Message(UserTokenPayload_class_data_.base()),
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(),
 #endif  // PROTOBUF_CUSTOM_VTABLE
       _impl_(::_pbi::ConstantInitialized()) {
 }
-struct UserToken_PayloadDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR UserToken_PayloadDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~UserToken_PayloadDefaultTypeInternal() {}
+struct UserTokenPayloadDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR UserTokenPayloadDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~UserTokenPayloadDefaultTypeInternal() {}
   union {
-    UserToken_Payload _instance;
+    UserTokenPayload _instance;
   };
 };
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 UserToken_PayloadDefaultTypeInternal _UserToken_Payload_default_instance_;
-template <typename>
-PROTOBUF_CONSTEXPR UserToken::UserToken(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::internal::ZeroFieldsBase(UserToken_class_data_.base()){}
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::internal::ZeroFieldsBase() {
-}
-#endif  // PROTOBUF_CUSTOM_VTABLE
-struct UserTokenDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR UserTokenDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~UserTokenDefaultTypeInternal() {}
-  union {
-    UserToken _instance;
-  };
-};
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 UserTokenPayloadDefaultTypeInternal _UserTokenPayload_default_instance_;
 
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 UserTokenDefaultTypeInternal _UserToken_default_instance_;
-
-inline constexpr UserIndexResponse_Item::Impl_::Impl_(
+inline constexpr UserOauth2State::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
-        sn_(
+        user_(
             &::google::protobuf::internal::fixed_address_empty_string,
             ::_pbi::ConstantInitialized()),
-        name_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        label_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        id_{0},
-        type_{static_cast< ::palm::portal::v1::UserIndexResponse_Item_Type >(0)} {}
+        type_{static_cast< ::palm::portal::v1::UserOauth2State_Type >(0)} {}
 
 template <typename>
-PROTOBUF_CONSTEXPR UserIndexResponse_Item::UserIndexResponse_Item(::_pbi::ConstantInitialized)
+PROTOBUF_CONSTEXPR UserOauth2State::UserOauth2State(::_pbi::ConstantInitialized)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(UserIndexResponse_Item_class_data_.base()),
+    : ::google::protobuf::Message(UserOauth2State_class_data_.base()),
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(),
 #endif  // PROTOBUF_CUSTOM_VTABLE
       _impl_(::_pbi::ConstantInitialized()) {
 }
-struct UserIndexResponse_ItemDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR UserIndexResponse_ItemDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~UserIndexResponse_ItemDefaultTypeInternal() {}
+struct UserOauth2StateDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR UserOauth2StateDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~UserOauth2StateDefaultTypeInternal() {}
   union {
-    UserIndexResponse_Item _instance;
+    UserOauth2State _instance;
   };
 };
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 UserIndexResponse_ItemDefaultTypeInternal _UserIndexResponse_Item_default_instance_;
-
-inline constexpr SetPasswordForEmailUserRequest::Impl_::Impl_(
-    ::_pbi::ConstantInitialized) noexcept
-      : _cached_size_{0},
-        email_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        password_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()) {}
-
-template <typename>
-PROTOBUF_CONSTEXPR SetPasswordForEmailUserRequest::SetPasswordForEmailUserRequest(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(SetPasswordForEmailUserRequest_class_data_.base()),
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(),
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      _impl_(::_pbi::ConstantInitialized()) {
-}
-struct SetPasswordForEmailUserRequestDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR SetPasswordForEmailUserRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~SetPasswordForEmailUserRequestDefaultTypeInternal() {}
-  union {
-    SetPasswordForEmailUserRequest _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SetPasswordForEmailUserRequestDefaultTypeInternal _SetPasswordForEmailUserRequest_default_instance_;
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 UserOauth2StateDefaultTypeInternal _UserOauth2State_default_instance_;
 
 inline constexpr PasswordBox::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -167,10 +112,10 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 inline constexpr Pagination::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
-        total_{0},
-        index_{0},
-        size_{0},
-        pages_{0},
+        total_{0u},
+        index_{0u},
+        size_{0u},
+        pages_{0u},
         next_{false},
         previous_{false} {}
 
@@ -197,8 +142,8 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 inline constexpr Page::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
-        index_{0},
-        size_{0} {}
+        index_{0u},
+        size_{0u} {}
 
 template <typename>
 PROTOBUF_CONSTEXPR Page::Page(::_pbi::ConstantInitialized)
@@ -219,98 +164,11 @@ struct PageDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 PageDefaultTypeInternal _Page_default_instance_;
-
-inline constexpr Oauth2State::Impl_::Impl_(
-    ::_pbi::ConstantInitialized) noexcept
-      : _cached_size_{0},
-        user_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        type_{static_cast< ::palm::portal::v1::Oauth2State_Type >(0)} {}
-
-template <typename>
-PROTOBUF_CONSTEXPR Oauth2State::Oauth2State(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(Oauth2State_class_data_.base()),
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(),
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      _impl_(::_pbi::ConstantInitialized()) {
-}
-struct Oauth2StateDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR Oauth2StateDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~Oauth2StateDefaultTypeInternal() {}
-  union {
-    Oauth2State _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 Oauth2StateDefaultTypeInternal _Oauth2State_default_instance_;
-
-inline constexpr CreateUserByEmailRequest::Impl_::Impl_(
-    ::_pbi::ConstantInitialized) noexcept
-      : _cached_size_{0},
-        name_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        email_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()),
-        password_(
-            &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()) {}
-
-template <typename>
-PROTOBUF_CONSTEXPR CreateUserByEmailRequest::CreateUserByEmailRequest(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(CreateUserByEmailRequest_class_data_.base()),
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(),
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      _impl_(::_pbi::ConstantInitialized()) {
-}
-struct CreateUserByEmailRequestDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR CreateUserByEmailRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~CreateUserByEmailRequestDefaultTypeInternal() {}
-  union {
-    CreateUserByEmailRequest _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CreateUserByEmailRequestDefaultTypeInternal _CreateUserByEmailRequest_default_instance_;
-
-inline constexpr UserIndexResponse::Impl_::Impl_(
-    ::_pbi::ConstantInitialized) noexcept
-      : _cached_size_{0},
-        items_{},
-        pagination_{nullptr} {}
-
-template <typename>
-PROTOBUF_CONSTEXPR UserIndexResponse::UserIndexResponse(::_pbi::ConstantInitialized)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(UserIndexResponse_class_data_.base()),
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(),
-#endif  // PROTOBUF_CUSTOM_VTABLE
-      _impl_(::_pbi::ConstantInitialized()) {
-}
-struct UserIndexResponseDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR UserIndexResponseDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~UserIndexResponseDefaultTypeInternal() {}
-  union {
-    UserIndexResponse _instance;
-  };
-};
-
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 UserIndexResponseDefaultTypeInternal _UserIndexResponse_default_instance_;
 }  // namespace v1
 }  // namespace portal
 }  // namespace palm
 static const ::_pb::EnumDescriptor* PROTOBUF_NONNULL
-    file_level_enum_descriptors_portal_2eproto[3];
+    file_level_enum_descriptors_portal_2eproto[2];
 static constexpr const ::_pb::ServiceDescriptor* PROTOBUF_NONNULL* PROTOBUF_NULLABLE
     file_level_service_descriptors_portal_2eproto = nullptr;
 const ::uint32_t
@@ -346,54 +204,17 @@ const ::uint32_t
         4,
         5,
         0x081, // bitmap
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::Oauth2State, _impl_._has_bits_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserOauth2State, _impl_._has_bits_),
         5, // hasbit index offset
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::Oauth2State, _impl_.type_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::Oauth2State, _impl_.user_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserOauth2State, _impl_.type_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserOauth2State, _impl_.user_),
         1,
         0,
         0x081, // bitmap
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CreateUserByEmailRequest, _impl_._has_bits_),
-        6, // hasbit index offset
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CreateUserByEmailRequest, _impl_.name_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CreateUserByEmailRequest, _impl_.email_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CreateUserByEmailRequest, _impl_.password_),
-        0,
-        1,
-        2,
-        0x081, // bitmap
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SetPasswordForEmailUserRequest, _impl_._has_bits_),
-        5, // hasbit index offset
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SetPasswordForEmailUserRequest, _impl_.email_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SetPasswordForEmailUserRequest, _impl_.password_),
-        0,
-        1,
-        0x081, // bitmap
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse_Item, _impl_._has_bits_),
-        8, // hasbit index offset
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse_Item, _impl_.id_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse_Item, _impl_.sn_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse_Item, _impl_.name_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse_Item, _impl_.label_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse_Item, _impl_.type_),
-        3,
-        0,
-        1,
-        2,
-        4,
-        0x081, // bitmap
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse, _impl_._has_bits_),
-        5, // hasbit index offset
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse, _impl_.items_),
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserIndexResponse, _impl_.pagination_),
-        0,
-        1,
-        0x081, // bitmap
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserToken_Payload, _impl_._has_bits_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserTokenPayload, _impl_._has_bits_),
         4, // hasbit index offset
-        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserToken_Payload, _impl_.type_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserTokenPayload, _impl_.type_),
         0,
-        0x000, // bitmap
 };
 
 static const ::_pbi::MigrationSchema
@@ -401,81 +222,47 @@ static const ::_pbi::MigrationSchema
         {0, sizeof(::palm::portal::v1::PasswordBox)},
         {7, sizeof(::palm::portal::v1::Page)},
         {14, sizeof(::palm::portal::v1::Pagination)},
-        {29, sizeof(::palm::portal::v1::Oauth2State)},
-        {36, sizeof(::palm::portal::v1::CreateUserByEmailRequest)},
-        {45, sizeof(::palm::portal::v1::SetPasswordForEmailUserRequest)},
-        {52, sizeof(::palm::portal::v1::UserIndexResponse_Item)},
-        {65, sizeof(::palm::portal::v1::UserIndexResponse)},
-        {72, sizeof(::palm::portal::v1::UserToken_Payload)},
-        {77, sizeof(::palm::portal::v1::UserToken)},
+        {29, sizeof(::palm::portal::v1::UserOauth2State)},
+        {36, sizeof(::palm::portal::v1::UserTokenPayload)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::palm::portal::v1::_PasswordBox_default_instance_._instance,
     &::palm::portal::v1::_Page_default_instance_._instance,
     &::palm::portal::v1::_Pagination_default_instance_._instance,
-    &::palm::portal::v1::_Oauth2State_default_instance_._instance,
-    &::palm::portal::v1::_CreateUserByEmailRequest_default_instance_._instance,
-    &::palm::portal::v1::_SetPasswordForEmailUserRequest_default_instance_._instance,
-    &::palm::portal::v1::_UserIndexResponse_Item_default_instance_._instance,
-    &::palm::portal::v1::_UserIndexResponse_default_instance_._instance,
-    &::palm::portal::v1::_UserToken_Payload_default_instance_._instance,
-    &::palm::portal::v1::_UserToken_default_instance_._instance,
+    &::palm::portal::v1::_UserOauth2State_default_instance_._instance,
+    &::palm::portal::v1::_UserTokenPayload_default_instance_._instance,
 };
 const char descriptor_table_protodef_portal_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\014portal.proto\022\016palm.portal.v1\032\033google/p"
-    "rotobuf/empty.proto\",\n\013PasswordBox\022\017\n\007pa"
-    "yload\030\001 \001(\t\022\014\n\004salt\030\002 \001(\001\"#\n\004Page\022\r\n\005ind"
-    "ex\030\001 \001(\005\022\014\n\004size\030\002 \001(\005\"g\n\nPagination\022\r\n\005"
-    "total\030\001 \001(\005\022\r\n\005index\030\002 \001(\005\022\014\n\004size\030\003 \001(\005"
-    "\022\r\n\005pages\030\004 \001(\005\022\014\n\004next\030\005 \001(\010\022\020\n\010previou"
-    "s\030\006 \001(\010\"\207\001\n\013Oauth2State\022.\n\004type\030\001 \001(\0162 ."
-    "palm.portal.v1.Oauth2State.Type\022\021\n\004user\030"
-    "\002 \001(\tH\000\210\001\001\",\n\004Type\022\n\n\006GOOGLE\020\000\022\n\n\006WECHAT"
-    "\020\001\022\014\n\010FACEBOOK\020\002B\007\n\005_user\"I\n\030CreateUserB"
-    "yEmailRequest\022\014\n\004name\030\001 \001(\t\022\r\n\005email\030\002 \001"
-    "(\t\022\020\n\010password\030\003 \001(\t\"A\n\036SetPasswordForEm"
-    "ailUserRequest\022\r\n\005email\030\001 \001(\t\022\020\n\010passwor"
-    "d\030\002 \001(\t\"\343\002\n\021UserIndexResponse\0225\n\005items\030\001"
-    " \003(\0132&.palm.portal.v1.UserIndexResponse."
-    "Item\022.\n\npagination\030\t \001(\0132\032.palm.portal.v"
-    "1.Pagination\032\346\001\n\004Item\022\n\n\002id\030\001 \001(\005\022\n\n\002sn\030"
-    "\002 \001(\t\022\014\n\004name\030\003 \001(\t\022\r\n\005label\030\004 \001(\t\0229\n\004ty"
-    "pe\030c \001(\0162+.palm.portal.v1.UserIndexRespo"
-    "nse.Item.Type\"n\n\004Type\022\t\n\005EMAIL\020\000\022\007\n\003SMS\020"
-    "\001\022\021\n\rGOOGLE_OAUTH2\020\013\022\021\n\rWECHAT_OAUTH2\020\014\022"
-    "\027\n\023WECHAT_MINI_PROGRAM\020\r\022\023\n\017FACEBOOK_OAU"
-    "TH2\020\016\"}\n\tUserToken\032D\n\007Payload\0229\n\004type\030\001 "
-    "\001(\0162+.palm.portal.v1.UserIndexResponse.I"
-    "tem.Type\"*\n\010Audience\022\013\n\007SIGN_IN\020\000\022\021\n\rHYD"
-    "RANGEA_JOB\020\0012\341\002\n\024AdministratorService\022;\n"
-    "\007DbSeeds\022\026.google.protobuf.Empty\032\026.googl"
-    "e.protobuf.Empty\"\000\022N\n\010ListUser\022\026.google."
-    "protobuf.Empty\032&.palm.portal.v1.UserInde"
-    "xResponse.Item\"\0000\001\022W\n\021CreateUserByEmail\022"
-    "(.palm.portal.v1.CreateUserByEmailReques"
-    "t\032\026.google.protobuf.Empty\"\000\022c\n\027SetPasswo"
-    "rdForEmailUser\022..palm.portal.v1.SetPassw"
-    "ordForEmailUserRequest\032\026.google.protobuf"
-    ".Empty\"\000B_\n,com.github.saturn_xiv.palm.p"
-    "lugins.portal.v1B\013PortalProtoP\001Z\005./;v2\252\002"
-    "\030Palm.Plugins.Portal.Grpcb\006proto3"
-};
-static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
-    descriptor_table_portal_2eproto_deps[1] = {
-        &::descriptor_table_google_2fprotobuf_2fempty_2eproto,
+    "\n\014portal.proto\022\016palm.portal.v1\",\n\013Passwo"
+    "rdBox\022\017\n\007payload\030\001 \001(\t\022\014\n\004salt\030\002 \001(\001\"#\n\004"
+    "Page\022\r\n\005index\030\001 \001(\r\022\014\n\004size\030\002 \001(\r\"g\n\nPag"
+    "ination\022\r\n\005total\030\001 \001(\r\022\r\n\005index\030\002 \001(\r\022\014\n"
+    "\004size\030\003 \001(\r\022\r\n\005pages\030\004 \001(\r\022\014\n\004next\030\005 \001(\010"
+    "\022\020\n\010previous\030\006 \001(\010\"\217\001\n\017UserOauth2State\0222"
+    "\n\004type\030\001 \001(\0162$.palm.portal.v1.UserOauth2"
+    "State.Type\022\021\n\004user\030\002 \001(\tH\000\210\001\001\",\n\004Type\022\n\n"
+    "\006GOOGLE\020\000\022\n\n\006WECHAT\020\001\022\014\n\010FACEBOOK\020\002B\007\n\005_"
+    "user\":\n\020UserTokenPayload\022&\n\004type\030\001 \001(\0162\030"
+    ".palm.portal.v1.UserType*r\n\010UserType\022\t\n\005"
+    "EMAIL\020\000\022\007\n\003SMS\020\001\022\021\n\rGOOGLE_OAUTH2\020\013\022\021\n\rW"
+    "ECHAT_OAUTH2\020\014\022\027\n\023WECHAT_MINI_PROGRAM\020\r\022"
+    "\023\n\017FACEBOOK_OAUTH2\020\016B_\n,com.github.satur"
+    "n_xiv.palm.plugins.portal.v1B\013PortalProt"
+    "oP\001Z\005./;v2\252\002\030Palm.Plugins.Portal.Grpcb\006p"
+    "roto3"
 };
 static ::absl::once_flag descriptor_table_portal_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_portal_2eproto = {
     false,
     false,
-    1473,
+    645,
     descriptor_table_protodef_portal_2eproto,
     "portal.proto",
     &descriptor_table_portal_2eproto_once,
-    descriptor_table_portal_2eproto_deps,
-    1,
-    10,
+    nullptr,
+    0,
+    5,
     schemas,
     file_default_instances,
     TableStruct_portal_2eproto::offsets,
@@ -485,24 +272,18 @@ PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_portal_2eproto
 namespace palm {
 namespace portal {
 namespace v1 {
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL Oauth2State_Type_descriptor() {
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserOauth2State_Type_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
   return file_level_enum_descriptors_portal_2eproto[0];
 }
-PROTOBUF_CONSTINIT const uint32_t Oauth2State_Type_internal_data_[] = {
+PROTOBUF_CONSTINIT const uint32_t UserOauth2State_Type_internal_data_[] = {
     196608u, 0u, };
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserIndexResponse_Item_Type_descriptor() {
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserType_descriptor() {
   ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
   return file_level_enum_descriptors_portal_2eproto[1];
 }
-PROTOBUF_CONSTINIT const uint32_t UserIndexResponse_Item_Type_internal_data_[] = {
+PROTOBUF_CONSTINIT const uint32_t UserType_internal_data_[] = {
     131072u, 32u, 7680u, };
-const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserToken_Audience_descriptor() {
-  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
-  return file_level_enum_descriptors_portal_2eproto[2];
-}
-PROTOBUF_CONSTINIT const uint32_t UserToken_Audience_internal_data_[] = {
-    131072u, 0u, };
 // ===================================================================
 
 class PasswordBox::_Internal {
@@ -931,21 +712,21 @@ Page::_table_ = {
     ::_pbi::TcParser::GetTable<::palm::portal::v1::Page>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // int32 size = 2;
+    // uint32 size = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Page, _impl_.size_), 1>(),
      {16, 1, 0,
       PROTOBUF_FIELD_OFFSET(Page, _impl_.size_)}},
-    // int32 index = 1;
+    // uint32 index = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Page, _impl_.index_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(Page, _impl_.index_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // int32 index = 1;
-    {PROTOBUF_FIELD_OFFSET(Page, _impl_.index_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 size = 2;
-    {PROTOBUF_FIELD_OFFSET(Page, _impl_.size_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // uint32 index = 1;
+    {PROTOBUF_FIELD_OFFSET(Page, _impl_.index_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
+    // uint32 size = 2;
+    {PROTOBUF_FIELD_OFFSET(Page, _impl_.size_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
   }},
   // no aux_entries
   {{
@@ -987,21 +768,21 @@ PROTOBUF_NOINLINE void Page::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 index = 1;
+  // uint32 index = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_index() != 0) {
-      target =
-          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
-              stream, this_._internal_index(), target);
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          1, this_._internal_index(), target);
     }
   }
 
-  // int32 size = 2;
+  // uint32 size = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (this_._internal_size() != 0) {
-      target =
-          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<2>(
-              stream, this_._internal_size(), target);
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          2, this_._internal_size(), target);
     }
   }
 
@@ -1031,17 +812,17 @@ PROTOBUF_NOINLINE void Page::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // int32 index = 1;
+    // uint32 index = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_index() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
             this_._internal_index());
       }
     }
-    // int32 size = 2;
+    // uint32 size = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_size() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
             this_._internal_size());
       }
     }
@@ -1225,19 +1006,19 @@ Pagination::_table_ = {
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
     {::_pbi::TcParser::MiniParse, {}},
-    // int32 total = 1;
+    // uint32 total = 1;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Pagination, _impl_.total_), 0>(),
      {8, 0, 0,
       PROTOBUF_FIELD_OFFSET(Pagination, _impl_.total_)}},
-    // int32 index = 2;
+    // uint32 index = 2;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Pagination, _impl_.index_), 1>(),
      {16, 1, 0,
       PROTOBUF_FIELD_OFFSET(Pagination, _impl_.index_)}},
-    // int32 size = 3;
+    // uint32 size = 3;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Pagination, _impl_.size_), 2>(),
      {24, 2, 0,
       PROTOBUF_FIELD_OFFSET(Pagination, _impl_.size_)}},
-    // int32 pages = 4;
+    // uint32 pages = 4;
     {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Pagination, _impl_.pages_), 3>(),
      {32, 3, 0,
       PROTOBUF_FIELD_OFFSET(Pagination, _impl_.pages_)}},
@@ -1253,14 +1034,14 @@ Pagination::_table_ = {
   }}, {{
     65535, 65535
   }}, {{
-    // int32 total = 1;
-    {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.total_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 index = 2;
-    {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.index_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 size = 3;
-    {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.size_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // int32 pages = 4;
-    {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.pages_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // uint32 total = 1;
+    {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.total_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
+    // uint32 index = 2;
+    {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.index_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
+    // uint32 size = 3;
+    {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.size_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
+    // uint32 pages = 4;
+    {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.pages_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
     // bool next = 5;
     {PROTOBUF_FIELD_OFFSET(Pagination, _impl_.next_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kBool)},
     // bool previous = 6;
@@ -1306,39 +1087,39 @@ PROTOBUF_NOINLINE void Pagination::Clear() {
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 total = 1;
+  // uint32 total = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_total() != 0) {
-      target =
-          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
-              stream, this_._internal_total(), target);
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          1, this_._internal_total(), target);
     }
   }
 
-  // int32 index = 2;
+  // uint32 index = 2;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (this_._internal_index() != 0) {
-      target =
-          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<2>(
-              stream, this_._internal_index(), target);
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          2, this_._internal_index(), target);
     }
   }
 
-  // int32 size = 3;
+  // uint32 size = 3;
   if (CheckHasBit(cached_has_bits, 0x00000004U)) {
     if (this_._internal_size() != 0) {
-      target =
-          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<3>(
-              stream, this_._internal_size(), target);
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          3, this_._internal_size(), target);
     }
   }
 
-  // int32 pages = 4;
+  // uint32 pages = 4;
   if (CheckHasBit(cached_has_bits, 0x00000008U)) {
     if (this_._internal_pages() != 0) {
-      target =
-          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<4>(
-              stream, this_._internal_pages(), target);
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          4, this_._internal_pages(), target);
     }
   }
 
@@ -1386,31 +1167,31 @@ PROTOBUF_NOINLINE void Pagination::Clear() {
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
-    // int32 total = 1;
+    // uint32 total = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_total() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
             this_._internal_total());
       }
     }
-    // int32 index = 2;
+    // uint32 index = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_index() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
             this_._internal_index());
       }
     }
-    // int32 size = 3;
+    // uint32 size = 3;
     if (CheckHasBit(cached_has_bits, 0x00000004U)) {
       if (this_._internal_size() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
             this_._internal_size());
       }
     }
-    // int32 pages = 4;
+    // uint32 pages = 4;
     if (CheckHasBit(cached_has_bits, 0x00000008U)) {
       if (this_._internal_pages() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
             this_._internal_pages());
       }
     }
@@ -1507,64 +1288,64 @@ void Pagination::InternalSwap(Pagination* PROTOBUF_RESTRICT PROTOBUF_NONNULL oth
 }
 // ===================================================================
 
-class Oauth2State::_Internal {
+class UserOauth2State::_Internal {
  public:
   using HasBits =
-      decltype(::std::declval<Oauth2State>()._impl_._has_bits_);
+      decltype(::std::declval<UserOauth2State>()._impl_._has_bits_);
   static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(Oauth2State, _impl_._has_bits_);
+      8 * PROTOBUF_FIELD_OFFSET(UserOauth2State, _impl_._has_bits_);
 };
 
-Oauth2State::Oauth2State(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+UserOauth2State::UserOauth2State(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, Oauth2State_class_data_.base()) {
+    : ::google::protobuf::Message(arena, UserOauth2State_class_data_.base()) {
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(arena) {
 #endif  // PROTOBUF_CUSTOM_VTABLE
   SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.Oauth2State)
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.UserOauth2State)
 }
-PROTOBUF_NDEBUG_INLINE Oauth2State::Impl_::Impl_(
+PROTOBUF_NDEBUG_INLINE UserOauth2State::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-    [[maybe_unused]] const ::palm::portal::v1::Oauth2State& from_msg)
+    [[maybe_unused]] const ::palm::portal::v1::UserOauth2State& from_msg)
       : _has_bits_{from._has_bits_},
         _cached_size_{0},
         user_(arena, from.user_) {}
 
-Oauth2State::Oauth2State(
+UserOauth2State::UserOauth2State(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
-    const Oauth2State& from)
+    const UserOauth2State& from)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, Oauth2State_class_data_.base()) {
+    : ::google::protobuf::Message(arena, UserOauth2State_class_data_.base()) {
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(arena) {
 #endif  // PROTOBUF_CUSTOM_VTABLE
-  Oauth2State* const _this = this;
+  UserOauth2State* const _this = this;
   (void)_this;
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
   _impl_.type_ = from._impl_.type_;
 
-  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.Oauth2State)
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.UserOauth2State)
 }
-PROTOBUF_NDEBUG_INLINE Oauth2State::Impl_::Impl_(
+PROTOBUF_NDEBUG_INLINE UserOauth2State::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
       : _cached_size_{0},
         user_(arena) {}
 
-inline void Oauth2State::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+inline void UserOauth2State::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   _impl_.type_ = {};
 }
-Oauth2State::~Oauth2State() {
-  // @@protoc_insertion_point(destructor:palm.portal.v1.Oauth2State)
+UserOauth2State::~UserOauth2State() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.UserOauth2State)
   SharedDtor(*this);
 }
-inline void Oauth2State::SharedDtor(MessageLite& self) {
-  Oauth2State& this_ = static_cast<Oauth2State&>(self);
+inline void UserOauth2State::SharedDtor(MessageLite& self) {
+  UserOauth2State& this_ = static_cast<UserOauth2State&>(self);
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     this_.CheckHasBitConsistency();
   }
@@ -1574,53 +1355,53 @@ inline void Oauth2State::SharedDtor(MessageLite& self) {
   this_._impl_.~Impl_();
 }
 
-inline void* PROTOBUF_NONNULL Oauth2State::PlacementNew_(
+inline void* PROTOBUF_NONNULL UserOauth2State::PlacementNew_(
     const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) Oauth2State(arena);
+  return ::new (mem) UserOauth2State(arena);
 }
-constexpr auto Oauth2State::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(Oauth2State),
-                                            alignof(Oauth2State));
+constexpr auto UserOauth2State::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(UserOauth2State),
+                                            alignof(UserOauth2State));
 }
-constexpr auto Oauth2State::InternalGenerateClassData_() {
+constexpr auto UserOauth2State::InternalGenerateClassData_() {
   return ::google::protobuf::internal::ClassDataFull{
       ::google::protobuf::internal::ClassData{
-          &_Oauth2State_default_instance_._instance,
+          &_UserOauth2State_default_instance_._instance,
           &_table_.header,
           nullptr,  // OnDemandRegisterArenaDtor
           nullptr,  // IsInitialized
-          &Oauth2State::MergeImpl,
-          ::google::protobuf::Message::GetNewImpl<Oauth2State>(),
+          &UserOauth2State::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<UserOauth2State>(),
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-          &Oauth2State::SharedDtor,
-          ::google::protobuf::Message::GetClearImpl<Oauth2State>(), &Oauth2State::ByteSizeLong,
-              &Oauth2State::_InternalSerialize,
+          &UserOauth2State::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<UserOauth2State>(), &UserOauth2State::ByteSizeLong,
+              &UserOauth2State::_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
-          PROTOBUF_FIELD_OFFSET(Oauth2State, _impl_._cached_size_),
+          PROTOBUF_FIELD_OFFSET(UserOauth2State, _impl_._cached_size_),
           false,
       },
-      &Oauth2State::kDescriptorMethods,
+      &UserOauth2State::kDescriptorMethods,
       &descriptor_table_portal_2eproto,
       nullptr,  // tracker
   };
 }
 
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
-    ::google::protobuf::internal::ClassDataFull Oauth2State_class_data_ =
-        Oauth2State::InternalGenerateClassData_();
+    ::google::protobuf::internal::ClassDataFull UserOauth2State_class_data_ =
+        UserOauth2State::InternalGenerateClassData_();
 
 PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-Oauth2State::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&Oauth2State_class_data_);
-  ::google::protobuf::internal::PrefetchToLocalCache(Oauth2State_class_data_.tc_table);
-  return Oauth2State_class_data_.base();
+UserOauth2State::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&UserOauth2State_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(UserOauth2State_class_data_.tc_table);
+  return UserOauth2State_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<1, 2, 0, 39, 2>
-Oauth2State::_table_ = {
+const ::_pbi::TcParseTable<1, 2, 0, 43, 2>
+UserOauth2State::_table_ = {
   {
-    PROTOBUF_FIELD_OFFSET(Oauth2State, _impl_._has_bits_),
+    PROTOBUF_FIELD_OFFSET(UserOauth2State, _impl_._has_bits_),
     0, // no _extensions_
     2, 8,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
@@ -1629,38 +1410,38 @@ Oauth2State::_table_ = {
     2,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
-    Oauth2State_class_data_.base(),
+    UserOauth2State_class_data_.base(),
     nullptr,  // post_loop_handler
     ::_pbi::TcParser::GenericFallback,  // fallback
     #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
-    ::_pbi::TcParser::GetTable<::palm::portal::v1::Oauth2State>(),  // to_prefetch
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::UserOauth2State>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
     // optional string user = 2;
     {::_pbi::TcParser::FastUS1,
      {18, 0, 0,
-      PROTOBUF_FIELD_OFFSET(Oauth2State, _impl_.user_)}},
-    // .palm.portal.v1.Oauth2State.Type type = 1;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(Oauth2State, _impl_.type_), 1>(),
+      PROTOBUF_FIELD_OFFSET(UserOauth2State, _impl_.user_)}},
+    // .palm.portal.v1.UserOauth2State.Type type = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UserOauth2State, _impl_.type_), 1>(),
      {8, 1, 0,
-      PROTOBUF_FIELD_OFFSET(Oauth2State, _impl_.type_)}},
+      PROTOBUF_FIELD_OFFSET(UserOauth2State, _impl_.type_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // .palm.portal.v1.Oauth2State.Type type = 1;
-    {PROTOBUF_FIELD_OFFSET(Oauth2State, _impl_.type_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    // .palm.portal.v1.UserOauth2State.Type type = 1;
+    {PROTOBUF_FIELD_OFFSET(UserOauth2State, _impl_.type_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
     // optional string user = 2;
-    {PROTOBUF_FIELD_OFFSET(Oauth2State, _impl_.user_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    {PROTOBUF_FIELD_OFFSET(UserOauth2State, _impl_.user_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
   // no aux_entries
   {{
-    "\32\0\4\0\0\0\0\0"
-    "palm.portal.v1.Oauth2State"
+    "\36\0\4\0\0\0\0\0"
+    "palm.portal.v1.UserOauth2State"
     "user"
   }},
 };
-PROTOBUF_NOINLINE void Oauth2State::Clear() {
-// @@protoc_insertion_point(message_clear_start:palm.portal.v1.Oauth2State)
+PROTOBUF_NOINLINE void UserOauth2State::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.UserOauth2State)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   ::uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
@@ -1676,25 +1457,25 @@ PROTOBUF_NOINLINE void Oauth2State::Clear() {
 }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-::uint8_t* PROTOBUF_NONNULL Oauth2State::_InternalSerialize(
+::uint8_t* PROTOBUF_NONNULL UserOauth2State::_InternalSerialize(
     const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
-  const Oauth2State& this_ = static_cast<const Oauth2State&>(base);
+  const UserOauth2State& this_ = static_cast<const UserOauth2State&>(base);
 #else   // PROTOBUF_CUSTOM_VTABLE
-::uint8_t* PROTOBUF_NONNULL Oauth2State::_InternalSerialize(
+::uint8_t* PROTOBUF_NONNULL UserOauth2State::_InternalSerialize(
     ::uint8_t* PROTOBUF_NONNULL target,
     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-  const Oauth2State& this_ = *this;
+  const UserOauth2State& this_ = *this;
 #endif  // PROTOBUF_CUSTOM_VTABLE
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     this_.CheckHasBitConsistency();
   }
-  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.Oauth2State)
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.UserOauth2State)
   ::uint32_t cached_has_bits = 0;
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // .palm.portal.v1.Oauth2State.Type type = 1;
+  // .palm.portal.v1.UserOauth2State.Type type = 1;
   if (CheckHasBit(cached_has_bits, 0x00000002U)) {
     if (this_._internal_type() != 0) {
       target = stream->EnsureSpace(target);
@@ -1707,7 +1488,7 @@ PROTOBUF_NOINLINE void Oauth2State::Clear() {
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     const ::std::string& _s = this_._internal_user();
     ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.Oauth2State.user");
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.UserOauth2State.user");
     target = stream->WriteStringMaybeAliased(2, _s, target);
   }
 
@@ -1716,18 +1497,18 @@ PROTOBUF_NOINLINE void Oauth2State::Clear() {
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
             this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.Oauth2State)
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.UserOauth2State)
   return target;
 }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-::size_t Oauth2State::ByteSizeLong(const MessageLite& base) {
-  const Oauth2State& this_ = static_cast<const Oauth2State&>(base);
+::size_t UserOauth2State::ByteSizeLong(const MessageLite& base) {
+  const UserOauth2State& this_ = static_cast<const UserOauth2State&>(base);
 #else   // PROTOBUF_CUSTOM_VTABLE
-::size_t Oauth2State::ByteSizeLong() const {
-  const Oauth2State& this_ = *this;
+::size_t UserOauth2State::ByteSizeLong() const {
+  const UserOauth2State& this_ = *this;
 #endif  // PROTOBUF_CUSTOM_VTABLE
-  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.Oauth2State)
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.UserOauth2State)
   ::size_t total_size = 0;
 
   ::uint32_t cached_has_bits = 0;
@@ -1742,7 +1523,7 @@ PROTOBUF_NOINLINE void Oauth2State::Clear() {
       total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
                                       this_._internal_user());
     }
-    // .palm.portal.v1.Oauth2State.Type type = 1;
+    // .palm.portal.v1.UserOauth2State.Type type = 1;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (this_._internal_type() != 0) {
         total_size += 1 +
@@ -1754,15 +1535,15 @@ PROTOBUF_NOINLINE void Oauth2State::Clear() {
                                              &this_._impl_._cached_size_);
 }
 
-void Oauth2State::MergeImpl(::google::protobuf::MessageLite& to_msg,
+void UserOauth2State::MergeImpl(::google::protobuf::MessageLite& to_msg,
                             const ::google::protobuf::MessageLite& from_msg) {
    auto* const _this =
-      static_cast<Oauth2State*>(&to_msg);
-  auto& from = static_cast<const Oauth2State&>(from_msg);
+      static_cast<UserOauth2State*>(&to_msg);
+  auto& from = static_cast<const UserOauth2State&>(from_msg);
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     from.CheckHasBitConsistency();
   }
-  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.Oauth2State)
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.UserOauth2State)
   ABSL_DCHECK_NE(&from, _this);
   ::uint32_t cached_has_bits = 0;
   (void)cached_has_bits;
@@ -1783,15 +1564,15 @@ void Oauth2State::MergeImpl(::google::protobuf::MessageLite& to_msg,
       from._internal_metadata_);
 }
 
-void Oauth2State::CopyFrom(const Oauth2State& from) {
-  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.Oauth2State)
+void UserOauth2State::CopyFrom(const UserOauth2State& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.UserOauth2State)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
 }
 
 
-void Oauth2State::InternalSwap(Oauth2State* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+void UserOauth2State::InternalSwap(UserOauth2State* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   using ::std::swap;
   auto* arena = GetArena();
   ABSL_DCHECK_EQ(arena, other->GetArena());
@@ -1801,1471 +1582,32 @@ void Oauth2State::InternalSwap(Oauth2State* PROTOBUF_RESTRICT PROTOBUF_NONNULL o
   swap(_impl_.type_, other->_impl_.type_);
 }
 
-::google::protobuf::Metadata Oauth2State::GetMetadata() const {
+::google::protobuf::Metadata UserOauth2State::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // ===================================================================
 
-class CreateUserByEmailRequest::_Internal {
+class UserTokenPayload::_Internal {
  public:
   using HasBits =
-      decltype(::std::declval<CreateUserByEmailRequest>()._impl_._has_bits_);
+      decltype(::std::declval<UserTokenPayload>()._impl_._has_bits_);
   static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_._has_bits_);
+      8 * PROTOBUF_FIELD_OFFSET(UserTokenPayload, _impl_._has_bits_);
 };
 
-CreateUserByEmailRequest::CreateUserByEmailRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+UserTokenPayload::UserTokenPayload(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, CreateUserByEmailRequest_class_data_.base()) {
+    : ::google::protobuf::Message(arena, UserTokenPayload_class_data_.base()) {
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(arena) {
 #endif  // PROTOBUF_CUSTOM_VTABLE
   SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.CreateUserByEmailRequest)
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.UserTokenPayload)
 }
-PROTOBUF_NDEBUG_INLINE CreateUserByEmailRequest::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-    [[maybe_unused]] const ::palm::portal::v1::CreateUserByEmailRequest& from_msg)
-      : _has_bits_{from._has_bits_},
-        _cached_size_{0},
-        name_(arena, from.name_),
-        email_(arena, from.email_),
-        password_(arena, from.password_) {}
-
-CreateUserByEmailRequest::CreateUserByEmailRequest(
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
-    const CreateUserByEmailRequest& from)
+UserTokenPayload::UserTokenPayload(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const UserTokenPayload& from)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, CreateUserByEmailRequest_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  CreateUserByEmailRequest* const _this = this;
-  (void)_this;
-  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-
-  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.CreateUserByEmailRequest)
-}
-PROTOBUF_NDEBUG_INLINE CreateUserByEmailRequest::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : _cached_size_{0},
-        name_(arena),
-        email_(arena),
-        password_(arena) {}
-
-inline void CreateUserByEmailRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
-  new (&_impl_) Impl_(internal_visibility(), arena);
-}
-CreateUserByEmailRequest::~CreateUserByEmailRequest() {
-  // @@protoc_insertion_point(destructor:palm.portal.v1.CreateUserByEmailRequest)
-  SharedDtor(*this);
-}
-inline void CreateUserByEmailRequest::SharedDtor(MessageLite& self) {
-  CreateUserByEmailRequest& this_ = static_cast<CreateUserByEmailRequest&>(self);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
-  ABSL_DCHECK(this_.GetArena() == nullptr);
-  this_._impl_.name_.Destroy();
-  this_._impl_.email_.Destroy();
-  this_._impl_.password_.Destroy();
-  this_._impl_.~Impl_();
-}
-
-inline void* PROTOBUF_NONNULL CreateUserByEmailRequest::PlacementNew_(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) CreateUserByEmailRequest(arena);
-}
-constexpr auto CreateUserByEmailRequest::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(CreateUserByEmailRequest),
-                                            alignof(CreateUserByEmailRequest));
-}
-constexpr auto CreateUserByEmailRequest::InternalGenerateClassData_() {
-  return ::google::protobuf::internal::ClassDataFull{
-      ::google::protobuf::internal::ClassData{
-          &_CreateUserByEmailRequest_default_instance_._instance,
-          &_table_.header,
-          nullptr,  // OnDemandRegisterArenaDtor
-          nullptr,  // IsInitialized
-          &CreateUserByEmailRequest::MergeImpl,
-          ::google::protobuf::Message::GetNewImpl<CreateUserByEmailRequest>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          &CreateUserByEmailRequest::SharedDtor,
-          ::google::protobuf::Message::GetClearImpl<CreateUserByEmailRequest>(), &CreateUserByEmailRequest::ByteSizeLong,
-              &CreateUserByEmailRequest::_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_._cached_size_),
-          false,
-      },
-      &CreateUserByEmailRequest::kDescriptorMethods,
-      &descriptor_table_portal_2eproto,
-      nullptr,  // tracker
-  };
-}
-
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
-    ::google::protobuf::internal::ClassDataFull CreateUserByEmailRequest_class_data_ =
-        CreateUserByEmailRequest::InternalGenerateClassData_();
-
-PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-CreateUserByEmailRequest::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&CreateUserByEmailRequest_class_data_);
-  ::google::protobuf::internal::PrefetchToLocalCache(CreateUserByEmailRequest_class_data_.tc_table);
-  return CreateUserByEmailRequest_class_data_.base();
-}
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 3, 0, 65, 2>
-CreateUserByEmailRequest::_table_ = {
-  {
-    PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_._has_bits_),
-    0, // no _extensions_
-    3, 24,  // max_field_number, fast_idx_mask
-    offsetof(decltype(_table_), field_lookup_table),
-    4294967288,  // skipmap
-    offsetof(decltype(_table_), field_entries),
-    3,  // num_field_entries
-    0,  // num_aux_entries
-    offsetof(decltype(_table_), field_names),  // no aux_entries
-    CreateUserByEmailRequest_class_data_.base(),
-    nullptr,  // post_loop_handler
-    ::_pbi::TcParser::GenericFallback,  // fallback
-    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
-    ::_pbi::TcParser::GetTable<::palm::portal::v1::CreateUserByEmailRequest>(),  // to_prefetch
-    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
-  }, {{
-    {::_pbi::TcParser::MiniParse, {}},
-    // string name = 1;
-    {::_pbi::TcParser::FastUS1,
-     {10, 0, 0,
-      PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_.name_)}},
-    // string email = 2;
-    {::_pbi::TcParser::FastUS1,
-     {18, 1, 0,
-      PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_.email_)}},
-    // string password = 3;
-    {::_pbi::TcParser::FastUS1,
-     {26, 2, 0,
-      PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_.password_)}},
-  }}, {{
-    65535, 65535
-  }}, {{
-    // string name = 1;
-    {PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string email = 2;
-    {PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_.email_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string password = 3;
-    {PROTOBUF_FIELD_OFFSET(CreateUserByEmailRequest, _impl_.password_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-  }},
-  // no aux_entries
-  {{
-    "\47\4\5\10\0\0\0\0"
-    "palm.portal.v1.CreateUserByEmailRequest"
-    "name"
-    "email"
-    "password"
-  }},
-};
-PROTOBUF_NOINLINE void CreateUserByEmailRequest::Clear() {
-// @@protoc_insertion_point(message_clear_start:palm.portal.v1.CreateUserByEmailRequest)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  ::uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void) cached_has_bits;
-
-  cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      _impl_.name_.ClearNonDefaultToEmpty();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      _impl_.email_.ClearNonDefaultToEmpty();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      _impl_.password_.ClearNonDefaultToEmpty();
-    }
-  }
-  _impl_._has_bits_.Clear();
-  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
-}
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-::uint8_t* PROTOBUF_NONNULL CreateUserByEmailRequest::_InternalSerialize(
-    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
-  const CreateUserByEmailRequest& this_ = static_cast<const CreateUserByEmailRequest&>(base);
-#else   // PROTOBUF_CUSTOM_VTABLE
-::uint8_t* PROTOBUF_NONNULL CreateUserByEmailRequest::_InternalSerialize(
-    ::uint8_t* PROTOBUF_NONNULL target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-  const CreateUserByEmailRequest& this_ = *this;
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.CreateUserByEmailRequest)
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = this_._impl_._has_bits_[0];
-  // string name = 1;
-  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-    if (!this_._internal_name().empty()) {
-      const ::std::string& _s = this_._internal_name();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.CreateUserByEmailRequest.name");
-      target = stream->WriteStringMaybeAliased(1, _s, target);
-    }
-  }
-
-  // string email = 2;
-  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-    if (!this_._internal_email().empty()) {
-      const ::std::string& _s = this_._internal_email();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.CreateUserByEmailRequest.email");
-      target = stream->WriteStringMaybeAliased(2, _s, target);
-    }
-  }
-
-  // string password = 3;
-  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-    if (!this_._internal_password().empty()) {
-      const ::std::string& _s = this_._internal_password();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.CreateUserByEmailRequest.password");
-      target = stream->WriteStringMaybeAliased(3, _s, target);
-    }
-  }
-
-  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
-    target =
-        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
-            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.CreateUserByEmailRequest)
-  return target;
-}
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-::size_t CreateUserByEmailRequest::ByteSizeLong(const MessageLite& base) {
-  const CreateUserByEmailRequest& this_ = static_cast<const CreateUserByEmailRequest&>(base);
-#else   // PROTOBUF_CUSTOM_VTABLE
-::size_t CreateUserByEmailRequest::ByteSizeLong() const {
-  const CreateUserByEmailRequest& this_ = *this;
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.CreateUserByEmailRequest)
-  ::size_t total_size = 0;
-
-  ::uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void)cached_has_bits;
-
-  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
-  cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
-    // string name = 1;
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!this_._internal_name().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_name());
-      }
-    }
-    // string email = 2;
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_email().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_email());
-      }
-    }
-    // string password = 3;
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      if (!this_._internal_password().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_password());
-      }
-    }
-  }
-  return this_.MaybeComputeUnknownFieldsSize(total_size,
-                                             &this_._impl_._cached_size_);
-}
-
-void CreateUserByEmailRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
-                            const ::google::protobuf::MessageLite& from_msg) {
-   auto* const _this =
-      static_cast<CreateUserByEmailRequest*>(&to_msg);
-  auto& from = static_cast<const CreateUserByEmailRequest&>(from_msg);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    from.CheckHasBitConsistency();
-  }
-  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.CreateUserByEmailRequest)
-  ABSL_DCHECK_NE(&from, _this);
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!from._internal_name().empty()) {
-        _this->_internal_set_name(from._internal_name());
-      } else {
-        if (_this->_impl_.name_.IsDefault()) {
-          _this->_internal_set_name("");
-        }
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!from._internal_email().empty()) {
-        _this->_internal_set_email(from._internal_email());
-      } else {
-        if (_this->_impl_.email_.IsDefault()) {
-          _this->_internal_set_email("");
-        }
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      if (!from._internal_password().empty()) {
-        _this->_internal_set_password(from._internal_password());
-      } else {
-        if (_this->_impl_.password_.IsDefault()) {
-          _this->_internal_set_password("");
-        }
-      }
-    }
-  }
-  _this->_impl_._has_bits_[0] |= cached_has_bits;
-  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-}
-
-void CreateUserByEmailRequest::CopyFrom(const CreateUserByEmailRequest& from) {
-  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.CreateUserByEmailRequest)
-  if (&from == this) return;
-  Clear();
-  MergeFrom(from);
-}
-
-
-void CreateUserByEmailRequest::InternalSwap(CreateUserByEmailRequest* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
-  using ::std::swap;
-  auto* arena = GetArena();
-  ABSL_DCHECK_EQ(arena, other->GetArena());
-  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.email_, &other->_impl_.email_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.password_, &other->_impl_.password_, arena);
-}
-
-::google::protobuf::Metadata CreateUserByEmailRequest::GetMetadata() const {
-  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
-}
-// ===================================================================
-
-class SetPasswordForEmailUserRequest::_Internal {
- public:
-  using HasBits =
-      decltype(::std::declval<SetPasswordForEmailUserRequest>()._impl_._has_bits_);
-  static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(SetPasswordForEmailUserRequest, _impl_._has_bits_);
-};
-
-SetPasswordForEmailUserRequest::SetPasswordForEmailUserRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, SetPasswordForEmailUserRequest_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.SetPasswordForEmailUserRequest)
-}
-PROTOBUF_NDEBUG_INLINE SetPasswordForEmailUserRequest::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-    [[maybe_unused]] const ::palm::portal::v1::SetPasswordForEmailUserRequest& from_msg)
-      : _has_bits_{from._has_bits_},
-        _cached_size_{0},
-        email_(arena, from.email_),
-        password_(arena, from.password_) {}
-
-SetPasswordForEmailUserRequest::SetPasswordForEmailUserRequest(
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
-    const SetPasswordForEmailUserRequest& from)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, SetPasswordForEmailUserRequest_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  SetPasswordForEmailUserRequest* const _this = this;
-  (void)_this;
-  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-
-  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.SetPasswordForEmailUserRequest)
-}
-PROTOBUF_NDEBUG_INLINE SetPasswordForEmailUserRequest::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : _cached_size_{0},
-        email_(arena),
-        password_(arena) {}
-
-inline void SetPasswordForEmailUserRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
-  new (&_impl_) Impl_(internal_visibility(), arena);
-}
-SetPasswordForEmailUserRequest::~SetPasswordForEmailUserRequest() {
-  // @@protoc_insertion_point(destructor:palm.portal.v1.SetPasswordForEmailUserRequest)
-  SharedDtor(*this);
-}
-inline void SetPasswordForEmailUserRequest::SharedDtor(MessageLite& self) {
-  SetPasswordForEmailUserRequest& this_ = static_cast<SetPasswordForEmailUserRequest&>(self);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
-  ABSL_DCHECK(this_.GetArena() == nullptr);
-  this_._impl_.email_.Destroy();
-  this_._impl_.password_.Destroy();
-  this_._impl_.~Impl_();
-}
-
-inline void* PROTOBUF_NONNULL SetPasswordForEmailUserRequest::PlacementNew_(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) SetPasswordForEmailUserRequest(arena);
-}
-constexpr auto SetPasswordForEmailUserRequest::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(SetPasswordForEmailUserRequest),
-                                            alignof(SetPasswordForEmailUserRequest));
-}
-constexpr auto SetPasswordForEmailUserRequest::InternalGenerateClassData_() {
-  return ::google::protobuf::internal::ClassDataFull{
-      ::google::protobuf::internal::ClassData{
-          &_SetPasswordForEmailUserRequest_default_instance_._instance,
-          &_table_.header,
-          nullptr,  // OnDemandRegisterArenaDtor
-          nullptr,  // IsInitialized
-          &SetPasswordForEmailUserRequest::MergeImpl,
-          ::google::protobuf::Message::GetNewImpl<SetPasswordForEmailUserRequest>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          &SetPasswordForEmailUserRequest::SharedDtor,
-          ::google::protobuf::Message::GetClearImpl<SetPasswordForEmailUserRequest>(), &SetPasswordForEmailUserRequest::ByteSizeLong,
-              &SetPasswordForEmailUserRequest::_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          PROTOBUF_FIELD_OFFSET(SetPasswordForEmailUserRequest, _impl_._cached_size_),
-          false,
-      },
-      &SetPasswordForEmailUserRequest::kDescriptorMethods,
-      &descriptor_table_portal_2eproto,
-      nullptr,  // tracker
-  };
-}
-
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
-    ::google::protobuf::internal::ClassDataFull SetPasswordForEmailUserRequest_class_data_ =
-        SetPasswordForEmailUserRequest::InternalGenerateClassData_();
-
-PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-SetPasswordForEmailUserRequest::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&SetPasswordForEmailUserRequest_class_data_);
-  ::google::protobuf::internal::PrefetchToLocalCache(SetPasswordForEmailUserRequest_class_data_.tc_table);
-  return SetPasswordForEmailUserRequest_class_data_.base();
-}
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<1, 2, 0, 67, 2>
-SetPasswordForEmailUserRequest::_table_ = {
-  {
-    PROTOBUF_FIELD_OFFSET(SetPasswordForEmailUserRequest, _impl_._has_bits_),
-    0, // no _extensions_
-    2, 8,  // max_field_number, fast_idx_mask
-    offsetof(decltype(_table_), field_lookup_table),
-    4294967292,  // skipmap
-    offsetof(decltype(_table_), field_entries),
-    2,  // num_field_entries
-    0,  // num_aux_entries
-    offsetof(decltype(_table_), field_names),  // no aux_entries
-    SetPasswordForEmailUserRequest_class_data_.base(),
-    nullptr,  // post_loop_handler
-    ::_pbi::TcParser::GenericFallback,  // fallback
-    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
-    ::_pbi::TcParser::GetTable<::palm::portal::v1::SetPasswordForEmailUserRequest>(),  // to_prefetch
-    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
-  }, {{
-    // string password = 2;
-    {::_pbi::TcParser::FastUS1,
-     {18, 1, 0,
-      PROTOBUF_FIELD_OFFSET(SetPasswordForEmailUserRequest, _impl_.password_)}},
-    // string email = 1;
-    {::_pbi::TcParser::FastUS1,
-     {10, 0, 0,
-      PROTOBUF_FIELD_OFFSET(SetPasswordForEmailUserRequest, _impl_.email_)}},
-  }}, {{
-    65535, 65535
-  }}, {{
-    // string email = 1;
-    {PROTOBUF_FIELD_OFFSET(SetPasswordForEmailUserRequest, _impl_.email_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string password = 2;
-    {PROTOBUF_FIELD_OFFSET(SetPasswordForEmailUserRequest, _impl_.password_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-  }},
-  // no aux_entries
-  {{
-    "\55\5\10\0\0\0\0\0"
-    "palm.portal.v1.SetPasswordForEmailUserRequest"
-    "email"
-    "password"
-  }},
-};
-PROTOBUF_NOINLINE void SetPasswordForEmailUserRequest::Clear() {
-// @@protoc_insertion_point(message_clear_start:palm.portal.v1.SetPasswordForEmailUserRequest)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  ::uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void) cached_has_bits;
-
-  cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      _impl_.email_.ClearNonDefaultToEmpty();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      _impl_.password_.ClearNonDefaultToEmpty();
-    }
-  }
-  _impl_._has_bits_.Clear();
-  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
-}
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-::uint8_t* PROTOBUF_NONNULL SetPasswordForEmailUserRequest::_InternalSerialize(
-    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
-  const SetPasswordForEmailUserRequest& this_ = static_cast<const SetPasswordForEmailUserRequest&>(base);
-#else   // PROTOBUF_CUSTOM_VTABLE
-::uint8_t* PROTOBUF_NONNULL SetPasswordForEmailUserRequest::_InternalSerialize(
-    ::uint8_t* PROTOBUF_NONNULL target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-  const SetPasswordForEmailUserRequest& this_ = *this;
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.SetPasswordForEmailUserRequest)
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = this_._impl_._has_bits_[0];
-  // string email = 1;
-  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-    if (!this_._internal_email().empty()) {
-      const ::std::string& _s = this_._internal_email();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.SetPasswordForEmailUserRequest.email");
-      target = stream->WriteStringMaybeAliased(1, _s, target);
-    }
-  }
-
-  // string password = 2;
-  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-    if (!this_._internal_password().empty()) {
-      const ::std::string& _s = this_._internal_password();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.SetPasswordForEmailUserRequest.password");
-      target = stream->WriteStringMaybeAliased(2, _s, target);
-    }
-  }
-
-  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
-    target =
-        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
-            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.SetPasswordForEmailUserRequest)
-  return target;
-}
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-::size_t SetPasswordForEmailUserRequest::ByteSizeLong(const MessageLite& base) {
-  const SetPasswordForEmailUserRequest& this_ = static_cast<const SetPasswordForEmailUserRequest&>(base);
-#else   // PROTOBUF_CUSTOM_VTABLE
-::size_t SetPasswordForEmailUserRequest::ByteSizeLong() const {
-  const SetPasswordForEmailUserRequest& this_ = *this;
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.SetPasswordForEmailUserRequest)
-  ::size_t total_size = 0;
-
-  ::uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void)cached_has_bits;
-
-  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
-  cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // string email = 1;
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!this_._internal_email().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_email());
-      }
-    }
-    // string password = 2;
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_password().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_password());
-      }
-    }
-  }
-  return this_.MaybeComputeUnknownFieldsSize(total_size,
-                                             &this_._impl_._cached_size_);
-}
-
-void SetPasswordForEmailUserRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
-                            const ::google::protobuf::MessageLite& from_msg) {
-   auto* const _this =
-      static_cast<SetPasswordForEmailUserRequest*>(&to_msg);
-  auto& from = static_cast<const SetPasswordForEmailUserRequest&>(from_msg);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    from.CheckHasBitConsistency();
-  }
-  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.SetPasswordForEmailUserRequest)
-  ABSL_DCHECK_NE(&from, _this);
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!from._internal_email().empty()) {
-        _this->_internal_set_email(from._internal_email());
-      } else {
-        if (_this->_impl_.email_.IsDefault()) {
-          _this->_internal_set_email("");
-        }
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!from._internal_password().empty()) {
-        _this->_internal_set_password(from._internal_password());
-      } else {
-        if (_this->_impl_.password_.IsDefault()) {
-          _this->_internal_set_password("");
-        }
-      }
-    }
-  }
-  _this->_impl_._has_bits_[0] |= cached_has_bits;
-  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-}
-
-void SetPasswordForEmailUserRequest::CopyFrom(const SetPasswordForEmailUserRequest& from) {
-  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.SetPasswordForEmailUserRequest)
-  if (&from == this) return;
-  Clear();
-  MergeFrom(from);
-}
-
-
-void SetPasswordForEmailUserRequest::InternalSwap(SetPasswordForEmailUserRequest* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
-  using ::std::swap;
-  auto* arena = GetArena();
-  ABSL_DCHECK_EQ(arena, other->GetArena());
-  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.email_, &other->_impl_.email_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.password_, &other->_impl_.password_, arena);
-}
-
-::google::protobuf::Metadata SetPasswordForEmailUserRequest::GetMetadata() const {
-  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
-}
-// ===================================================================
-
-class UserIndexResponse_Item::_Internal {
- public:
-  using HasBits =
-      decltype(::std::declval<UserIndexResponse_Item>()._impl_._has_bits_);
-  static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_._has_bits_);
-};
-
-UserIndexResponse_Item::UserIndexResponse_Item(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, UserIndexResponse_Item_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.UserIndexResponse.Item)
-}
-PROTOBUF_NDEBUG_INLINE UserIndexResponse_Item::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-    [[maybe_unused]] const ::palm::portal::v1::UserIndexResponse_Item& from_msg)
-      : _has_bits_{from._has_bits_},
-        _cached_size_{0},
-        sn_(arena, from.sn_),
-        name_(arena, from.name_),
-        label_(arena, from.label_) {}
-
-UserIndexResponse_Item::UserIndexResponse_Item(
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
-    const UserIndexResponse_Item& from)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, UserIndexResponse_Item_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  UserIndexResponse_Item* const _this = this;
-  (void)_this;
-  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  ::memcpy(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, id_),
-           reinterpret_cast<const char*>(&from._impl_) +
-               offsetof(Impl_, id_),
-           offsetof(Impl_, type_) -
-               offsetof(Impl_, id_) +
-               sizeof(Impl_::type_));
-
-  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.UserIndexResponse.Item)
-}
-PROTOBUF_NDEBUG_INLINE UserIndexResponse_Item::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : _cached_size_{0},
-        sn_(arena),
-        name_(arena),
-        label_(arena) {}
-
-inline void UserIndexResponse_Item::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
-  new (&_impl_) Impl_(internal_visibility(), arena);
-  ::memset(reinterpret_cast<char*>(&_impl_) +
-               offsetof(Impl_, id_),
-           0,
-           offsetof(Impl_, type_) -
-               offsetof(Impl_, id_) +
-               sizeof(Impl_::type_));
-}
-UserIndexResponse_Item::~UserIndexResponse_Item() {
-  // @@protoc_insertion_point(destructor:palm.portal.v1.UserIndexResponse.Item)
-  SharedDtor(*this);
-}
-inline void UserIndexResponse_Item::SharedDtor(MessageLite& self) {
-  UserIndexResponse_Item& this_ = static_cast<UserIndexResponse_Item&>(self);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
-  ABSL_DCHECK(this_.GetArena() == nullptr);
-  this_._impl_.sn_.Destroy();
-  this_._impl_.name_.Destroy();
-  this_._impl_.label_.Destroy();
-  this_._impl_.~Impl_();
-}
-
-inline void* PROTOBUF_NONNULL UserIndexResponse_Item::PlacementNew_(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) UserIndexResponse_Item(arena);
-}
-constexpr auto UserIndexResponse_Item::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(UserIndexResponse_Item),
-                                            alignof(UserIndexResponse_Item));
-}
-constexpr auto UserIndexResponse_Item::InternalGenerateClassData_() {
-  return ::google::protobuf::internal::ClassDataFull{
-      ::google::protobuf::internal::ClassData{
-          &_UserIndexResponse_Item_default_instance_._instance,
-          &_table_.header,
-          nullptr,  // OnDemandRegisterArenaDtor
-          nullptr,  // IsInitialized
-          &UserIndexResponse_Item::MergeImpl,
-          ::google::protobuf::Message::GetNewImpl<UserIndexResponse_Item>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          &UserIndexResponse_Item::SharedDtor,
-          ::google::protobuf::Message::GetClearImpl<UserIndexResponse_Item>(), &UserIndexResponse_Item::ByteSizeLong,
-              &UserIndexResponse_Item::_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_._cached_size_),
-          false,
-      },
-      &UserIndexResponse_Item::kDescriptorMethods,
-      &descriptor_table_portal_2eproto,
-      nullptr,  // tracker
-  };
-}
-
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
-    ::google::protobuf::internal::ClassDataFull UserIndexResponse_Item_class_data_ =
-        UserIndexResponse_Item::InternalGenerateClassData_();
-
-PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-UserIndexResponse_Item::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&UserIndexResponse_Item_class_data_);
-  ::google::protobuf::internal::PrefetchToLocalCache(UserIndexResponse_Item_class_data_.tc_table);
-  return UserIndexResponse_Item_class_data_.base();
-}
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<2, 5, 0, 57, 7>
-UserIndexResponse_Item::_table_ = {
-  {
-    PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_._has_bits_),
-    0, // no _extensions_
-    99, 24,  // max_field_number, fast_idx_mask
-    offsetof(decltype(_table_), field_lookup_table),
-    4294967280,  // skipmap
-    offsetof(decltype(_table_), field_entries),
-    5,  // num_field_entries
-    0,  // num_aux_entries
-    offsetof(decltype(_table_), field_names),  // no aux_entries
-    UserIndexResponse_Item_class_data_.base(),
-    nullptr,  // post_loop_handler
-    ::_pbi::TcParser::GenericFallback,  // fallback
-    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
-    ::_pbi::TcParser::GetTable<::palm::portal::v1::UserIndexResponse_Item>(),  // to_prefetch
-    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
-  }, {{
-    // string label = 4;
-    {::_pbi::TcParser::FastUS1,
-     {34, 2, 0,
-      PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.label_)}},
-    // int32 id = 1;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UserIndexResponse_Item, _impl_.id_), 3>(),
-     {8, 3, 0,
-      PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.id_)}},
-    // string sn = 2;
-    {::_pbi::TcParser::FastUS1,
-     {18, 0, 0,
-      PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.sn_)}},
-    // string name = 3;
-    {::_pbi::TcParser::FastUS1,
-     {26, 1, 0,
-      PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.name_)}},
-  }}, {{
-    99, 0, 1,
-    65534, 4,
-    65535, 65535
-  }}, {{
-    // int32 id = 1;
-    {PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.id_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
-    // string sn = 2;
-    {PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.sn_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string name = 3;
-    {PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.name_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // string label = 4;
-    {PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.label_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // .palm.portal.v1.UserIndexResponse.Item.Type type = 99;
-    {PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.type_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
-  }},
-  // no aux_entries
-  {{
-    "\45\0\2\4\5\0\0\0"
-    "palm.portal.v1.UserIndexResponse.Item"
-    "sn"
-    "name"
-    "label"
-  }},
-};
-PROTOBUF_NOINLINE void UserIndexResponse_Item::Clear() {
-// @@protoc_insertion_point(message_clear_start:palm.portal.v1.UserIndexResponse.Item)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  ::uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void) cached_has_bits;
-
-  cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      _impl_.sn_.ClearNonDefaultToEmpty();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      _impl_.name_.ClearNonDefaultToEmpty();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      _impl_.label_.ClearNonDefaultToEmpty();
-    }
-  }
-  if (BatchCheckHasBit(cached_has_bits, 0x00000018U)) {
-    ::memset(&_impl_.id_, 0, static_cast<::size_t>(
-        reinterpret_cast<char*>(&_impl_.type_) -
-        reinterpret_cast<char*>(&_impl_.id_)) + sizeof(_impl_.type_));
-  }
-  _impl_._has_bits_.Clear();
-  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
-}
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-::uint8_t* PROTOBUF_NONNULL UserIndexResponse_Item::_InternalSerialize(
-    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
-  const UserIndexResponse_Item& this_ = static_cast<const UserIndexResponse_Item&>(base);
-#else   // PROTOBUF_CUSTOM_VTABLE
-::uint8_t* PROTOBUF_NONNULL UserIndexResponse_Item::_InternalSerialize(
-    ::uint8_t* PROTOBUF_NONNULL target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-  const UserIndexResponse_Item& this_ = *this;
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.UserIndexResponse.Item)
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = this_._impl_._has_bits_[0];
-  // int32 id = 1;
-  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-    if (this_._internal_id() != 0) {
-      target =
-          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<1>(
-              stream, this_._internal_id(), target);
-    }
-  }
-
-  // string sn = 2;
-  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-    if (!this_._internal_sn().empty()) {
-      const ::std::string& _s = this_._internal_sn();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.UserIndexResponse.Item.sn");
-      target = stream->WriteStringMaybeAliased(2, _s, target);
-    }
-  }
-
-  // string name = 3;
-  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-    if (!this_._internal_name().empty()) {
-      const ::std::string& _s = this_._internal_name();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.UserIndexResponse.Item.name");
-      target = stream->WriteStringMaybeAliased(3, _s, target);
-    }
-  }
-
-  // string label = 4;
-  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-    if (!this_._internal_label().empty()) {
-      const ::std::string& _s = this_._internal_label();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.UserIndexResponse.Item.label");
-      target = stream->WriteStringMaybeAliased(4, _s, target);
-    }
-  }
-
-  // .palm.portal.v1.UserIndexResponse.Item.Type type = 99;
-  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-    if (this_._internal_type() != 0) {
-      target = stream->EnsureSpace(target);
-      target = ::_pbi::WireFormatLite::WriteEnumToArray(
-          99, this_._internal_type(), target);
-    }
-  }
-
-  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
-    target =
-        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
-            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.UserIndexResponse.Item)
-  return target;
-}
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-::size_t UserIndexResponse_Item::ByteSizeLong(const MessageLite& base) {
-  const UserIndexResponse_Item& this_ = static_cast<const UserIndexResponse_Item&>(base);
-#else   // PROTOBUF_CUSTOM_VTABLE
-::size_t UserIndexResponse_Item::ByteSizeLong() const {
-  const UserIndexResponse_Item& this_ = *this;
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.UserIndexResponse.Item)
-  ::size_t total_size = 0;
-
-  ::uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void)cached_has_bits;
-
-  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
-  cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
-    // string sn = 2;
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!this_._internal_sn().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_sn());
-      }
-    }
-    // string name = 3;
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_name().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_name());
-      }
-    }
-    // string label = 4;
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      if (!this_._internal_label().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_label());
-      }
-    }
-    // int32 id = 1;
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (this_._internal_id() != 0) {
-        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
-            this_._internal_id());
-      }
-    }
-    // .palm.portal.v1.UserIndexResponse.Item.Type type = 99;
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (this_._internal_type() != 0) {
-        total_size += 2 +
-                      ::_pbi::WireFormatLite::EnumSize(this_._internal_type());
-      }
-    }
-  }
-  return this_.MaybeComputeUnknownFieldsSize(total_size,
-                                             &this_._impl_._cached_size_);
-}
-
-void UserIndexResponse_Item::MergeImpl(::google::protobuf::MessageLite& to_msg,
-                            const ::google::protobuf::MessageLite& from_msg) {
-   auto* const _this =
-      static_cast<UserIndexResponse_Item*>(&to_msg);
-  auto& from = static_cast<const UserIndexResponse_Item&>(from_msg);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    from.CheckHasBitConsistency();
-  }
-  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.UserIndexResponse.Item)
-  ABSL_DCHECK_NE(&from, _this);
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
-    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
-      if (!from._internal_sn().empty()) {
-        _this->_internal_set_sn(from._internal_sn());
-      } else {
-        if (_this->_impl_.sn_.IsDefault()) {
-          _this->_internal_set_sn("");
-        }
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!from._internal_name().empty()) {
-        _this->_internal_set_name(from._internal_name());
-      } else {
-        if (_this->_impl_.name_.IsDefault()) {
-          _this->_internal_set_name("");
-        }
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
-      if (!from._internal_label().empty()) {
-        _this->_internal_set_label(from._internal_label());
-      } else {
-        if (_this->_impl_.label_.IsDefault()) {
-          _this->_internal_set_label("");
-        }
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
-      if (from._internal_id() != 0) {
-        _this->_impl_.id_ = from._impl_.id_;
-      }
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
-      if (from._internal_type() != 0) {
-        _this->_impl_.type_ = from._impl_.type_;
-      }
-    }
-  }
-  _this->_impl_._has_bits_[0] |= cached_has_bits;
-  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-}
-
-void UserIndexResponse_Item::CopyFrom(const UserIndexResponse_Item& from) {
-  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.UserIndexResponse.Item)
-  if (&from == this) return;
-  Clear();
-  MergeFrom(from);
-}
-
-
-void UserIndexResponse_Item::InternalSwap(UserIndexResponse_Item* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
-  using ::std::swap;
-  auto* arena = GetArena();
-  ABSL_DCHECK_EQ(arena, other->GetArena());
-  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.sn_, &other->_impl_.sn_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.label_, &other->_impl_.label_, arena);
-  ::google::protobuf::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.type_)
-      + sizeof(UserIndexResponse_Item::_impl_.type_)
-      - PROTOBUF_FIELD_OFFSET(UserIndexResponse_Item, _impl_.id_)>(
-          reinterpret_cast<char*>(&_impl_.id_),
-          reinterpret_cast<char*>(&other->_impl_.id_));
-}
-
-::google::protobuf::Metadata UserIndexResponse_Item::GetMetadata() const {
-  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
-}
-// ===================================================================
-
-class UserIndexResponse::_Internal {
- public:
-  using HasBits =
-      decltype(::std::declval<UserIndexResponse>()._impl_._has_bits_);
-  static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(UserIndexResponse, _impl_._has_bits_);
-};
-
-UserIndexResponse::UserIndexResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, UserIndexResponse_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.UserIndexResponse)
-}
-PROTOBUF_NDEBUG_INLINE UserIndexResponse::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-    [[maybe_unused]] const ::palm::portal::v1::UserIndexResponse& from_msg)
-      : _has_bits_{from._has_bits_},
-        _cached_size_{0},
-        items_{visibility, arena, from.items_} {}
-
-UserIndexResponse::UserIndexResponse(
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
-    const UserIndexResponse& from)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, UserIndexResponse_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  UserIndexResponse* const _this = this;
-  (void)_this;
-  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
-  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
-  _impl_.pagination_ = (CheckHasBit(cached_has_bits, 0x00000002U))
-                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.pagination_)
-                : nullptr;
-
-  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.UserIndexResponse)
-}
-PROTOBUF_NDEBUG_INLINE UserIndexResponse::Impl_::Impl_(
-    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
-    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-      : _cached_size_{0},
-        items_{visibility, arena} {}
-
-inline void UserIndexResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
-  new (&_impl_) Impl_(internal_visibility(), arena);
-  _impl_.pagination_ = {};
-}
-UserIndexResponse::~UserIndexResponse() {
-  // @@protoc_insertion_point(destructor:palm.portal.v1.UserIndexResponse)
-  SharedDtor(*this);
-}
-inline void UserIndexResponse::SharedDtor(MessageLite& self) {
-  UserIndexResponse& this_ = static_cast<UserIndexResponse&>(self);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
-  ABSL_DCHECK(this_.GetArena() == nullptr);
-  delete this_._impl_.pagination_;
-  this_._impl_.~Impl_();
-}
-
-inline void* PROTOBUF_NONNULL UserIndexResponse::PlacementNew_(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) UserIndexResponse(arena);
-}
-constexpr auto UserIndexResponse::InternalNewImpl_() {
-  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
-      PROTOBUF_FIELD_OFFSET(UserIndexResponse, _impl_.items_) +
-          decltype(UserIndexResponse::_impl_.items_)::
-              InternalGetArenaOffset(
-                  ::google::protobuf::Message::internal_visibility()),
-  });
-  if (arena_bits.has_value()) {
-    return ::google::protobuf::internal::MessageCreator::ZeroInit(
-        sizeof(UserIndexResponse), alignof(UserIndexResponse), *arena_bits);
-  } else {
-    return ::google::protobuf::internal::MessageCreator(&UserIndexResponse::PlacementNew_,
-                                 sizeof(UserIndexResponse),
-                                 alignof(UserIndexResponse));
-  }
-}
-constexpr auto UserIndexResponse::InternalGenerateClassData_() {
-  return ::google::protobuf::internal::ClassDataFull{
-      ::google::protobuf::internal::ClassData{
-          &_UserIndexResponse_default_instance_._instance,
-          &_table_.header,
-          nullptr,  // OnDemandRegisterArenaDtor
-          nullptr,  // IsInitialized
-          &UserIndexResponse::MergeImpl,
-          ::google::protobuf::Message::GetNewImpl<UserIndexResponse>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          &UserIndexResponse::SharedDtor,
-          ::google::protobuf::Message::GetClearImpl<UserIndexResponse>(), &UserIndexResponse::ByteSizeLong,
-              &UserIndexResponse::_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          PROTOBUF_FIELD_OFFSET(UserIndexResponse, _impl_._cached_size_),
-          false,
-      },
-      &UserIndexResponse::kDescriptorMethods,
-      &descriptor_table_portal_2eproto,
-      nullptr,  // tracker
-  };
-}
-
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
-    ::google::protobuf::internal::ClassDataFull UserIndexResponse_class_data_ =
-        UserIndexResponse::InternalGenerateClassData_();
-
-PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-UserIndexResponse::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&UserIndexResponse_class_data_);
-  ::google::protobuf::internal::PrefetchToLocalCache(UserIndexResponse_class_data_.tc_table);
-  return UserIndexResponse_class_data_.base();
-}
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<0, 2, 2, 0, 2>
-UserIndexResponse::_table_ = {
-  {
-    PROTOBUF_FIELD_OFFSET(UserIndexResponse, _impl_._has_bits_),
-    0, // no _extensions_
-    9, 0,  // max_field_number, fast_idx_mask
-    offsetof(decltype(_table_), field_lookup_table),
-    4294967038,  // skipmap
-    offsetof(decltype(_table_), field_entries),
-    2,  // num_field_entries
-    2,  // num_aux_entries
-    offsetof(decltype(_table_), aux_entries),
-    UserIndexResponse_class_data_.base(),
-    nullptr,  // post_loop_handler
-    ::_pbi::TcParser::GenericFallback,  // fallback
-    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
-    ::_pbi::TcParser::GetTable<::palm::portal::v1::UserIndexResponse>(),  // to_prefetch
-    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
-  }, {{
-    // repeated .palm.portal.v1.UserIndexResponse.Item items = 1;
-    {::_pbi::TcParser::FastMtR1,
-     {10, 0, 0,
-      PROTOBUF_FIELD_OFFSET(UserIndexResponse, _impl_.items_)}},
-  }}, {{
-    65535, 65535
-  }}, {{
-    // repeated .palm.portal.v1.UserIndexResponse.Item items = 1;
-    {PROTOBUF_FIELD_OFFSET(UserIndexResponse, _impl_.items_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
-    // .palm.portal.v1.Pagination pagination = 9;
-    {PROTOBUF_FIELD_OFFSET(UserIndexResponse, _impl_.pagination_), _Internal::kHasBitsOffset + 1, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
-  }},
-  {{
-      {::_pbi::TcParser::GetTable<::palm::portal::v1::UserIndexResponse_Item>()},
-      {::_pbi::TcParser::GetTable<::palm::portal::v1::Pagination>()},
-  }},
-  {{
-  }},
-};
-PROTOBUF_NOINLINE void UserIndexResponse::Clear() {
-// @@protoc_insertion_point(message_clear_start:palm.portal.v1.UserIndexResponse)
-  ::google::protobuf::internal::TSanWrite(&_impl_);
-  ::uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void) cached_has_bits;
-
-  cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
-      _impl_.items_.Clear();
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      ABSL_DCHECK(_impl_.pagination_ != nullptr);
-      _impl_.pagination_->Clear();
-    }
-  }
-  _impl_._has_bits_.Clear();
-  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
-}
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-::uint8_t* PROTOBUF_NONNULL UserIndexResponse::_InternalSerialize(
-    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
-  const UserIndexResponse& this_ = static_cast<const UserIndexResponse&>(base);
-#else   // PROTOBUF_CUSTOM_VTABLE
-::uint8_t* PROTOBUF_NONNULL UserIndexResponse::_InternalSerialize(
-    ::uint8_t* PROTOBUF_NONNULL target,
-    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-  const UserIndexResponse& this_ = *this;
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    this_.CheckHasBitConsistency();
-  }
-  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.UserIndexResponse)
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = this_._impl_._has_bits_[0];
-  // repeated .palm.portal.v1.UserIndexResponse.Item items = 1;
-  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
-    for (unsigned i = 0, n = static_cast<unsigned>(
-                             this_._internal_items_size());
-         i < n; i++) {
-      const auto& repfield = this_._internal_items().Get(i);
-      target =
-          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-              1, repfield, repfield.GetCachedSize(),
-              target, stream);
-    }
-  }
-
-  // .palm.portal.v1.Pagination pagination = 9;
-  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
-        9, *this_._impl_.pagination_, this_._impl_.pagination_->GetCachedSize(), target,
-        stream);
-  }
-
-  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
-    target =
-        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
-            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.UserIndexResponse)
-  return target;
-}
-
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-::size_t UserIndexResponse::ByteSizeLong(const MessageLite& base) {
-  const UserIndexResponse& this_ = static_cast<const UserIndexResponse&>(base);
-#else   // PROTOBUF_CUSTOM_VTABLE
-::size_t UserIndexResponse::ByteSizeLong() const {
-  const UserIndexResponse& this_ = *this;
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.UserIndexResponse)
-  ::size_t total_size = 0;
-
-  ::uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void)cached_has_bits;
-
-  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
-  cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // repeated .palm.portal.v1.UserIndexResponse.Item items = 1;
-    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
-      total_size += 1UL * this_._internal_items_size();
-      for (const auto& msg : this_._internal_items()) {
-        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
-      }
-    }
-    // .palm.portal.v1.Pagination pagination = 9;
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      total_size += 1 +
-                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.pagination_);
-    }
-  }
-  return this_.MaybeComputeUnknownFieldsSize(total_size,
-                                             &this_._impl_._cached_size_);
-}
-
-void UserIndexResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
-                            const ::google::protobuf::MessageLite& from_msg) {
-   auto* const _this =
-      static_cast<UserIndexResponse*>(&to_msg);
-  auto& from = static_cast<const UserIndexResponse&>(from_msg);
-  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
-    from.CheckHasBitConsistency();
-  }
-  ::google::protobuf::Arena* arena = _this->GetArena();
-  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.UserIndexResponse)
-  ABSL_DCHECK_NE(&from, _this);
-  ::uint32_t cached_has_bits = 0;
-  (void)cached_has_bits;
-
-  cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
-      _this->_internal_mutable_items()->InternalMergeFromWithArena(
-          ::google::protobuf::MessageLite::internal_visibility(), arena,
-          from._internal_items());
-    }
-    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      ABSL_DCHECK(from._impl_.pagination_ != nullptr);
-      if (_this->_impl_.pagination_ == nullptr) {
-        _this->_impl_.pagination_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.pagination_);
-      } else {
-        _this->_impl_.pagination_->MergeFrom(*from._impl_.pagination_);
-      }
-    }
-  }
-  _this->_impl_._has_bits_[0] |= cached_has_bits;
-  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-}
-
-void UserIndexResponse::CopyFrom(const UserIndexResponse& from) {
-  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.UserIndexResponse)
-  if (&from == this) return;
-  Clear();
-  MergeFrom(from);
-}
-
-
-void UserIndexResponse::InternalSwap(UserIndexResponse* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
-  using ::std::swap;
-  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  _impl_.items_.InternalSwap(&other->_impl_.items_);
-  swap(_impl_.pagination_, other->_impl_.pagination_);
-}
-
-::google::protobuf::Metadata UserIndexResponse::GetMetadata() const {
-  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
-}
-// ===================================================================
-
-class UserToken_Payload::_Internal {
- public:
-  using HasBits =
-      decltype(::std::declval<UserToken_Payload>()._impl_._has_bits_);
-  static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(UserToken_Payload, _impl_._has_bits_);
-};
-
-UserToken_Payload::UserToken_Payload(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, UserToken_Payload_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::Message(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.UserToken.Payload)
-}
-UserToken_Payload::UserToken_Payload(
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const UserToken_Payload& from)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, UserToken_Payload_class_data_.base()),
+    : ::google::protobuf::Message(arena, UserTokenPayload_class_data_.base()),
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(arena),
 #endif  // PROTOBUF_CUSTOM_VTABLE
@@ -3273,21 +1615,21 @@ UserToken_Payload::UserToken_Payload(
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
 }
-PROTOBUF_NDEBUG_INLINE UserToken_Payload::Impl_::Impl_(
+PROTOBUF_NDEBUG_INLINE UserTokenPayload::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
       : _cached_size_{0} {}
 
-inline void UserToken_Payload::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+inline void UserTokenPayload::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
   _impl_.type_ = {};
 }
-UserToken_Payload::~UserToken_Payload() {
-  // @@protoc_insertion_point(destructor:palm.portal.v1.UserToken.Payload)
+UserTokenPayload::~UserTokenPayload() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.UserTokenPayload)
   SharedDtor(*this);
 }
-inline void UserToken_Payload::SharedDtor(MessageLite& self) {
-  UserToken_Payload& this_ = static_cast<UserToken_Payload&>(self);
+inline void UserTokenPayload::SharedDtor(MessageLite& self) {
+  UserTokenPayload& this_ = static_cast<UserTokenPayload&>(self);
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     this_.CheckHasBitConsistency();
   }
@@ -3296,53 +1638,53 @@ inline void UserToken_Payload::SharedDtor(MessageLite& self) {
   this_._impl_.~Impl_();
 }
 
-inline void* PROTOBUF_NONNULL UserToken_Payload::PlacementNew_(
+inline void* PROTOBUF_NONNULL UserTokenPayload::PlacementNew_(
     const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) UserToken_Payload(arena);
+  return ::new (mem) UserTokenPayload(arena);
 }
-constexpr auto UserToken_Payload::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(UserToken_Payload),
-                                            alignof(UserToken_Payload));
+constexpr auto UserTokenPayload::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(UserTokenPayload),
+                                            alignof(UserTokenPayload));
 }
-constexpr auto UserToken_Payload::InternalGenerateClassData_() {
+constexpr auto UserTokenPayload::InternalGenerateClassData_() {
   return ::google::protobuf::internal::ClassDataFull{
       ::google::protobuf::internal::ClassData{
-          &_UserToken_Payload_default_instance_._instance,
+          &_UserTokenPayload_default_instance_._instance,
           &_table_.header,
           nullptr,  // OnDemandRegisterArenaDtor
           nullptr,  // IsInitialized
-          &UserToken_Payload::MergeImpl,
-          ::google::protobuf::Message::GetNewImpl<UserToken_Payload>(),
+          &UserTokenPayload::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<UserTokenPayload>(),
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-          &UserToken_Payload::SharedDtor,
-          ::google::protobuf::Message::GetClearImpl<UserToken_Payload>(), &UserToken_Payload::ByteSizeLong,
-              &UserToken_Payload::_InternalSerialize,
+          &UserTokenPayload::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<UserTokenPayload>(), &UserTokenPayload::ByteSizeLong,
+              &UserTokenPayload::_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
-          PROTOBUF_FIELD_OFFSET(UserToken_Payload, _impl_._cached_size_),
+          PROTOBUF_FIELD_OFFSET(UserTokenPayload, _impl_._cached_size_),
           false,
       },
-      &UserToken_Payload::kDescriptorMethods,
+      &UserTokenPayload::kDescriptorMethods,
       &descriptor_table_portal_2eproto,
       nullptr,  // tracker
   };
 }
 
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
-    ::google::protobuf::internal::ClassDataFull UserToken_Payload_class_data_ =
-        UserToken_Payload::InternalGenerateClassData_();
+    ::google::protobuf::internal::ClassDataFull UserTokenPayload_class_data_ =
+        UserTokenPayload::InternalGenerateClassData_();
 
 PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-UserToken_Payload::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&UserToken_Payload_class_data_);
-  ::google::protobuf::internal::PrefetchToLocalCache(UserToken_Payload_class_data_.tc_table);
-  return UserToken_Payload_class_data_.base();
+UserTokenPayload::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&UserTokenPayload_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(UserTokenPayload_class_data_.tc_table);
+  return UserTokenPayload_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
 const ::_pbi::TcParseTable<0, 1, 0, 0, 2>
-UserToken_Payload::_table_ = {
+UserTokenPayload::_table_ = {
   {
-    PROTOBUF_FIELD_OFFSET(UserToken_Payload, _impl_._has_bits_),
+    PROTOBUF_FIELD_OFFSET(UserTokenPayload, _impl_._has_bits_),
     0, // no _extensions_
     1, 0,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
@@ -3351,29 +1693,29 @@ UserToken_Payload::_table_ = {
     1,  // num_field_entries
     0,  // num_aux_entries
     offsetof(decltype(_table_), field_names),  // no aux_entries
-    UserToken_Payload_class_data_.base(),
+    UserTokenPayload_class_data_.base(),
     nullptr,  // post_loop_handler
     ::_pbi::TcParser::GenericFallback,  // fallback
     #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
-    ::_pbi::TcParser::GetTable<::palm::portal::v1::UserToken_Payload>(),  // to_prefetch
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::UserTokenPayload>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // .palm.portal.v1.UserIndexResponse.Item.Type type = 1;
-    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UserToken_Payload, _impl_.type_), 0>(),
+    // .palm.portal.v1.UserType type = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(UserTokenPayload, _impl_.type_), 0>(),
      {8, 0, 0,
-      PROTOBUF_FIELD_OFFSET(UserToken_Payload, _impl_.type_)}},
+      PROTOBUF_FIELD_OFFSET(UserTokenPayload, _impl_.type_)}},
   }}, {{
     65535, 65535
   }}, {{
-    // .palm.portal.v1.UserIndexResponse.Item.Type type = 1;
-    {PROTOBUF_FIELD_OFFSET(UserToken_Payload, _impl_.type_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    // .palm.portal.v1.UserType type = 1;
+    {PROTOBUF_FIELD_OFFSET(UserTokenPayload, _impl_.type_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
   }},
   // no aux_entries
   {{
   }},
 };
-PROTOBUF_NOINLINE void UserToken_Payload::Clear() {
-// @@protoc_insertion_point(message_clear_start:palm.portal.v1.UserToken.Payload)
+PROTOBUF_NOINLINE void UserTokenPayload::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.UserTokenPayload)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   ::uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
@@ -3385,25 +1727,25 @@ PROTOBUF_NOINLINE void UserToken_Payload::Clear() {
 }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-::uint8_t* PROTOBUF_NONNULL UserToken_Payload::_InternalSerialize(
+::uint8_t* PROTOBUF_NONNULL UserTokenPayload::_InternalSerialize(
     const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
-  const UserToken_Payload& this_ = static_cast<const UserToken_Payload&>(base);
+  const UserTokenPayload& this_ = static_cast<const UserTokenPayload&>(base);
 #else   // PROTOBUF_CUSTOM_VTABLE
-::uint8_t* PROTOBUF_NONNULL UserToken_Payload::_InternalSerialize(
+::uint8_t* PROTOBUF_NONNULL UserTokenPayload::_InternalSerialize(
     ::uint8_t* PROTOBUF_NONNULL target,
     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-  const UserToken_Payload& this_ = *this;
+  const UserTokenPayload& this_ = *this;
 #endif  // PROTOBUF_CUSTOM_VTABLE
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     this_.CheckHasBitConsistency();
   }
-  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.UserToken.Payload)
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.UserTokenPayload)
   ::uint32_t cached_has_bits = 0;
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // .palm.portal.v1.UserIndexResponse.Item.Type type = 1;
+  // .palm.portal.v1.UserType type = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (this_._internal_type() != 0) {
       target = stream->EnsureSpace(target);
@@ -3417,18 +1759,18 @@ PROTOBUF_NOINLINE void UserToken_Payload::Clear() {
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
             this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.UserToken.Payload)
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.UserTokenPayload)
   return target;
 }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-::size_t UserToken_Payload::ByteSizeLong(const MessageLite& base) {
-  const UserToken_Payload& this_ = static_cast<const UserToken_Payload&>(base);
+::size_t UserTokenPayload::ByteSizeLong(const MessageLite& base) {
+  const UserTokenPayload& this_ = static_cast<const UserTokenPayload&>(base);
 #else   // PROTOBUF_CUSTOM_VTABLE
-::size_t UserToken_Payload::ByteSizeLong() const {
-  const UserToken_Payload& this_ = *this;
+::size_t UserTokenPayload::ByteSizeLong() const {
+  const UserTokenPayload& this_ = *this;
 #endif  // PROTOBUF_CUSTOM_VTABLE
-  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.UserToken.Payload)
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.UserTokenPayload)
   ::size_t total_size = 0;
 
   ::uint32_t cached_has_bits = 0;
@@ -3436,7 +1778,7 @@ PROTOBUF_NOINLINE void UserToken_Payload::Clear() {
   (void)cached_has_bits;
 
    {
-    // .palm.portal.v1.UserIndexResponse.Item.Type type = 1;
+    // .palm.portal.v1.UserType type = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (this_._internal_type() != 0) {
@@ -3449,15 +1791,15 @@ PROTOBUF_NOINLINE void UserToken_Payload::Clear() {
                                              &this_._impl_._cached_size_);
 }
 
-void UserToken_Payload::MergeImpl(::google::protobuf::MessageLite& to_msg,
+void UserTokenPayload::MergeImpl(::google::protobuf::MessageLite& to_msg,
                             const ::google::protobuf::MessageLite& from_msg) {
    auto* const _this =
-      static_cast<UserToken_Payload*>(&to_msg);
-  auto& from = static_cast<const UserToken_Payload&>(from_msg);
+      static_cast<UserTokenPayload*>(&to_msg);
+  auto& from = static_cast<const UserTokenPayload&>(from_msg);
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     from.CheckHasBitConsistency();
   }
-  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.UserToken.Payload)
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.UserTokenPayload)
   ABSL_DCHECK_NE(&from, _this);
   ::uint32_t cached_has_bits = 0;
   (void)cached_has_bits;
@@ -3473,132 +1815,23 @@ void UserToken_Payload::MergeImpl(::google::protobuf::MessageLite& to_msg,
       from._internal_metadata_);
 }
 
-void UserToken_Payload::CopyFrom(const UserToken_Payload& from) {
-  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.UserToken.Payload)
+void UserTokenPayload::CopyFrom(const UserTokenPayload& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.UserTokenPayload)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
 }
 
 
-void UserToken_Payload::InternalSwap(UserToken_Payload* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+void UserTokenPayload::InternalSwap(UserTokenPayload* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   using ::std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   swap(_impl_.type_, other->_impl_.type_);
 }
 
-::google::protobuf::Metadata UserToken_Payload::GetMetadata() const {
+::google::protobuf::Metadata UserTokenPayload::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
-}
-// ===================================================================
-
-class UserToken::_Internal {
- public:
-};
-
-UserToken::UserToken(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::internal::ZeroFieldsBase(arena, UserToken_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::internal::ZeroFieldsBase(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.UserToken)
-}
-UserToken::UserToken(
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
-    const UserToken& from)
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::internal::ZeroFieldsBase(arena, UserToken_class_data_.base()) {
-#else   // PROTOBUF_CUSTOM_VTABLE
-    : ::google::protobuf::internal::ZeroFieldsBase(arena) {
-#endif  // PROTOBUF_CUSTOM_VTABLE
-  UserToken* const _this = this;
-  (void)_this;
-  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
-      from._internal_metadata_);
-
-  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.UserToken)
-}
-
-inline void* PROTOBUF_NONNULL UserToken::PlacementNew_(
-    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
-    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) UserToken(arena);
-}
-constexpr auto UserToken::InternalNewImpl_() {
-  return ::google::protobuf::internal::MessageCreator::ZeroInit(sizeof(UserToken),
-                                            alignof(UserToken));
-}
-constexpr auto UserToken::InternalGenerateClassData_() {
-  return ::google::protobuf::internal::ClassDataFull{
-      ::google::protobuf::internal::ClassData{
-          &_UserToken_default_instance_._instance,
-          &_table_.header,
-          nullptr,  // OnDemandRegisterArenaDtor
-          nullptr,  // IsInitialized
-          &UserToken::MergeImpl,
-          ::google::protobuf::internal::ZeroFieldsBase::GetNewImpl<UserToken>(),
-#if defined(PROTOBUF_CUSTOM_VTABLE)
-          &UserToken::SharedDtor,
-          ::google::protobuf::internal::ZeroFieldsBase::GetClearImpl<UserToken>(), &UserToken::ByteSizeLong,
-              &UserToken::_InternalSerialize,
-#endif  // PROTOBUF_CUSTOM_VTABLE
-          PROTOBUF_FIELD_OFFSET(UserToken, _impl_._cached_size_),
-          false,
-      },
-      &UserToken::kDescriptorMethods,
-      &descriptor_table_portal_2eproto,
-      nullptr,  // tracker
-  };
-}
-
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
-    ::google::protobuf::internal::ClassDataFull UserToken_class_data_ =
-        UserToken::InternalGenerateClassData_();
-
-PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-UserToken::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&UserToken_class_data_);
-  ::google::protobuf::internal::PrefetchToLocalCache(UserToken_class_data_.tc_table);
-  return UserToken_class_data_.base();
-}
-PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<0, 0, 0, 0, 2>
-UserToken::_table_ = {
-  {
-    0,  // no _has_bits_
-    0, // no _extensions_
-    0, 0,  // max_field_number, fast_idx_mask
-    offsetof(decltype(_table_), field_lookup_table),
-    4294967295,  // skipmap
-    offsetof(decltype(_table_), field_names),  // no field_entries
-    0,  // num_field_entries
-    0,  // num_aux_entries
-    offsetof(decltype(_table_), field_names),  // no aux_entries
-    UserToken_class_data_.base(),
-    nullptr,  // post_loop_handler
-    ::_pbi::TcParser::GenericFallback,  // fallback
-    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
-    ::_pbi::TcParser::GetTable<::palm::portal::v1::UserToken>(),  // to_prefetch
-    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
-  }, {{
-    {::_pbi::TcParser::MiniParse, {}},
-  }}, {{
-    65535, 65535
-  }}, // no field_entries, or aux_entries
-  {{
-  }},
-};
-
-
-
-
-
-
-
-::google::protobuf::Metadata UserToken::GetMetadata() const {
-  return ::google::protobuf::internal::ZeroFieldsBase::GetMetadataImpl(GetClassData()->full());
 }
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace v1
