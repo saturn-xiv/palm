@@ -1,0 +1,6 @@
+/clients/
+/tmp/
+*.xz
+*.gz
+*.zip
+*.deb
