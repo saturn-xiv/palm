@@ -27,6 +27,16 @@
 #include <cppcodec/base64_url_unpadded.hpp>
 
 namespace palm {
+inline grpc::Status succeed(
+    const std::chrono::time_point<std::chrono::high_resolution_clock>&
+        startup) {
+  const auto shutdown = std::chrono::high_resolution_clock::now();
+  const auto elapsed =
+      std::chrono::duration_cast<std::chrono::milliseconds>(shutdown - startup);
+  spdlog::info("OK {}", elapsed);
+  return grpc::Status::OK;
+}
+
 template <std::derived_from<google::protobuf::Message> T>
 bool from_string(T* message, const std::string payload) {
   std::vector<uint8_t> buf = cppcodec::base64_url_unpadded::decode(payload);

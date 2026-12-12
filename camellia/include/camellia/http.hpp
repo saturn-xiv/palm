@@ -3,6 +3,7 @@
 #include <filesystem>
 
 #include <httplib.h>
+#include <spdlog/fmt/chrono.h>
 #include <spdlog/spdlog.h>
 
 namespace camellia {
