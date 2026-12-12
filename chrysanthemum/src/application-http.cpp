@@ -24,11 +24,17 @@ void chrysanthemum::Application::http(const std::filesystem::path& config_file,
       }
     }
   }
-  server.set_logger(
-      [](const httplib::Request& req, const httplib::Response& res) {
-        spdlog::info("HTTP {} {} {} {}", req.version, req.method, res.status,
-                     req.path);
-      });
+  server.set_logger([](const httplib::Request& req,
+                       const httplib::Response& res) {
+    auto* ctx = res.user_data.get<camellia::Session>(camellia::Session::KEY);
+    if (ctx == nullptr) {
+      spdlog::info("{} {} {} {}", req.version, req.method, res.status,
+                   req.path);
+      return;
+    }
+    spdlog::info("{} {} {} {} {}", req.version, req.method, res.status,
+                 ctx->elapsed(), req.path);
+  });
   server.set_error_logger(
       [](const httplib::Error& err, const httplib::Request* req) {
         spdlog::error("{} while processing request", httplib::to_string(err));
@@ -60,7 +66,14 @@ void chrysanthemum::Application::http(const std::filesystem::path& config_file,
         res.status = httplib::StatusCode::InternalServerError_500;
       });
 
+  server.set_pre_routing_handler([](const auto& req, auto& res) {
+    auto token = req.get_header_value(camellia::http::header::AUTHORIZATION);
+    camellia::Session ss(req);
+    res.user_data.set(camellia::Session::KEY, ss);
+    return httplib::Server::HandlerResponse::Unhandled;
+  });
+
   const std::string listening_ip = "0.0.0.0";
-  spdlog::info("server listening on http://{}", listening_ip, port);
+  spdlog::info("server listening on http://{}:{}", listening_ip, port);
   server.listen(listening_ip, port);
 }

@@ -9,7 +9,6 @@
 #include <csignal>
 
 #include <grpcpp/ext/proto_server_reflection_plugin.h>
-#include <grpcpp/grpcpp.h>
 #include <grpcpp/health_check_service_interface.h>
 
 static std::atomic<bool> gl_stop_flag{false};

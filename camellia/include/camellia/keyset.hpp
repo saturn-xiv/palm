@@ -53,6 +53,8 @@ class Jwt final : public Keyset {
       const absl::Time& issued_at, const absl::Time& not_before,
       const absl::Time& expired_at, const std::optional<std::string> payload);
 
+  inline static const std::string BEARER = "Bearer";
+
  private:
   std::unique_ptr<crypto::tink::JwtMac> load();
   inline static const std::string PAYLOAD_KEY = "ext";
