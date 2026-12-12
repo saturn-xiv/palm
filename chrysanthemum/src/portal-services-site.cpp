@@ -4,6 +4,7 @@
 grpc::Status chrysanthemum::portal::SiteService::heartbeat(
     grpc::ServerContext* context, const google::protobuf::Empty* request,
     palm::portal::v1::SiteHeartbeatResponse* reply) {
+  spdlog::info("call {}", __PRETTY_FUNCTION__);
   reply->set_version(palm::GIT_VERSION);
   reply->set_build_time(palm::BUILD_TIME);
   {

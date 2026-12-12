@@ -3,6 +3,7 @@
 
 #include <boost/version.hpp>
 
+#include <absl/log/initialize.h>
 #include <flatbuffers/flatbuffers.h>
 #include <grpcpp/grpcpp.h>
 #include <hiredis/hiredis.h>
@@ -16,6 +17,7 @@
 #include <tink/version.h>
 
 bool camellia::init(bool debug) {
+  absl::InitializeLog();
   spdlog::set_level(debug ? spdlog::level::debug : spdlog::level::info);
   {
     spdlog::debug("run {} on debug mode {}({})", palm::PROJECT_NAME,

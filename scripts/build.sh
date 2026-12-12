@@ -74,7 +74,7 @@ EOF
 
 # -----------------------------------------------------------------------------
 
-cd $WORK_DIR/
+cd $WORK_DIR/chrysanthemum/
 if [[ ! -d node_modules ]]
 then
     npm install --silent

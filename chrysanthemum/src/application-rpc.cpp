@@ -14,7 +14,7 @@ void chrysanthemum::Application::rpc(const std::filesystem::path& config_file,
                                      uint16_t port) const {
   spdlog::debug("load configuration from {}", config_file.string());
 
-  const std::string address = std::format("0.0.0.0:%d", port);
+  const std::string address = std::format("0.0.0.0:{}", port);
   chrysanthemum::portal::SiteService portal_site_service;
   chrysanthemum::hydrangea::StashService hydrangea_stash_service;
   chrysanthemum::hydrangea::JobService hydrangea_job_service;

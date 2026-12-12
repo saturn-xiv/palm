@@ -159,7 +159,7 @@ void chrysanthemum::Application::launch(int argc, char** argv) const {
   if (program.is_subcommand_used(rpc_command)) {
     const std::string config = rpc_command.get<std::string>(CONFIG_LONG);
     const int port = rpc_command.get<int>(PORT_LONG);
-    this->http(config, static_cast<uint16_t>(port));
+    this->rpc(config, static_cast<uint16_t>(port));
     return;
   }
 

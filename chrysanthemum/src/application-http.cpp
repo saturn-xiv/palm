@@ -15,7 +15,7 @@ void chrysanthemum::Application::http(const std::filesystem::path& config_file,
   httplib::Server server;
   {
     const std::map<std::string, std::string> mounts = {
-        {"3rd", "./node_modules"}, {"assets", "./assets"}};
+        {"/3rd", "./node_modules"}, {"/assets", "./assets"}};
 
     for (const auto it : mounts) {
       spdlog::debug("mount {} => {}", it.first, it.second);
