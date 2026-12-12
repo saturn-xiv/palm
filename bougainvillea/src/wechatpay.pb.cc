@@ -89,19 +89,19 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
 const char descriptor_table_protodef_wechatpay_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\017wechatpay.proto\022\022palm.wechat_pay.v1\"\021\n"
-    "\017BillPullRequest\"\022\n\020BillPullResponse2k\n\020"
-    "WechatPayService\022W\n\010BillPull\022#.palm.wech"
-    "at_pay.v1.BillPullRequest\032$.palm.wechat_"
-    "pay.v1.BillPullResponse\"\000Bi\n0com.github."
-    "saturn_xiv.palm.plugins.wechat_pay.v1B\016W"
-    "eChatPayProtoP\001Z\005./;v2\252\002\033Palm.Plugins.We"
-    "ChatPay.Grpcb\006proto3"
+    "\017BillPullRequest\"\022\n\020BillPullResponse2d\n\t"
+    "WechatPay\022W\n\010BillPull\022#.palm.wechat_pay."
+    "v1.BillPullRequest\032$.palm.wechat_pay.v1."
+    "BillPullResponse\"\000Bi\n0com.github.saturn_"
+    "xiv.palm.plugins.wechat_pay.v1B\016WeChatPa"
+    "yProtoP\001Z\005./;v2\252\002\033Palm.Plugins.WeChatPay"
+    ".Grpcb\006proto3"
 };
 static ::absl::once_flag descriptor_table_wechatpay_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_wechatpay_2eproto = {
     false,
     false,
-    300,
+    293,
     descriptor_table_protodef_wechatpay_2eproto,
     "wechatpay.proto",
     &descriptor_table_wechatpay_2eproto_once,

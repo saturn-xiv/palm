@@ -23,6 +23,7 @@
 #include <boost/type_index.hpp>
 
 #include <google/protobuf/arena.h>
+#include <google/protobuf/util/time_util.h>
 #include <cppcodec/base64_url_unpadded.hpp>
 
 namespace palm {

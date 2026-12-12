@@ -145,12 +145,12 @@ const char descriptor_table_protodef_hydrangea_2eproto[] ABSL_ATTRIBUTE_SECTION_
     "\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\017\n\007summary\030\003 \001(\t\022\017\n\007"
     "version\030\004 \001(\t\022\016\n\006script\030\013 \001(\t\022\014\n\004args\030\014 "
     "\003(\t\",\n\016JobPushRequest\022\014\n\004name\030\001 \001(\t\022\014\n\004a"
-    "rgs\030\002 \003(\t2\016\n\014StashService2Q\n\nJobService\022"
-    "C\n\004push\022!.palm.hydrangea.v1.JobPushReque"
-    "st\032\026.google.protobuf.Empty\"\000Bh\n/com.gith"
-    "ub.saturn_xiv.palm.plugins.hydrangea.v1B"
-    "\016HydrangeaProtoP\001Z\005./;v2\252\002\033Palm.Plugins."
-    "Hydrangea.Grpcb\006proto3"
+    "rgs\030\002 \003(\t2\007\n\005Stash2J\n\003Job\022C\n\004push\022!.palm"
+    ".hydrangea.v1.JobPushRequest\032\026.google.pr"
+    "otobuf.Empty\"\000Bh\n/com.github.saturn_xiv."
+    "palm.plugins.hydrangea.v1B\016HydrangeaProt"
+    "oP\001Z\005./;v2\252\002\033Palm.Plugins.Hydrangea.Grpc"
+    "b\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_hydrangea_2eproto_deps[1] = {
@@ -160,7 +160,7 @@ static ::absl::once_flag descriptor_table_hydrangea_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_hydrangea_2eproto = {
     false,
     false,
-    422,
+    408,
     descriptor_table_protodef_hydrangea_2eproto,
     "hydrangea.proto",
     &descriptor_table_hydrangea_2eproto_once,

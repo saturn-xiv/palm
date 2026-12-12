@@ -2,6 +2,7 @@
 
 #include <filesystem>
 
+#include <httplib.h>
 #include <spdlog/spdlog.h>
 
 namespace camellia {

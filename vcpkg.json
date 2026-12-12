@@ -27,7 +27,7 @@
     "cpp-httplib",
     "abseil",
     { "name": "protobuf", "features": ["libprotoc"] },
-    "grpc",
+    { "name": "grpc", "features": ["codegen"] },
     "flatbuffers",
     { "name": "cppgraphqlgen", "features": ["schemagen", "rapidjson"] },
     "catch2"

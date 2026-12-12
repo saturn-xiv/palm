@@ -30,10 +30,10 @@ namespace palm {
 namespace wechat_pay {
 namespace v1 {
 
-class WechatPayService final {
+class WechatPay final {
  public:
   static constexpr char const* service_full_name() {
-    return "palm.wechat_pay.v1.WechatPayService";
+    return "palm.wechat_pay.v1.WechatPay";
   }
   class StubInterface {
    public:

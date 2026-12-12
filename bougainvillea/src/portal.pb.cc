@@ -164,6 +164,37 @@ struct PageDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 PageDefaultTypeInternal _Page_default_instance_;
+
+inline constexpr SiteHeartbeatResponse::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        version_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        build_time_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        created_at_{nullptr} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR SiteHeartbeatResponse::SiteHeartbeatResponse(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(SiteHeartbeatResponse_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct SiteHeartbeatResponseDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SiteHeartbeatResponseDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SiteHeartbeatResponseDefaultTypeInternal() {}
+  union {
+    SiteHeartbeatResponse _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SiteHeartbeatResponseDefaultTypeInternal _SiteHeartbeatResponse_default_instance_;
 }  // namespace v1
 }  // namespace portal
 }  // namespace palm
@@ -215,6 +246,15 @@ const ::uint32_t
         4, // hasbit index offset
         PROTOBUF_FIELD_OFFSET(::palm::portal::v1::UserTokenPayload, _impl_.type_),
         0,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SiteHeartbeatResponse, _impl_._has_bits_),
+        6, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SiteHeartbeatResponse, _impl_.version_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SiteHeartbeatResponse, _impl_.build_time_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SiteHeartbeatResponse, _impl_.created_at_),
+        0,
+        1,
+        2,
 };
 
 static const ::_pbi::MigrationSchema
@@ -224,6 +264,7 @@ static const ::_pbi::MigrationSchema
         {14, sizeof(::palm::portal::v1::Pagination)},
         {29, sizeof(::palm::portal::v1::UserOauth2State)},
         {36, sizeof(::palm::portal::v1::UserTokenPayload)},
+        {41, sizeof(::palm::portal::v1::SiteHeartbeatResponse)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::palm::portal::v1::_PasswordBox_default_instance_._instance,
@@ -231,38 +272,50 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::palm::portal::v1::_Pagination_default_instance_._instance,
     &::palm::portal::v1::_UserOauth2State_default_instance_._instance,
     &::palm::portal::v1::_UserTokenPayload_default_instance_._instance,
+    &::palm::portal::v1::_SiteHeartbeatResponse_default_instance_._instance,
 };
 const char descriptor_table_protodef_portal_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\014portal.proto\022\016palm.portal.v1\",\n\013Passwo"
-    "rdBox\022\017\n\007payload\030\001 \001(\t\022\014\n\004salt\030\002 \001(\001\"#\n\004"
-    "Page\022\r\n\005index\030\001 \001(\r\022\014\n\004size\030\002 \001(\r\"g\n\nPag"
-    "ination\022\r\n\005total\030\001 \001(\r\022\r\n\005index\030\002 \001(\r\022\014\n"
-    "\004size\030\003 \001(\r\022\r\n\005pages\030\004 \001(\r\022\014\n\004next\030\005 \001(\010"
-    "\022\020\n\010previous\030\006 \001(\010\"\217\001\n\017UserOauth2State\0222"
-    "\n\004type\030\001 \001(\0162$.palm.portal.v1.UserOauth2"
-    "State.Type\022\021\n\004user\030\002 \001(\tH\000\210\001\001\",\n\004Type\022\n\n"
-    "\006GOOGLE\020\000\022\n\n\006WECHAT\020\001\022\014\n\010FACEBOOK\020\002B\007\n\005_"
-    "user\":\n\020UserTokenPayload\022&\n\004type\030\001 \001(\0162\030"
-    ".palm.portal.v1.UserType*r\n\010UserType\022\t\n\005"
-    "EMAIL\020\000\022\007\n\003SMS\020\001\022\021\n\rGOOGLE_OAUTH2\020\013\022\021\n\rW"
-    "ECHAT_OAUTH2\020\014\022\027\n\023WECHAT_MINI_PROGRAM\020\r\022"
-    "\023\n\017FACEBOOK_OAUTH2\020\016B_\n,com.github.satur"
-    "n_xiv.palm.plugins.portal.v1B\013PortalProt"
-    "oP\001Z\005./;v2\252\002\030Palm.Plugins.Portal.Grpcb\006p"
-    "roto3"
+    "\n\014portal.proto\022\016palm.portal.v1\032\033google/p"
+    "rotobuf/empty.proto\032\037google/protobuf/tim"
+    "estamp.proto\",\n\013PasswordBox\022\017\n\007payload\030\001"
+    " \001(\t\022\014\n\004salt\030\002 \001(\001\"#\n\004Page\022\r\n\005index\030\001 \001("
+    "\r\022\014\n\004size\030\002 \001(\r\"g\n\nPagination\022\r\n\005total\030\001"
+    " \001(\r\022\r\n\005index\030\002 \001(\r\022\014\n\004size\030\003 \001(\r\022\r\n\005pag"
+    "es\030\004 \001(\r\022\014\n\004next\030\005 \001(\010\022\020\n\010previous\030\006 \001(\010"
+    "\"\217\001\n\017UserOauth2State\0222\n\004type\030\001 \001(\0162$.pal"
+    "m.portal.v1.UserOauth2State.Type\022\021\n\004user"
+    "\030\002 \001(\tH\000\210\001\001\",\n\004Type\022\n\n\006GOOGLE\020\000\022\n\n\006WECHA"
+    "T\020\001\022\014\n\010FACEBOOK\020\002B\007\n\005_user\":\n\020UserTokenP"
+    "ayload\022&\n\004type\030\001 \001(\0162\030.palm.portal.v1.Us"
+    "erType\"l\n\025SiteHeartbeatResponse\022\017\n\007versi"
+    "on\030a \001(\t\022\022\n\nbuild_time\030b \001(\t\022.\n\ncreated_"
+    "at\030c \001(\0132\032.google.protobuf.Timestamp*r\n\010"
+    "UserType\022\t\n\005EMAIL\020\000\022\007\n\003SMS\020\001\022\021\n\rGOOGLE_O"
+    "AUTH2\020\013\022\021\n\rWECHAT_OAUTH2\020\014\022\027\n\023WECHAT_MIN"
+    "I_PROGRAM\020\r\022\023\n\017FACEBOOK_OAUTH2\020\0162T\n\004Site"
+    "\022L\n\theartbeat\022\026.google.protobuf.Empty\032%."
+    "palm.portal.v1.SiteHeartbeatResponse\"\000B_"
+    "\n,com.github.saturn_xiv.palm.plugins.por"
+    "tal.v1B\013PortalProtoP\001Z\005./;v2\252\002\030Palm.Plug"
+    "ins.Portal.Grpcb\006proto3"
+};
+static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
+    descriptor_table_portal_2eproto_deps[2] = {
+        &::descriptor_table_google_2fprotobuf_2fempty_2eproto,
+        &::descriptor_table_google_2fprotobuf_2ftimestamp_2eproto,
 };
 static ::absl::once_flag descriptor_table_portal_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_portal_2eproto = {
     false,
     false,
-    645,
+    903,
     descriptor_table_protodef_portal_2eproto,
     "portal.proto",
     &descriptor_table_portal_2eproto_once,
-    nullptr,
-    0,
-    5,
+    descriptor_table_portal_2eproto_deps,
+    2,
+    6,
     schemas,
     file_default_instances,
     TableStruct_portal_2eproto::offsets,
@@ -1831,6 +1884,375 @@ void UserTokenPayload::InternalSwap(UserTokenPayload* PROTOBUF_RESTRICT PROTOBUF
 }
 
 ::google::protobuf::Metadata UserTokenPayload::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class SiteHeartbeatResponse::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<SiteHeartbeatResponse>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_._has_bits_);
+};
+
+void SiteHeartbeatResponse::clear_created_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.created_at_ != nullptr) _impl_.created_at_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000004U);
+}
+SiteHeartbeatResponse::SiteHeartbeatResponse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, SiteHeartbeatResponse_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.SiteHeartbeatResponse)
+}
+PROTOBUF_NDEBUG_INLINE SiteHeartbeatResponse::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::palm::portal::v1::SiteHeartbeatResponse& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        version_(arena, from.version_),
+        build_time_(arena, from.build_time_) {}
+
+SiteHeartbeatResponse::SiteHeartbeatResponse(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const SiteHeartbeatResponse& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, SiteHeartbeatResponse_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SiteHeartbeatResponse* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.created_at_ = (CheckHasBit(cached_has_bits, 0x00000004U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.created_at_)
+                : nullptr;
+
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.SiteHeartbeatResponse)
+}
+PROTOBUF_NDEBUG_INLINE SiteHeartbeatResponse::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        version_(arena),
+        build_time_(arena) {}
+
+inline void SiteHeartbeatResponse::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.created_at_ = {};
+}
+SiteHeartbeatResponse::~SiteHeartbeatResponse() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.SiteHeartbeatResponse)
+  SharedDtor(*this);
+}
+inline void SiteHeartbeatResponse::SharedDtor(MessageLite& self) {
+  SiteHeartbeatResponse& this_ = static_cast<SiteHeartbeatResponse&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.version_.Destroy();
+  this_._impl_.build_time_.Destroy();
+  delete this_._impl_.created_at_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL SiteHeartbeatResponse::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) SiteHeartbeatResponse(arena);
+}
+constexpr auto SiteHeartbeatResponse::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(SiteHeartbeatResponse),
+                                            alignof(SiteHeartbeatResponse));
+}
+constexpr auto SiteHeartbeatResponse::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_SiteHeartbeatResponse_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &SiteHeartbeatResponse::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<SiteHeartbeatResponse>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &SiteHeartbeatResponse::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<SiteHeartbeatResponse>(), &SiteHeartbeatResponse::ByteSizeLong,
+              &SiteHeartbeatResponse::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_._cached_size_),
+          false,
+      },
+      &SiteHeartbeatResponse::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull SiteHeartbeatResponse_class_data_ =
+        SiteHeartbeatResponse::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+SiteHeartbeatResponse::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&SiteHeartbeatResponse_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(SiteHeartbeatResponse_class_data_.tc_table);
+  return SiteHeartbeatResponse_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 3, 1, 62, 7>
+SiteHeartbeatResponse::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_._has_bits_),
+    0, // no _extensions_
+    99, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967295,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    3,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    SiteHeartbeatResponse_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::SiteHeartbeatResponse>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string version = 97;
+    {::_pbi::TcParser::FastUS2,
+     {1674, 0, 0,
+      PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_.version_)}},
+    // string build_time = 98;
+    {::_pbi::TcParser::FastUS2,
+     {1682, 1, 0,
+      PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_.build_time_)}},
+    // .google.protobuf.Timestamp created_at = 99;
+    {::_pbi::TcParser::FastMtS2,
+     {1690, 2, 0,
+      PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_.created_at_)}},
+  }}, {{
+    97, 0, 1,
+    65528, 0,
+    65535, 65535
+  }}, {{
+    // string version = 97;
+    {PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_.version_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string build_time = 98;
+    {PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_.build_time_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .google.protobuf.Timestamp created_at = 99;
+    {PROTOBUF_FIELD_OFFSET(SiteHeartbeatResponse, _impl_.created_at_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::google::protobuf::Timestamp>()},
+  }},
+  {{
+    "\44\7\12\0\0\0\0\0"
+    "palm.portal.v1.SiteHeartbeatResponse"
+    "version"
+    "build_time"
+  }},
+};
+PROTOBUF_NOINLINE void SiteHeartbeatResponse::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.SiteHeartbeatResponse)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.version_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _impl_.build_time_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(_impl_.created_at_ != nullptr);
+      _impl_.created_at_->Clear();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL SiteHeartbeatResponse::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const SiteHeartbeatResponse& this_ = static_cast<const SiteHeartbeatResponse&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL SiteHeartbeatResponse::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const SiteHeartbeatResponse& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.SiteHeartbeatResponse)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string version = 97;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (!this_._internal_version().empty()) {
+      const ::std::string& _s = this_._internal_version();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.SiteHeartbeatResponse.version");
+      target = stream->WriteStringMaybeAliased(97, _s, target);
+    }
+  }
+
+  // string build_time = 98;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (!this_._internal_build_time().empty()) {
+      const ::std::string& _s = this_._internal_build_time();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.SiteHeartbeatResponse.build_time");
+      target = stream->WriteStringMaybeAliased(98, _s, target);
+    }
+  }
+
+  // .google.protobuf.Timestamp created_at = 99;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        99, *this_._impl_.created_at_, this_._impl_.created_at_->GetCachedSize(), target,
+        stream);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.SiteHeartbeatResponse)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t SiteHeartbeatResponse::ByteSizeLong(const MessageLite& base) {
+  const SiteHeartbeatResponse& this_ = static_cast<const SiteHeartbeatResponse&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t SiteHeartbeatResponse::ByteSizeLong() const {
+  const SiteHeartbeatResponse& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.SiteHeartbeatResponse)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    // string version = 97;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_version().empty()) {
+        total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_version());
+      }
+    }
+    // string build_time = 98;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_build_time().empty()) {
+        total_size += 2 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_build_time());
+      }
+    }
+    // .google.protobuf.Timestamp created_at = 99;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      total_size += 2 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.created_at_);
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void SiteHeartbeatResponse::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<SiteHeartbeatResponse*>(&to_msg);
+  auto& from = static_cast<const SiteHeartbeatResponse&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.SiteHeartbeatResponse)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000007U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_version().empty()) {
+        _this->_internal_set_version(from._internal_version());
+      } else {
+        if (_this->_impl_.version_.IsDefault()) {
+          _this->_internal_set_version("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_build_time().empty()) {
+        _this->_internal_set_build_time(from._internal_build_time());
+      } else {
+        if (_this->_impl_.build_time_.IsDefault()) {
+          _this->_internal_set_build_time("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      ABSL_DCHECK(from._impl_.created_at_ != nullptr);
+      if (_this->_impl_.created_at_ == nullptr) {
+        _this->_impl_.created_at_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.created_at_);
+      } else {
+        _this->_impl_.created_at_->MergeFrom(*from._impl_.created_at_);
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void SiteHeartbeatResponse::CopyFrom(const SiteHeartbeatResponse& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.SiteHeartbeatResponse)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void SiteHeartbeatResponse::InternalSwap(SiteHeartbeatResponse* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.version_, &other->_impl_.version_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.build_time_, &other->_impl_.build_time_, arena);
+  swap(_impl_.created_at_, other->_impl_.created_at_);
+}
+
+::google::protobuf::Metadata SiteHeartbeatResponse::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // @@protoc_insertion_point(namespace_scope)

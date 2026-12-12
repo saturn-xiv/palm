@@ -30,10 +30,10 @@ namespace palm {
 namespace hydrangea {
 namespace v1 {
 
-class StashService final {
+class Stash final {
  public:
   static constexpr char const* service_full_name() {
-    return "palm.hydrangea.v1.StashService";
+    return "palm.hydrangea.v1.Stash";
   }
   class StubInterface {
    public:
@@ -80,10 +80,10 @@ class StashService final {
   typedef Service StreamedService;
 };
 
-class JobService final {
+class Job final {
  public:
   static constexpr char const* service_full_name() {
-    return "palm.hydrangea.v1.JobService";
+    return "palm.hydrangea.v1.Job";
   }
   class StubInterface {
    public:

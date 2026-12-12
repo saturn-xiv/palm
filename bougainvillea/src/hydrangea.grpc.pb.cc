@@ -24,65 +24,65 @@ namespace palm {
 namespace hydrangea {
 namespace v1 {
 
-std::unique_ptr< StashService::Stub> StashService::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+std::unique_ptr< Stash::Stub> Stash::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
   (void)options;
-  std::unique_ptr< StashService::Stub> stub(new StashService::Stub(channel, options));
+  std::unique_ptr< Stash::Stub> stub(new Stash::Stub(channel, options));
   return stub;
 }
 
-StashService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+Stash::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
   : channel_(channel){}
 
-StashService::Service::Service() {
+Stash::Service::Service() {
 }
 
-StashService::Service::~Service() {
+Stash::Service::~Service() {
 }
 
 
-static const char* JobService_method_names[] = {
-  "/palm.hydrangea.v1.JobService/push",
+static const char* Job_method_names[] = {
+  "/palm.hydrangea.v1.Job/push",
 };
 
-std::unique_ptr< JobService::Stub> JobService::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+std::unique_ptr< Job::Stub> Job::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
   (void)options;
-  std::unique_ptr< JobService::Stub> stub(new JobService::Stub(channel, options));
+  std::unique_ptr< Job::Stub> stub(new Job::Stub(channel, options));
   return stub;
 }
 
-JobService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
-  : channel_(channel), rpcmethod_push_(JobService_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+Job::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+  : channel_(channel), rpcmethod_push_(Job_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
-::grpc::Status JobService::Stub::push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::google::protobuf::Empty* response) {
+::grpc::Status Job::Stub::push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::google::protobuf::Empty* response) {
   return ::grpc::internal::BlockingUnaryCall< ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_push_, context, request, response);
 }
 
-void JobService::Stub::async::push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response, std::function<void(::grpc::Status)> f) {
+void Job::Stub::async::push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response, std::function<void(::grpc::Status)> f) {
   ::grpc::internal::CallbackUnaryCall< ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_push_, context, request, response, std::move(f));
 }
 
-void JobService::Stub::async::push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response, ::grpc::ClientUnaryReactor* reactor) {
+void Job::Stub::async::push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response, ::grpc::ClientUnaryReactor* reactor) {
   ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_push_, context, request, response, reactor);
 }
 
-::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>* JobService::Stub::PrepareAsyncpushRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) {
+::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>* Job::Stub::PrepareAsyncpushRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) {
   return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::google::protobuf::Empty, ::palm::hydrangea::v1::JobPushRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_push_, context, request);
 }
 
-::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>* JobService::Stub::AsyncpushRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) {
+::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>* Job::Stub::AsyncpushRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) {
   auto* result =
     this->PrepareAsyncpushRaw(context, request, cq);
   result->StartCall();
   return result;
 }
 
-JobService::Service::Service() {
+Job::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      JobService_method_names[0],
+      Job_method_names[0],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
-      new ::grpc::internal::RpcMethodHandler< JobService::Service, ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
-          [](JobService::Service* service,
+      new ::grpc::internal::RpcMethodHandler< Job::Service, ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](Job::Service* service,
              ::grpc::ServerContext* ctx,
              const ::palm::hydrangea::v1::JobPushRequest* req,
              ::google::protobuf::Empty* resp) {
@@ -90,10 +90,10 @@ JobService::Service::Service() {
              }, this)));
 }
 
-JobService::Service::~Service() {
+Job::Service::~Service() {
 }
 
-::grpc::Status JobService::Service::push(::grpc::ServerContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response) {
+::grpc::Status Job::Service::push(::grpc::ServerContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response) {
   (void) context;
   (void) request;
   (void) response;

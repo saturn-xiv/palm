@@ -24,49 +24,49 @@ namespace palm {
 namespace wechat_pay {
 namespace v1 {
 
-static const char* WechatPayService_method_names[] = {
-  "/palm.wechat_pay.v1.WechatPayService/BillPull",
+static const char* WechatPay_method_names[] = {
+  "/palm.wechat_pay.v1.WechatPay/BillPull",
 };
 
-std::unique_ptr< WechatPayService::Stub> WechatPayService::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+std::unique_ptr< WechatPay::Stub> WechatPay::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
   (void)options;
-  std::unique_ptr< WechatPayService::Stub> stub(new WechatPayService::Stub(channel, options));
+  std::unique_ptr< WechatPay::Stub> stub(new WechatPay::Stub(channel, options));
   return stub;
 }
 
-WechatPayService::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
-  : channel_(channel), rpcmethod_BillPull_(WechatPayService_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+WechatPay::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+  : channel_(channel), rpcmethod_BillPull_(WechatPay_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
   {}
 
-::grpc::Status WechatPayService::Stub::BillPull(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest& request, ::palm::wechat_pay::v1::BillPullResponse* response) {
+::grpc::Status WechatPay::Stub::BillPull(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest& request, ::palm::wechat_pay::v1::BillPullResponse* response) {
   return ::grpc::internal::BlockingUnaryCall< ::palm::wechat_pay::v1::BillPullRequest, ::palm::wechat_pay::v1::BillPullResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_BillPull_, context, request, response);
 }
 
-void WechatPayService::Stub::async::BillPull(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest* request, ::palm::wechat_pay::v1::BillPullResponse* response, std::function<void(::grpc::Status)> f) {
+void WechatPay::Stub::async::BillPull(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest* request, ::palm::wechat_pay::v1::BillPullResponse* response, std::function<void(::grpc::Status)> f) {
   ::grpc::internal::CallbackUnaryCall< ::palm::wechat_pay::v1::BillPullRequest, ::palm::wechat_pay::v1::BillPullResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_BillPull_, context, request, response, std::move(f));
 }
 
-void WechatPayService::Stub::async::BillPull(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest* request, ::palm::wechat_pay::v1::BillPullResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+void WechatPay::Stub::async::BillPull(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest* request, ::palm::wechat_pay::v1::BillPullResponse* response, ::grpc::ClientUnaryReactor* reactor) {
   ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_BillPull_, context, request, response, reactor);
 }
 
-::grpc::ClientAsyncResponseReader< ::palm::wechat_pay::v1::BillPullResponse>* WechatPayService::Stub::PrepareAsyncBillPullRaw(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest& request, ::grpc::CompletionQueue* cq) {
+::grpc::ClientAsyncResponseReader< ::palm::wechat_pay::v1::BillPullResponse>* WechatPay::Stub::PrepareAsyncBillPullRaw(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest& request, ::grpc::CompletionQueue* cq) {
   return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::palm::wechat_pay::v1::BillPullResponse, ::palm::wechat_pay::v1::BillPullRequest, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_BillPull_, context, request);
 }
 
-::grpc::ClientAsyncResponseReader< ::palm::wechat_pay::v1::BillPullResponse>* WechatPayService::Stub::AsyncBillPullRaw(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest& request, ::grpc::CompletionQueue* cq) {
+::grpc::ClientAsyncResponseReader< ::palm::wechat_pay::v1::BillPullResponse>* WechatPay::Stub::AsyncBillPullRaw(::grpc::ClientContext* context, const ::palm::wechat_pay::v1::BillPullRequest& request, ::grpc::CompletionQueue* cq) {
   auto* result =
     this->PrepareAsyncBillPullRaw(context, request, cq);
   result->StartCall();
   return result;
 }
 
-WechatPayService::Service::Service() {
+WechatPay::Service::Service() {
   AddMethod(new ::grpc::internal::RpcServiceMethod(
-      WechatPayService_method_names[0],
+      WechatPay_method_names[0],
       ::grpc::internal::RpcMethod::NORMAL_RPC,
-      new ::grpc::internal::RpcMethodHandler< WechatPayService::Service, ::palm::wechat_pay::v1::BillPullRequest, ::palm::wechat_pay::v1::BillPullResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
-          [](WechatPayService::Service* service,
+      new ::grpc::internal::RpcMethodHandler< WechatPay::Service, ::palm::wechat_pay::v1::BillPullRequest, ::palm::wechat_pay::v1::BillPullResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](WechatPay::Service* service,
              ::grpc::ServerContext* ctx,
              const ::palm::wechat_pay::v1::BillPullRequest* req,
              ::palm::wechat_pay::v1::BillPullResponse* resp) {
@@ -74,10 +74,10 @@ WechatPayService::Service::Service() {
              }, this)));
 }
 
-WechatPayService::Service::~Service() {
+WechatPay::Service::~Service() {
 }
 
-::grpc::Status WechatPayService::Service::BillPull(::grpc::ServerContext* context, const ::palm::wechat_pay::v1::BillPullRequest* request, ::palm::wechat_pay::v1::BillPullResponse* response) {
+::grpc::Status WechatPay::Service::BillPull(::grpc::ServerContext* context, const ::palm::wechat_pay::v1::BillPullRequest* request, ::palm::wechat_pay::v1::BillPullResponse* response) {
   (void) context;
   (void) request;
   (void) response;

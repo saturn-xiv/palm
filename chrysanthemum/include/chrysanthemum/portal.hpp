@@ -18,5 +18,15 @@ namespace dao {
 std::string version(pqxx::work& tx);
 std::string timestamp(pqxx::work& tx);
 }  // namespace dao
+
+class SiteService final : public palm::portal::v1::Site::Service {
+ public:
+  grpc::Status heartbeat(
+      grpc::ServerContext* context, const google::protobuf::Empty* request,
+      palm::portal::v1::SiteHeartbeatResponse* reply) override;
+
+ private:
+};
+
 }  // namespace portal
 }  // namespace chrysanthemum

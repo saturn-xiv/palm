@@ -9,7 +9,7 @@ option java_package = "com.github.saturn_xiv.palm.plugins.hydrangea.v1";
 
 import "google/protobuf/empty.proto";
 
-service StashService {
+service Stash {
   
 }
 
@@ -22,7 +22,7 @@ message Task {
   repeated string args = 12;
 }
 
-service JobService {
+service Job {
   rpc push(JobPushRequest) returns (google.protobuf.Empty) {}
 }
 

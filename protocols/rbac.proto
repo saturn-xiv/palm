@@ -68,7 +68,7 @@ message Permission {
   Action action = 3;
 }
 
-service EnforcerService {
+service Enforcer {
   rpc GetAllSubjects(google.protobuf.Empty) returns (SubjectsResponse) {}
   rpc GetAllObjects(google.protobuf.Empty) returns (ObjectsResponse) {}
   rpc GetAllActions(google.protobuf.Empty) returns (ActionsResponse) {}

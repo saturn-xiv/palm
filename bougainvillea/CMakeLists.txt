@@ -16,7 +16,7 @@ find_package(flatbuffers CONFIG REQUIRED)
 
 target_link_libraries(bougainvillea PUBLIC
   flatbuffers::flatbuffers
-  gRPC::gpr gRPC::grpc gRPC::grpc++ gRPC::grpc++_alts
+  gRPC::gpr gRPC::grpc gRPC::grpc++ gRPC::grpc++_alts gRPC::grpc++_reflection
   cppgraphqlgen::graphqlpeg cppgraphqlgen::graphqlcoro cppgraphqlgen::graphqlservice
   cppgraphqlgen::graphqljson cppgraphqlgen::graphqlclient
 )

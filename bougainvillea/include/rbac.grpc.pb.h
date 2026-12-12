@@ -30,10 +30,10 @@ namespace palm {
 namespace rbac {
 namespace v1 {
 
-class EnforcerService final {
+class Enforcer final {
  public:
   static constexpr char const* service_full_name() {
-    return "palm.rbac.v1.EnforcerService";
+    return "palm.rbac.v1.Enforcer";
   }
   class StubInterface {
    public:

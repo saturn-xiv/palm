@@ -24,6 +24,67 @@ namespace palm {
 namespace portal {
 namespace v1 {
 
+static const char* Site_method_names[] = {
+  "/palm.portal.v1.Site/heartbeat",
+};
+
+std::unique_ptr< Site::Stub> Site::NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options) {
+  (void)options;
+  std::unique_ptr< Site::Stub> stub(new Site::Stub(channel, options));
+  return stub;
+}
+
+Site::Stub::Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options)
+  : channel_(channel), rpcmethod_heartbeat_(Site_method_names[0], options.suffix_for_stats(),::grpc::internal::RpcMethod::NORMAL_RPC, channel)
+  {}
+
+::grpc::Status Site::Stub::heartbeat(::grpc::ClientContext* context, const ::google::protobuf::Empty& request, ::palm::portal::v1::SiteHeartbeatResponse* response) {
+  return ::grpc::internal::BlockingUnaryCall< ::google::protobuf::Empty, ::palm::portal::v1::SiteHeartbeatResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), rpcmethod_heartbeat_, context, request, response);
+}
+
+void Site::Stub::async::heartbeat(::grpc::ClientContext* context, const ::google::protobuf::Empty* request, ::palm::portal::v1::SiteHeartbeatResponse* response, std::function<void(::grpc::Status)> f) {
+  ::grpc::internal::CallbackUnaryCall< ::google::protobuf::Empty, ::palm::portal::v1::SiteHeartbeatResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_heartbeat_, context, request, response, std::move(f));
+}
+
+void Site::Stub::async::heartbeat(::grpc::ClientContext* context, const ::google::protobuf::Empty* request, ::palm::portal::v1::SiteHeartbeatResponse* response, ::grpc::ClientUnaryReactor* reactor) {
+  ::grpc::internal::ClientCallbackUnaryFactory::Create< ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(stub_->channel_.get(), stub_->rpcmethod_heartbeat_, context, request, response, reactor);
+}
+
+::grpc::ClientAsyncResponseReader< ::palm::portal::v1::SiteHeartbeatResponse>* Site::Stub::PrepareAsyncheartbeatRaw(::grpc::ClientContext* context, const ::google::protobuf::Empty& request, ::grpc::CompletionQueue* cq) {
+  return ::grpc::internal::ClientAsyncResponseReaderHelper::Create< ::palm::portal::v1::SiteHeartbeatResponse, ::google::protobuf::Empty, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(channel_.get(), cq, rpcmethod_heartbeat_, context, request);
+}
+
+::grpc::ClientAsyncResponseReader< ::palm::portal::v1::SiteHeartbeatResponse>* Site::Stub::AsyncheartbeatRaw(::grpc::ClientContext* context, const ::google::protobuf::Empty& request, ::grpc::CompletionQueue* cq) {
+  auto* result =
+    this->PrepareAsyncheartbeatRaw(context, request, cq);
+  result->StartCall();
+  return result;
+}
+
+Site::Service::Service() {
+  AddMethod(new ::grpc::internal::RpcServiceMethod(
+      Site_method_names[0],
+      ::grpc::internal::RpcMethod::NORMAL_RPC,
+      new ::grpc::internal::RpcMethodHandler< Site::Service, ::google::protobuf::Empty, ::palm::portal::v1::SiteHeartbeatResponse, ::grpc::protobuf::MessageLite, ::grpc::protobuf::MessageLite>(
+          [](Site::Service* service,
+             ::grpc::ServerContext* ctx,
+             const ::google::protobuf::Empty* req,
+             ::palm::portal::v1::SiteHeartbeatResponse* resp) {
+               return service->heartbeat(ctx, req, resp);
+             }, this)));
+}
+
+Site::Service::~Service() {
+}
+
+::grpc::Status Site::Service::heartbeat(::grpc::ServerContext* context, const ::google::protobuf::Empty* request, ::palm::portal::v1::SiteHeartbeatResponse* response) {
+  (void) context;
+  (void) request;
+  (void) response;
+  return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
+}
+
+
 }  // namespace palm
 }  // namespace portal
 }  // namespace v1
