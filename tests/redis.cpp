@@ -3,19 +3,36 @@
 #include <catch2/matchers/catch_matchers_vector.hpp>
 
 #include "camellia/cache.hpp"
+#include "sms.pb.h"
 
 template <typename T>
 void __test_cache(T client) {
   const std::string key = "hello";
   const std::string value = "Hi, Palm!";
-  const auto ttl = std::chrono::days(1);
+  const auto ttl =
+      std::chrono::duration_cast<std::chrono::seconds>(std::chrono::days(1));
 
-  client->set(key, value,
-              std::chrono::duration_cast<std::chrono::seconds>(ttl));
+  {
+    client->set(key, value, ttl);
 
-  const auto tmp = client->get(key);
-  REQUIRE(tmp.has_value());
-  REQUIRE(tmp.value() == value);
+    const auto tmp = client->get(key);
+    REQUIRE(tmp.has_value());
+    REQUIRE(tmp.value() == value);
+  }
+
+  {
+    {
+      palm::sms::v1::Task task;
+      task.set_body(value);
+      auto res = client->set(key, task, ttl);
+      REQUIRE(res.has_value());
+    }
+    {
+      auto tmp = client->template get<palm::sms::v1::Task>(key);
+      REQUIRE(tmp.has_value());
+      REQUIRE(tmp.value().body() == value);
+    }
+  }
 }
 
 TEST_CASE("Redis Standalone", "[standalone]") {
