@@ -5,7 +5,11 @@
 
 namespace chrysanthemum {
 std::string version();
+
 namespace portal {
+namespace controllers {
+namespace responses {}
+}  // namespace controllers
 namespace env {
 std::shared_ptr<camellia::redis::Client<sw::redis::Redis>> redis(
     const toml::table& config);

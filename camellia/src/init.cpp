@@ -62,3 +62,24 @@ bool camellia::init(bool debug) {
   }
   return true;
 }
+
+bool camellia::permission(const std::filesystem::path& file) {
+  const auto it = std::filesystem::status(file).permissions();
+
+  return (it & std::filesystem::perms::owner_read) !=
+             std::filesystem::perms::none &&
+         (it & std::filesystem::perms::owner_exec) ==
+             std::filesystem::perms::none &&
+         (it & std::filesystem::perms::group_read) ==
+             std::filesystem::perms::none &&
+         (it & std::filesystem::perms::group_write) ==
+             std::filesystem::perms::none &&
+         (it & std::filesystem::perms::group_exec) ==
+             std::filesystem::perms::none &&
+         (it & std::filesystem::perms::others_read) ==
+             std::filesystem::perms::none &&
+         (it & std::filesystem::perms::others_write) ==
+             std::filesystem::perms::none &&
+         (it & std::filesystem::perms::others_exec) ==
+             std::filesystem::perms::none;
+}

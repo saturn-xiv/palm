@@ -13,4 +13,5 @@ inline bool is_stopped() {
   return ok;
 }
 bool init(bool debug);
+bool permission(const std::filesystem::path& file);
 }  // namespace camellia

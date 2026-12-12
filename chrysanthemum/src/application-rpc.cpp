@@ -15,12 +15,10 @@ static std::atomic<bool> gl_stop_flag{false};
 static void signal_handler(int) { gl_stop_flag.store(true); }
 
 // https://grpc.io/docs/guides/server-graceful-stop/#language-support
-void chrysanthemum::Application::rpc(const std::filesystem::path& config_file,
+void chrysanthemum::Application::rpc(const toml::table& config,
                                      uint16_t port) const {
   std::signal(SIGINT, signal_handler);
   std::signal(SIGTERM, signal_handler);
-
-  spdlog::debug("load configuration from {}", config_file.string());
 
   const std::string address = std::format("0.0.0.0:{}", port);
   chrysanthemum::portal::SiteService portal_site_service;

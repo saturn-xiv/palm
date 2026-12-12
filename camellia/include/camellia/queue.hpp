@@ -1,6 +1,7 @@
 #pragma once
 
 #include "camellia/env.hpp"
+#include "camellia/mime.hpp"
 
 #include <chrono>
 #include <cstdint>
@@ -15,7 +16,9 @@
 #include <vector>
 
 #include <boost/exception/diagnostic_information.hpp>
+#include <boost/type_index.hpp>
 
+#include <google/protobuf/message.h>
 #include <rabbitmq-c/amqp.h>
 #include <rabbitmq-c/tcp_socket.h>
 #include <toml++/toml.hpp>
@@ -67,6 +70,23 @@ class Client {
       const std::string& exchange, const std::string& routing_key,
       const std::string& message_id, const std::optional<std::string> reply_to,
       const std::string& content_type, const std::vector<uint8_t>& body);
+
+  template <std::derived_from<google::protobuf::Message> T>
+  std::expected<void, std::string> publish(
+      const std::string& exchange, const std::string& routing_key,
+      const std::string& message_id, const std::optional<std::string> reply_to,
+      const T& message) {
+    const size_t len = message.ByteSizeLong();
+    std::vector<uint8_t> buf(len);
+    if (!message.SerializeToArray(buf.data(), static_cast<int>(len))) {
+      return std::unexpected(
+          std::format("failed to serialize message {}",
+                      boost::typeindex::type_id_with_cvr<T>().pretty_name()));
+    }
+    return this->publish(exchange, routing_key, message_id, reply_to,
+                         camellia::http::content_type::APPLICATION_PROTOBUF,
+                         buf);
+  }
 
   template <typename T>
   void consume(const std::string& queue, const T& consumer, bool exclusive) {

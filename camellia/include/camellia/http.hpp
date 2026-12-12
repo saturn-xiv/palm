@@ -1,5 +1,7 @@
 #pragma once
 
+#include "camellia/mime.hpp"
+
 #include <chrono>
 #include <filesystem>
 
@@ -7,6 +9,27 @@
 #include <httplib.h>
 #include <spdlog/fmt/chrono.h>
 #include <spdlog/spdlog.h>
+#include <inja/inja.hpp>
+
+namespace nlohmann {
+template <typename Clock, typename Duration>
+struct adl_serializer<std::chrono::time_point<Clock, Duration>> {
+  static void to_json(nlohmann::json& j,
+                      const std::chrono::time_point<Clock, Duration>& o) {
+    j = std::format("{:%FT%T%z}", o);
+  }
+
+  static void from_json(const nlohmann::json& j,
+                        std::chrono::time_point<Clock, Duration>& o) {
+    const std::string s = j.get<std::string>();
+    std::istringstream in{s};
+    in >> std::chrono::parse("%FT%T%z", o);
+    if (in.fail()) {
+      spdlog::error("failed to parse {}", s);
+    }
+  }
+};
+}  // namespace nlohmann
 
 namespace camellia {
 
@@ -34,18 +57,24 @@ struct Session {
 };
 
 namespace http {
-// https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Type
-namespace content_type {
-inline static const std::string TEXT_HTML_UTF8 = "text/html; charset=utf-8";
-inline static const std::string TEXT_PLAIN_UTF8 = "text/plain; charset=utf-8";
-inline static const std::string APPLICATION_JSON = "application/json";
-inline static const std::string APPLICATION_XML_UTF8 =
-    "application/xml; charset=utf-8";
-}  // namespace content_type
-namespace header {
-inline static const std::string AUTHORIZATION = "Authorization";
+struct Succeed {
+  Succeed() : created_at(std::chrono::high_resolution_clock::now()) {}
+  std::chrono::time_point<std::chrono::high_resolution_clock> created_at;
+};
+NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Succeed, created_at)
+
+template <typename T>
+void json(httplib::Response& res, int status, const T& obj) {
+  nlohmann::json body;
+  nlohmann::to_json(body, obj);
+  res.status = status;
+  res.set_content(body.dump(), camellia::http::content_type::APPLICATION_JSON);
 }
-inline static const std::string XML_HEADER =
-    R"(<?xml version="1.0" encoding="utf-8"?>)";
+
+template <typename T>
+void json(httplib::Response& res, const T& obj) {
+  camellia::http::json(res, httplib::StatusCode::OK_200, obj);
+}
 }  // namespace http
+
 }  // namespace camellia

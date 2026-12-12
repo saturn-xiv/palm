@@ -8,11 +8,42 @@
 
 #include <boost/exception/diagnostic_information.hpp>
 
-void chrysanthemum::Application::http(const std::filesystem::path& config_file,
+void chrysanthemum::Application::http(const toml::table& config,
                                       uint16_t port) const {
-  spdlog::debug("load configuration from {}", config_file.string());
+  auto hydrangea_config = config[HYDRANGEA].as_table();
+
+  if (hydrangea_config == nullptr) {
+    spdlog::error("couldn't found {} field", HYDRANGEA);
+    return;
+  }
+  const chrysanthemum::hydrangea::Webhook hydrangea_webhook(*hydrangea_config);
+
+  auto rabbitmq = config[RABBITMQ].as_table();
+  if (rabbitmq == nullptr) {
+    spdlog::error("couldn't found {} field", RABBITMQ);
+    return;
+  } else {
+    auto client = camellia::rabbitmq::Client::open(*rabbitmq);
+    if (!client) {
+      spdlog::error("{}", client.error());
+      return;
+    }
+    std::vector<std::string> queues{
+        boost::typeindex::type_id_with_cvr<palm::hydrangea::v1::Task>()
+            .pretty_name(),
+        boost::typeindex::type_id_with_cvr<palm::email::v1::Task>()
+            .pretty_name()};
+    for (const auto& it : queues) {
+      const auto res = client->declare_queue(it);
+      if (!res) {
+        spdlog::error("{}", client.error());
+        return;
+      }
+    }
+  }
 
   httplib::Server server;
+
   {
     const std::map<std::string, std::string> mounts = {
         {"/3rd", "./node_modules"}, {"/assets", "./assets"}};
@@ -71,6 +102,25 @@ void chrysanthemum::Application::http(const std::filesystem::path& config_file,
     camellia::Session ss(req);
     res.user_data.set(camellia::Session::KEY, ss);
     return httplib::Server::HandlerResponse::Unhandled;
+  });
+
+  server.Post("/api/gogs/webhooks/:id",
+              [&](const httplib::Request& req, httplib::Response& res) {
+                const auto client_id = req.path_params.at("id");
+                spdlog::debug("call webhook gogs.{}", client_id);
+                int status = hydrangea_webhook.gogs(*rabbitmq, client_id, req);
+
+                camellia::http::Succeed ok;
+                camellia::http::json(res, status, ok);
+              });
+  server.Post("/api/github/webhooks/:id", [&](const httplib::Request& req,
+                                              httplib::Response& res) {
+    const auto client_id = req.path_params.at("id");
+    spdlog::debug("call webhook github.{}", client_id);
+    int status = hydrangea_webhook.github(*rabbitmq, client_id, req);
+
+    camellia::http::Succeed ok;
+    camellia::http::json(res, status, ok);
   });
 
   const std::string listening_ip = "0.0.0.0";

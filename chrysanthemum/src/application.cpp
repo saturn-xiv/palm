@@ -6,6 +6,16 @@
 
 #include <argparse/argparse.hpp>
 
+static inline std::optional<toml::table> open_configuration(
+    const std::string& file) {
+  spdlog::debug("load configuration from {}", file);
+  if (!camellia::permission(file)) {
+    spdlog::error("file {} is too open", file);
+    return std::nullopt;
+  }
+  return toml::parse_file(file);
+}
+
 void chrysanthemum::Application::launch(int argc, char** argv) const {
   const std::string version = chrysanthemum::version();
 
@@ -150,27 +160,31 @@ void chrysanthemum::Application::launch(int argc, char** argv) const {
   }
 
   if (program.is_subcommand_used(http_command)) {
-    const std::string config = http_command.get<std::string>(CONFIG_LONG);
+    const std::string config_file = http_command.get<std::string>(CONFIG_LONG);
+    auto config = open_configuration(config_file);
     const int port = http_command.get<int>(PORT_LONG);
-    this->http(config, static_cast<uint16_t>(port));
+    this->http(config.value(), static_cast<uint16_t>(port));
     return;
   }
 
   if (program.is_subcommand_used(rpc_command)) {
-    const std::string config = rpc_command.get<std::string>(CONFIG_LONG);
+    const std::string config_file = rpc_command.get<std::string>(CONFIG_LONG);
+    auto config = open_configuration(config_file);
     const int port = rpc_command.get<int>(PORT_LONG);
-    this->rpc(config, static_cast<uint16_t>(port));
+    this->rpc(config.value(), static_cast<uint16_t>(port));
     return;
   }
 
   if (program.is_subcommand_used(list_user_command)) {
-    const std::string config = list_user_command.get<std::string>(CONFIG_LONG);
-    this->list_user(config);
+    const std::string config_file =
+        list_user_command.get<std::string>(CONFIG_LONG);
+    auto config = open_configuration(config_file);
+    this->list_user(config.value());
     return;
   }
 
   if (program.is_subcommand_used(create_user_by_email_command)) {
-    const std::string config =
+    const std::string config_file =
         create_user_by_email_command.get<std::string>(CONFIG_LONG);
     const std::string email =
         create_user_by_email_command.get<std::string>(EMAIL_LONG);
@@ -178,40 +192,44 @@ void chrysanthemum::Application::launch(int argc, char** argv) const {
         create_user_by_email_command.get<std::string>(NAME_LONG);
     const std::string password =
         create_user_by_email_command.get<std::string>(PASSWORD_LONG);
-    this->create_user_by_email(config, email, name, password);
+    auto config = open_configuration(config_file);
+    this->create_user_by_email(config.value(), email, name, password);
     return;
   }
 
   if (program.is_subcommand_used(set_password_for_email_user_command)) {
-    const std::string config =
+    const std::string config_file =
         set_password_for_email_user_command.get<std::string>(CONFIG_LONG);
     const std::string email =
         set_password_for_email_user_command.get<std::string>(EMAIL_LONG);
     const std::string password =
         set_password_for_email_user_command.get<std::string>(PASSWORD_LONG);
-    this->set_password_for_email_user(config, email, password);
+    auto config = open_configuration(config_file);
+    this->set_password_for_email_user(config.value(), email, password);
     return;
   }
 
   if (program.is_subcommand_used(add_role_for_user_command)) {
-    const std::string config =
+    const std::string config_file =
         add_role_for_user_command.get<std::string>(CONFIG_LONG);
     const std::string user =
         add_role_for_user_command.get<std::string>(USER_LONG);
     const std::string role =
         add_role_for_user_command.get<std::string>(ROLE_LONG);
-    this->add_role_for_user(config, user, role);
+    auto config = open_configuration(config_file);
+    this->add_role_for_user(config.value(), user, role);
     return;
   }
 
   if (program.is_subcommand_used(remove_role_from_user_command)) {
-    const std::string config =
+    const std::string config_file =
         remove_role_from_user_command.get<std::string>(CONFIG_LONG);
     const std::string user =
         remove_role_from_user_command.get<std::string>(USER_LONG);
     const std::string role =
         remove_role_from_user_command.get<std::string>(ROLE_LONG);
-    this->remove_role_from_user(config, user, role);
+    auto config = open_configuration(config_file);
+    this->remove_role_from_user(config.value(), user, role);
     return;
   }
 
