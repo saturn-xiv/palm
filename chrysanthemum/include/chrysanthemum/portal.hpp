@@ -1,23 +1,23 @@
 #pragma once
 
-#include "camellia/camellia.hpp"
+#include "chrysanthemum/env.hpp"
 #include "portal.grpc.pb.h"
 
 namespace chrysanthemum {
 std::string version();
 
 namespace portal {
+class Session {
+ public:
+  static std::unique_ptr<Session> open();
+
+ private:
+  Session() {}
+};
 namespace controllers {
 namespace responses {}
 }  // namespace controllers
-namespace env {
-std::shared_ptr<camellia::redis::Client<sw::redis::Redis>> redis(
-    const toml::table& config);
-void postgresql(const toml::table& config);
-void rabbitmq(const toml::table& config);
-void seaweedfs(const toml::table& config);
-void opensearch(const toml::table& config);
-}  // namespace env
+
 namespace dao {
 std::string version(pqxx::work& tx);
 std::string timestamp(pqxx::work& tx);

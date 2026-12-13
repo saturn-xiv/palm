@@ -3,10 +3,15 @@
 #include "chrysanthemum/cms.hpp"
 #include "chrysanthemum/curricula.hpp"
 #include "chrysanthemum/forum.hpp"
+#include "chrysanthemum/graphql.hpp"
 #include "chrysanthemum/hydrangea.hpp"
 #include "palm/version.hpp"
 
 #include <boost/exception/diagnostic_information.hpp>
+
+#include <graphqlservice/GraphQLParse.h>
+#include <graphqlservice/GraphQLResponse.h>
+#include <graphqlservice/GraphQLService.h>
 
 static std::atomic<bool> gl_shutdown_requested{false};
 static void signal_handler(int signum) {
@@ -29,8 +34,7 @@ void chrysanthemum::Application::http(const toml::table& config,
 
   auto rabbitmq = config[RABBITMQ].as_table();
   if (rabbitmq == nullptr) {
-    spdlog::error("couldn't found {} field", RABBITMQ);
-    return;
+    spdlog::warn("couldn't found {} field", RABBITMQ);
   } else {
     auto client = camellia::rabbitmq::Client::open(*rabbitmq);
     if (!client) {
@@ -50,6 +54,13 @@ void chrysanthemum::Application::http(const toml::table& config,
       }
     }
   }
+
+  auto context = std::make_shared<chrysanthemum::Context>(config);
+  // auto graphql_query = std::make_shared<chrysanthemum::graphql::Query>(context);
+  // auto graphql_mutation =
+  //     std::make_shared<chrysanthemum::graphql::Mutation>(context);
+  // auto graphql_service = std::make_shared<::graphql::palm::v1::Operations>(
+  //   std::move(  graphql_query),std::move( graphql_mutation));
 
   httplib::Server server;
 

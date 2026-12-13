@@ -8,177 +8,21 @@
 #ifndef MUTATIONOBJECT_H
 #define MUTATIONOBJECT_H
 
-#include "chrysanthemumSchema.h"
+#include "palmSchema.h"
 
-namespace graphql::palm::chrysanthemum::v1::object {
+namespace graphql::palm::v1::object {
 namespace methods::MutationHas {
 
 template <class TImpl>
-concept applySetLocaleWithParams = requires (TImpl impl, service::FieldParams params, std::string langArg, std::string stringArg, std::string messageArg)
+concept applySetLocaleWithParams = requires (TImpl impl, service::FieldParams params)
 {
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applySetLocale(std::move(params), std::move(langArg), std::move(stringArg), std::move(messageArg)) } };
+	{ service::AwaitableScalar<std::string> { impl.applySetLocale(std::move(params)) } };
 };
 
 template <class TImpl>
-concept applySetLocale = requires (TImpl impl, std::string langArg, std::string stringArg, std::string messageArg)
+concept applySetLocale = requires (TImpl impl)
 {
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applySetLocale(std::move(langArg), std::move(stringArg), std::move(messageArg)) } };
-};
-
-template <class TImpl>
-concept applySignUpByEmailWithParams = requires (TImpl impl, service::FieldParams params, UserSignUpByEmailRequest requestArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applySignUpByEmail(std::move(params), std::move(requestArg)) } };
-};
-
-template <class TImpl>
-concept applySignUpByEmail = requires (TImpl impl, UserSignUpByEmailRequest requestArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applySignUpByEmail(std::move(requestArg)) } };
-};
-
-template <class TImpl>
-concept applySignInByEmailWithParams = requires (TImpl impl, service::FieldParams params, std::string emailArg, std::string passwordArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<UserSignInResponse>> { impl.applySignInByEmail(std::move(params), std::move(emailArg), std::move(passwordArg)) } };
-};
-
-template <class TImpl>
-concept applySignInByEmail = requires (TImpl impl, std::string emailArg, std::string passwordArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<UserSignInResponse>> { impl.applySignInByEmail(std::move(emailArg), std::move(passwordArg)) } };
-};
-
-template <class TImpl>
-concept applyConfirmForEmailUserWithParams = requires (TImpl impl, service::FieldParams params, std::string emailArg, std::string homeArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyConfirmForEmailUser(std::move(params), std::move(emailArg), std::move(homeArg)) } };
-};
-
-template <class TImpl>
-concept applyConfirmForEmailUser = requires (TImpl impl, std::string emailArg, std::string homeArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyConfirmForEmailUser(std::move(emailArg), std::move(homeArg)) } };
-};
-
-template <class TImpl>
-concept applyConfirmEmailUserByTokenWithParams = requires (TImpl impl, service::FieldParams params, std::string tokenArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyConfirmEmailUserByToken(std::move(params), std::move(tokenArg)) } };
-};
-
-template <class TImpl>
-concept applyConfirmEmailUserByToken = requires (TImpl impl, std::string tokenArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyConfirmEmailUserByToken(std::move(tokenArg)) } };
-};
-
-template <class TImpl>
-concept applyUnlockForEmailUserWithParams = requires (TImpl impl, service::FieldParams params, std::string emailArg, std::string homeArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyUnlockForEmailUser(std::move(params), std::move(emailArg), std::move(homeArg)) } };
-};
-
-template <class TImpl>
-concept applyUnlockForEmailUser = requires (TImpl impl, std::string emailArg, std::string homeArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyUnlockForEmailUser(std::move(emailArg), std::move(homeArg)) } };
-};
-
-template <class TImpl>
-concept applyUnlockEmailUserByTokenWithParams = requires (TImpl impl, service::FieldParams params, std::string tokenArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyUnlockEmailUserByToken(std::move(params), std::move(tokenArg)) } };
-};
-
-template <class TImpl>
-concept applyUnlockEmailUserByToken = requires (TImpl impl, std::string tokenArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyUnlockEmailUserByToken(std::move(tokenArg)) } };
-};
-
-template <class TImpl>
-concept applyForgotPasswordForEmailUserWithParams = requires (TImpl impl, service::FieldParams params, std::string emailArg, std::string homeArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyForgotPasswordForEmailUser(std::move(params), std::move(emailArg), std::move(homeArg)) } };
-};
-
-template <class TImpl>
-concept applyForgotPasswordForEmailUser = requires (TImpl impl, std::string emailArg, std::string homeArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyForgotPasswordForEmailUser(std::move(emailArg), std::move(homeArg)) } };
-};
-
-template <class TImpl>
-concept applyResetPasswordForEmailUserWithParams = requires (TImpl impl, service::FieldParams params, std::string tokenArg, std::string passwordArg, std::string homeArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyResetPasswordForEmailUser(std::move(params), std::move(tokenArg), std::move(passwordArg), std::move(homeArg)) } };
-};
-
-template <class TImpl>
-concept applyResetPasswordForEmailUser = requires (TImpl impl, std::string tokenArg, std::string passwordArg, std::string homeArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyResetPasswordForEmailUser(std::move(tokenArg), std::move(passwordArg), std::move(homeArg)) } };
-};
-
-template <class TImpl>
-concept applySignInByWechatOauth2WithParams = requires (TImpl impl, service::FieldParams params, std::string clientArg, UserSignInByWechatOauth2Request requestArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<UserSignInResponse>> { impl.applySignInByWechatOauth2(std::move(params), std::move(clientArg), std::move(requestArg)) } };
-};
-
-template <class TImpl>
-concept applySignInByWechatOauth2 = requires (TImpl impl, std::string clientArg, UserSignInByWechatOauth2Request requestArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<UserSignInResponse>> { impl.applySignInByWechatOauth2(std::move(clientArg), std::move(requestArg)) } };
-};
-
-template <class TImpl>
-concept applySignInByWechatMiniProgramWithParams = requires (TImpl impl, service::FieldParams params, std::string clientArg, UserSignInByWechatMiniProgramRequest requestArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<UserSignInResponse>> { impl.applySignInByWechatMiniProgram(std::move(params), std::move(clientArg), std::move(requestArg)) } };
-};
-
-template <class TImpl>
-concept applySignInByWechatMiniProgram = requires (TImpl impl, std::string clientArg, UserSignInByWechatMiniProgramRequest requestArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<UserSignInResponse>> { impl.applySignInByWechatMiniProgram(std::move(clientArg), std::move(requestArg)) } };
-};
-
-template <class TImpl>
-concept applySetInfoForWechatMiniProgramUserWithParams = requires (TImpl impl, service::FieldParams params, std::string nicknameArg, std::string avatarUrlArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applySetInfoForWechatMiniProgramUser(std::move(params), std::move(nicknameArg), std::move(avatarUrlArg)) } };
-};
-
-template <class TImpl>
-concept applySetInfoForWechatMiniProgramUser = requires (TImpl impl, std::string nicknameArg, std::string avatarUrlArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applySetInfoForWechatMiniProgramUser(std::move(nicknameArg), std::move(avatarUrlArg)) } };
-};
-
-template <class TImpl>
-concept applySignInByGoogleOauth2WithParams = requires (TImpl impl, service::FieldParams params, std::string clientArg, UserSignInByGoogleOauth2Request requestArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<UserSignInResponse>> { impl.applySignInByGoogleOauth2(std::move(params), std::move(clientArg), std::move(requestArg)) } };
-};
-
-template <class TImpl>
-concept applySignInByGoogleOauth2 = requires (TImpl impl, std::string clientArg, UserSignInByGoogleOauth2Request requestArg)
-{
-	{ service::AwaitableObject<std::shared_ptr<UserSignInResponse>> { impl.applySignInByGoogleOauth2(std::move(clientArg), std::move(requestArg)) } };
-};
-
-template <class TImpl>
-concept applyRevokeGoogleOauth2WithParams = requires (TImpl impl, service::FieldParams params)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyRevokeGoogleOauth2(std::move(params)) } };
-};
-
-template <class TImpl>
-concept applyRevokeGoogleOauth2 = requires (TImpl impl)
-{
-	{ service::AwaitableObject<std::shared_ptr<Succeed>> { impl.applyRevokeGoogleOauth2() } };
+	{ service::AwaitableScalar<std::string> { impl.applySetLocale() } };
 };
 
 template <class TImpl>
@@ -200,19 +44,6 @@ class [[nodiscard("unnecessary construction")]] Mutation final
 {
 private:
 	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveSetLocale(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveSignUpByEmail(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveSignInByEmail(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveConfirmForEmailUser(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveConfirmEmailUserByToken(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveUnlockForEmailUser(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveUnlockEmailUserByToken(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveForgotPasswordForEmailUser(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveResetPasswordForEmailUser(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveSignInByWechatOauth2(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveSignInByWechatMiniProgram(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveSetInfoForWechatMiniProgramUser(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveSignInByGoogleOauth2(service::ResolverParams&& params) const;
-	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolveRevokeGoogleOauth2(service::ResolverParams&& params) const;
 
 	[[nodiscard("unnecessary call")]] service::AwaitableResolver resolve_typename(service::ResolverParams&& params) const;
 
@@ -223,20 +54,7 @@ private:
 		virtual void beginSelectionSet(const service::SelectionSetParams& params) const = 0;
 		virtual void endSelectionSet(const service::SelectionSetParams& params) const = 0;
 
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applySetLocale(service::FieldParams&& params, std::string&& langArg, std::string&& stringArg, std::string&& messageArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applySignUpByEmail(service::FieldParams&& params, UserSignUpByEmailRequest&& requestArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<UserSignInResponse>> applySignInByEmail(service::FieldParams&& params, std::string&& emailArg, std::string&& passwordArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applyConfirmForEmailUser(service::FieldParams&& params, std::string&& emailArg, std::string&& homeArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applyConfirmEmailUserByToken(service::FieldParams&& params, std::string&& tokenArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applyUnlockForEmailUser(service::FieldParams&& params, std::string&& emailArg, std::string&& homeArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applyUnlockEmailUserByToken(service::FieldParams&& params, std::string&& tokenArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applyForgotPasswordForEmailUser(service::FieldParams&& params, std::string&& emailArg, std::string&& homeArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applyResetPasswordForEmailUser(service::FieldParams&& params, std::string&& tokenArg, std::string&& passwordArg, std::string&& homeArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<UserSignInResponse>> applySignInByWechatOauth2(service::FieldParams&& params, std::string&& clientArg, UserSignInByWechatOauth2Request&& requestArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<UserSignInResponse>> applySignInByWechatMiniProgram(service::FieldParams&& params, std::string&& clientArg, UserSignInByWechatMiniProgramRequest&& requestArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applySetInfoForWechatMiniProgramUser(service::FieldParams&& params, std::string&& nicknameArg, std::string&& avatarUrlArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<UserSignInResponse>> applySignInByGoogleOauth2(service::FieldParams&& params, std::string&& clientArg, UserSignInByGoogleOauth2Request&& requestArg) const = 0;
-		[[nodiscard("unnecessary call")]] virtual service::AwaitableObject<std::shared_ptr<Succeed>> applyRevokeGoogleOauth2(service::FieldParams&& params) const = 0;
+		[[nodiscard("unnecessary call")]] virtual service::AwaitableScalar<std::string> applySetLocale(service::FieldParams&& params) const = 0;
 	};
 
 	template <class T>
@@ -248,185 +66,16 @@ private:
 		{
 		}
 
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applySetLocale(service::FieldParams&& params, std::string&& langArg, std::string&& stringArg, std::string&& messageArg) const override
+		[[nodiscard("unnecessary call")]] service::AwaitableScalar<std::string> applySetLocale(service::FieldParams&& params) const override
 		{
 			if constexpr (methods::MutationHas::applySetLocaleWithParams<T>)
 			{
-				return { _pimpl->applySetLocale(std::move(params), std::move(langArg), std::move(stringArg), std::move(messageArg)) };
+				return { _pimpl->applySetLocale(std::move(params)) };
 			}
 			else
 			{
 				static_assert(methods::MutationHas::applySetLocale<T>, R"msg(Mutation::applySetLocale is not implemented)msg");
-				return { _pimpl->applySetLocale(std::move(langArg), std::move(stringArg), std::move(messageArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applySignUpByEmail(service::FieldParams&& params, UserSignUpByEmailRequest&& requestArg) const override
-		{
-			if constexpr (methods::MutationHas::applySignUpByEmailWithParams<T>)
-			{
-				return { _pimpl->applySignUpByEmail(std::move(params), std::move(requestArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applySignUpByEmail<T>, R"msg(Mutation::applySignUpByEmail is not implemented)msg");
-				return { _pimpl->applySignUpByEmail(std::move(requestArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<UserSignInResponse>> applySignInByEmail(service::FieldParams&& params, std::string&& emailArg, std::string&& passwordArg) const override
-		{
-			if constexpr (methods::MutationHas::applySignInByEmailWithParams<T>)
-			{
-				return { _pimpl->applySignInByEmail(std::move(params), std::move(emailArg), std::move(passwordArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applySignInByEmail<T>, R"msg(Mutation::applySignInByEmail is not implemented)msg");
-				return { _pimpl->applySignInByEmail(std::move(emailArg), std::move(passwordArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applyConfirmForEmailUser(service::FieldParams&& params, std::string&& emailArg, std::string&& homeArg) const override
-		{
-			if constexpr (methods::MutationHas::applyConfirmForEmailUserWithParams<T>)
-			{
-				return { _pimpl->applyConfirmForEmailUser(std::move(params), std::move(emailArg), std::move(homeArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applyConfirmForEmailUser<T>, R"msg(Mutation::applyConfirmForEmailUser is not implemented)msg");
-				return { _pimpl->applyConfirmForEmailUser(std::move(emailArg), std::move(homeArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applyConfirmEmailUserByToken(service::FieldParams&& params, std::string&& tokenArg) const override
-		{
-			if constexpr (methods::MutationHas::applyConfirmEmailUserByTokenWithParams<T>)
-			{
-				return { _pimpl->applyConfirmEmailUserByToken(std::move(params), std::move(tokenArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applyConfirmEmailUserByToken<T>, R"msg(Mutation::applyConfirmEmailUserByToken is not implemented)msg");
-				return { _pimpl->applyConfirmEmailUserByToken(std::move(tokenArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applyUnlockForEmailUser(service::FieldParams&& params, std::string&& emailArg, std::string&& homeArg) const override
-		{
-			if constexpr (methods::MutationHas::applyUnlockForEmailUserWithParams<T>)
-			{
-				return { _pimpl->applyUnlockForEmailUser(std::move(params), std::move(emailArg), std::move(homeArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applyUnlockForEmailUser<T>, R"msg(Mutation::applyUnlockForEmailUser is not implemented)msg");
-				return { _pimpl->applyUnlockForEmailUser(std::move(emailArg), std::move(homeArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applyUnlockEmailUserByToken(service::FieldParams&& params, std::string&& tokenArg) const override
-		{
-			if constexpr (methods::MutationHas::applyUnlockEmailUserByTokenWithParams<T>)
-			{
-				return { _pimpl->applyUnlockEmailUserByToken(std::move(params), std::move(tokenArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applyUnlockEmailUserByToken<T>, R"msg(Mutation::applyUnlockEmailUserByToken is not implemented)msg");
-				return { _pimpl->applyUnlockEmailUserByToken(std::move(tokenArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applyForgotPasswordForEmailUser(service::FieldParams&& params, std::string&& emailArg, std::string&& homeArg) const override
-		{
-			if constexpr (methods::MutationHas::applyForgotPasswordForEmailUserWithParams<T>)
-			{
-				return { _pimpl->applyForgotPasswordForEmailUser(std::move(params), std::move(emailArg), std::move(homeArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applyForgotPasswordForEmailUser<T>, R"msg(Mutation::applyForgotPasswordForEmailUser is not implemented)msg");
-				return { _pimpl->applyForgotPasswordForEmailUser(std::move(emailArg), std::move(homeArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applyResetPasswordForEmailUser(service::FieldParams&& params, std::string&& tokenArg, std::string&& passwordArg, std::string&& homeArg) const override
-		{
-			if constexpr (methods::MutationHas::applyResetPasswordForEmailUserWithParams<T>)
-			{
-				return { _pimpl->applyResetPasswordForEmailUser(std::move(params), std::move(tokenArg), std::move(passwordArg), std::move(homeArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applyResetPasswordForEmailUser<T>, R"msg(Mutation::applyResetPasswordForEmailUser is not implemented)msg");
-				return { _pimpl->applyResetPasswordForEmailUser(std::move(tokenArg), std::move(passwordArg), std::move(homeArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<UserSignInResponse>> applySignInByWechatOauth2(service::FieldParams&& params, std::string&& clientArg, UserSignInByWechatOauth2Request&& requestArg) const override
-		{
-			if constexpr (methods::MutationHas::applySignInByWechatOauth2WithParams<T>)
-			{
-				return { _pimpl->applySignInByWechatOauth2(std::move(params), std::move(clientArg), std::move(requestArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applySignInByWechatOauth2<T>, R"msg(Mutation::applySignInByWechatOauth2 is not implemented)msg");
-				return { _pimpl->applySignInByWechatOauth2(std::move(clientArg), std::move(requestArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<UserSignInResponse>> applySignInByWechatMiniProgram(service::FieldParams&& params, std::string&& clientArg, UserSignInByWechatMiniProgramRequest&& requestArg) const override
-		{
-			if constexpr (methods::MutationHas::applySignInByWechatMiniProgramWithParams<T>)
-			{
-				return { _pimpl->applySignInByWechatMiniProgram(std::move(params), std::move(clientArg), std::move(requestArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applySignInByWechatMiniProgram<T>, R"msg(Mutation::applySignInByWechatMiniProgram is not implemented)msg");
-				return { _pimpl->applySignInByWechatMiniProgram(std::move(clientArg), std::move(requestArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applySetInfoForWechatMiniProgramUser(service::FieldParams&& params, std::string&& nicknameArg, std::string&& avatarUrlArg) const override
-		{
-			if constexpr (methods::MutationHas::applySetInfoForWechatMiniProgramUserWithParams<T>)
-			{
-				return { _pimpl->applySetInfoForWechatMiniProgramUser(std::move(params), std::move(nicknameArg), std::move(avatarUrlArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applySetInfoForWechatMiniProgramUser<T>, R"msg(Mutation::applySetInfoForWechatMiniProgramUser is not implemented)msg");
-				return { _pimpl->applySetInfoForWechatMiniProgramUser(std::move(nicknameArg), std::move(avatarUrlArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<UserSignInResponse>> applySignInByGoogleOauth2(service::FieldParams&& params, std::string&& clientArg, UserSignInByGoogleOauth2Request&& requestArg) const override
-		{
-			if constexpr (methods::MutationHas::applySignInByGoogleOauth2WithParams<T>)
-			{
-				return { _pimpl->applySignInByGoogleOauth2(std::move(params), std::move(clientArg), std::move(requestArg)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applySignInByGoogleOauth2<T>, R"msg(Mutation::applySignInByGoogleOauth2 is not implemented)msg");
-				return { _pimpl->applySignInByGoogleOauth2(std::move(clientArg), std::move(requestArg)) };
-			}
-		}
-
-		[[nodiscard("unnecessary call")]] service::AwaitableObject<std::shared_ptr<Succeed>> applyRevokeGoogleOauth2(service::FieldParams&& params) const override
-		{
-			if constexpr (methods::MutationHas::applyRevokeGoogleOauth2WithParams<T>)
-			{
-				return { _pimpl->applyRevokeGoogleOauth2(std::move(params)) };
-			}
-			else
-			{
-				static_assert(methods::MutationHas::applyRevokeGoogleOauth2<T>, R"msg(Mutation::applyRevokeGoogleOauth2 is not implemented)msg");
-				return { _pimpl->applyRevokeGoogleOauth2() };
+				return { _pimpl->applySetLocale() };
 			}
 		}
 
@@ -473,6 +122,6 @@ public:
 	}
 };
 
-} // namespace graphql::palm::chrysanthemum::v1::object
+} // namespace graphql::palm::v1::object
 
 #endif // MUTATIONOBJECT_H

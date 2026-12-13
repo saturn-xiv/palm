@@ -10,6 +10,7 @@ export NODE_BIN=$(command -v node)
 if [[ ! -f $VCPKG_PACKAGES_HOME/flatbuffers_x64-linux/tools/flatbuffers/flatc ]]
 then
   echo "Couldn't found flatc command"
+  exit 1
 fi
 
 if [[ ! -f $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/tools/protobuf/protoc ]]
@@ -51,7 +52,7 @@ $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/tools/protobuf/protoc \
 mv $BOUGAINVILLEA_SRC_DIR/*.pb.h $BOUGAINVILLEA_INCLUDE_DIR/
 
 $VCPKG_PACKAGES_HOME/cppgraphqlgen_x64-linux-release/tools/cppgraphqlgen/schemagen \
-  -n "palm::chrysanthemum::v1" -p "chrysanthemum" \
+  -n "palm::v1" -p "palm" \
   --source-dir $BOUGAINVILLEA_SRC_DIR --header-dir $BOUGAINVILLEA_INCLUDE_DIR \
   -s $WORK_DIR/protocols/schema.graphqls
 
