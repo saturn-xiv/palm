@@ -8,8 +8,17 @@
 
 #include <boost/exception/diagnostic_information.hpp>
 
+static std::atomic<bool> gl_shutdown_requested{false};
+static void signal_handler(int signum) {
+  spdlog::warn("receive signal {}", signum);
+  gl_shutdown_requested.store(true, std::memory_order_release);
+}
+
 void chrysanthemum::Application::http(const toml::table& config,
                                       uint16_t port) const {
+  std::signal(SIGINT, signal_handler);
+  std::signal(SIGTERM, signal_handler);
+
   auto hydrangea_config = config[HYDRANGEA].as_table();
 
   if (hydrangea_config == nullptr) {
@@ -123,7 +132,21 @@ void chrysanthemum::Application::http(const toml::table& config,
     camellia::http::json(res, status, ok);
   });
 
-  const std::string listening_ip = "0.0.0.0";
-  spdlog::info("server listening on http://{}:{}", listening_ip, port);
-  server.listen(listening_ip, port);
+  std::jthread server_thread([&](std::stop_token stoken) {
+    std::stop_callback stop_cb(stoken, [&server]() {
+      spdlog::warn("draining active requests...");
+      server.stop();
+    });
+
+    const std::string ip = "0.0.0.0";
+    spdlog::info("server listening on http://{}:{}", ip, port);
+    if (!server.listen(ip, port)) {
+      spdlog::error("server failed to bind or stopped unexpectedly");
+    }
+  });
+  while (!gl_shutdown_requested.load(std::memory_order_acquire)) {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+  }
+  server_thread.request_stop();
+  server_thread.join();
 }

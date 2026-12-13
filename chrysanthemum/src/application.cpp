@@ -2,15 +2,13 @@
 #include "chrysanthemum/portal.hpp"
 #include "palm/version.hpp"
 
-#include <stdexcept>
-
 #include <argparse/argparse.hpp>
 
 static inline std::optional<toml::table> open_configuration(
     const std::string& file) {
   spdlog::debug("load configuration from {}", file);
   if (!camellia::permission(file)) {
-    spdlog::error("file {} is too open", file);
+    spdlog::error("file {} isn't exists or too open", file);
     return std::nullopt;
   }
   return toml::parse_file(file);

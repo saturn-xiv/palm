@@ -227,8 +227,11 @@ camellia::rabbitmq::Client::open(const toml::table& config) {
       config["user"].value<std::string>().value_or("guest");
   const std::string password =
       config["password"].value<std::string>().value_or("guest");
-  const std::string virtual_host =
-      config["virtual-host"].value<std::string>().value_or("");
+
+  const auto virtual_host = config["virtual-host"].value<std::string>();
+  if (!virtual_host.has_value()) {
+    return std::unexpected("couldn't found 'virtual-host' field");
+  }
   return camellia::rabbitmq::Client::open(host, port, user, password,
-                                          virtual_host);
+                                          virtual_host.value());
 }
