@@ -1,0 +1,12 @@
+{
+  "name": "chrysanthemum",
+  "version": "2026.12.13",
+  "description": "An open-source online education solution.",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "license": "MIT",
+  "type": "commonjs"
+}

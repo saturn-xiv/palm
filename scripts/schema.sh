@@ -19,12 +19,6 @@ then
     exit 1
 fi
 
-if [[ ! -f $VCPKG_PACKAGES_HOME/cppgraphqlgen_x64-linux-release/tools/cppgraphqlgen/schemagen ]]
-then
-  echo "Couldn't found schemagen command"
-  exit 1
-fi
-
 export BOUGAINVILLEA_INCLUDE_DIR=$WORK_DIR/bougainvillea/include
 export BOUGAINVILLEA_SRC_DIR=$WORK_DIR/bougainvillea/src
 
@@ -50,10 +44,5 @@ $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/tools/protobuf/protoc \
     --cpp_out=$BOUGAINVILLEA_SRC_DIR --grpc_out=$BOUGAINVILLEA_SRC_DIR \
     $WORK_DIR/protocols/*.proto
 mv $BOUGAINVILLEA_SRC_DIR/*.pb.h $BOUGAINVILLEA_INCLUDE_DIR/
-
-$VCPKG_PACKAGES_HOME/cppgraphqlgen_x64-linux-release/tools/cppgraphqlgen/schemagen \
-  -n "palm::v1" -p "palm" \
-  --source-dir $BOUGAINVILLEA_SRC_DIR --header-dir $BOUGAINVILLEA_INCLUDE_DIR \
-  -s $WORK_DIR/protocols/schema.graphqls
 
 exit 0
