@@ -49,7 +49,7 @@ std::optional<std::string> to_string(T* message) {
   return std::nullopt;
 }
 
-namespace rbac {
+namespace dahlia {
 palm::dahlia::v1::Subject* role(google::protobuf::Arena* arena, uint64_t id);
 palm::dahlia::v1::Subject* role(google::protobuf::Arena* arena,
                                 const std::string& code);
@@ -86,7 +86,7 @@ class Client {
  public:
   Client(const std::string& host, uint16_t port);
 };
-}  // namespace rbac
+}  // namespace dahlia
 }  // namespace palm
 
 namespace camellia {

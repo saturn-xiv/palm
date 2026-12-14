@@ -3,7 +3,7 @@
 #include <catch2/matchers/catch_matchers_vector.hpp>
 
 #include "camellia/cache.hpp"
-#include "sms.pb.h"
+#include "portal.pb.h"
 
 template <typename T>
 void __test_cache(T client) {
@@ -22,13 +22,13 @@ void __test_cache(T client) {
 
   {
     {
-      palm::sms::v1::Task task;
+      palm::portal::v1::SmsTask task;
       task.set_body(value);
       auto res = client->set(key, task, ttl);
       REQUIRE(res.has_value());
     }
     {
-      auto tmp = client->template get<palm::sms::v1::Task>(key);
+      auto tmp = client->template get<palm::portal::v1::SmsTask>(key);
       REQUIRE(tmp.has_value());
       REQUIRE(tmp.value().body() == value);
     }

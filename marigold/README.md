@@ -2,8 +2,8 @@
 
 ```bash
 mvn clean package
-jar tf target/marigold-1.0-SNAPSHOT.jar
-java -cp target/marigold-1.0-SNAPSHOT.jar com.github.saturn_xiv.palm.Application
+jar tf target/marigold-*.jar
+java -Dlogback.configurationFile=logback.xml -jar target/marigold-*.jar
 ```
 
 ## Documents

@@ -59,7 +59,7 @@ class Webhook {
           boost::typeindex::type_id_with_cvr<palm::hydrangea::v1::Task>()
               .pretty_name(),
           camellia::uuid(),
-          {boost::typeindex::type_id_with_cvr<palm::email::v1::Task>()
+          {boost::typeindex::type_id_with_cvr<palm::portal::v1::EmailTask>()
                .pretty_name()},
           task);
       if (!res) {

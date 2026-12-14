@@ -21,7 +21,7 @@ function build_cpp() {
 }
 
 function build_dashboard() {
-    cd $WORK_DIR/${1}/dashboard/
+    cd $WORK_DIR/${1}/dashboard-webpack/
 
     if [[ ! -d node_modules ]]
     then
@@ -30,13 +30,22 @@ function build_dashboard() {
     npm run build -- --logLevel silent
 }
 
+function build_maven() {
+  cd $WORK_DIR/$1/
+  mvn clean package
+}
+
 function build_deb() {
     local package=${PACKAGE_NAME}_$1
     echo "building $package.deb"
 
     cd ${TARGET_DIR}/${package}/
     mkdir -p usr/share/palm/chrysanthemum
-    cp -r $WORK_DIR/chrysanthemum/dashboard/dist usr/share/palm/chrysanthemum/dashboard
+    cp -r $WORK_DIR/chrysanthemum/dashboard-webpack/dist usr/share/palm/chrysanthemum/dashboard
+
+    cd $WORK_DIR/marigold/
+    mkdir -p ${TARGET_DIR}/${package}/usr/share/palm/marigold
+    cp application.properties logback.xml README.md ${TARGET_DIR}/${package}/usr/share/palm/marigold/
 
     mkdir -p etc/palm
     cat <<EOF >etc/palm/chrysanthemum.toml

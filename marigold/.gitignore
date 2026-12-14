@@ -1,1 +1,5 @@
 /target/
+/.git-versioned-pom.xml
+/dependency-reduced-pom.xml
+
+/config.properties

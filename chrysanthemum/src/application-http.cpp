@@ -39,7 +39,7 @@ void chrysanthemum::Application::http(const toml::table& config,
     std::vector<std::string> queues{
         boost::typeindex::type_id_with_cvr<palm::hydrangea::v1::Task>()
             .pretty_name(),
-        boost::typeindex::type_id_with_cvr<palm::email::v1::Task>()
+        boost::typeindex::type_id_with_cvr<palm::portal::v1::EmailTask>()
             .pretty_name()};
     for (const auto& it : queues) {
       const auto res = client->declare_queue(it);
