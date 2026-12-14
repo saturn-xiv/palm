@@ -20,7 +20,7 @@ import * as grpcWeb from 'grpc-web';
 import * as wechatpay_pb from './wechatpay_pb'; // proto import: "wechatpay.proto"
 
 
-export class WechatPayClient {
+export class WechatPayServiceClient {
   client_: grpcWeb.AbstractClientBase;
   hostname_: string;
   credentials_: null | { [index: string]: string; };
@@ -40,7 +40,7 @@ export class WechatPayClient {
   }
 
   methodDescriptorBillPull = new grpcWeb.MethodDescriptor(
-    '/palm.wechat_pay.v1.WechatPay/BillPull',
+    '/palm.wechat_pay.v1.WechatPayService/BillPull',
     grpcWeb.MethodType.UNARY,
     wechatpay_pb.BillPullRequest,
     wechatpay_pb.BillPullResponse,
@@ -68,7 +68,7 @@ export class WechatPayClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.wechat_pay.v1.WechatPay/BillPull',
+          '/palm.wechat_pay.v1.WechatPayService/BillPull',
         request,
         metadata || {},
         this.methodDescriptorBillPull,
@@ -76,7 +76,7 @@ export class WechatPayClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.wechat_pay.v1.WechatPay/BillPull',
+      '/palm.wechat_pay.v1.WechatPayService/BillPull',
     request,
     metadata || {},
     this.methodDescriptorBillPull);

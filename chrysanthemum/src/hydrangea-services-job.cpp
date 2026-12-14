@@ -1,6 +1,6 @@
 #include "chrysanthemum/hydrangea.hpp"
 
-grpc::Status chrysanthemum::hydrangea::JobService::push(
+grpc::Status chrysanthemum::hydrangea::JobService::Push(
     grpc::ServerContext* context,
     const palm::hydrangea::v1::JobPushRequest* request,
     google::protobuf::Empty* reply) {

@@ -4,6 +4,58 @@ import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty
 import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/timestamp_pb'; // proto import: "google/protobuf/timestamp.proto"
 
 
+export class Author extends jspb.Message {
+  constructor();
+  constructor(opt_data?: Author.AsObject);
+  getSn(): string;
+  setSn(value: string): Author;
+
+  getName(): string;
+  setName(value: string): Author;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): Author.AsObject;
+  static toObject(includeInstance: boolean, msg: Author): Author.AsObject;
+  static serializeBinaryToWriter(message: Author, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): Author;
+  static deserializeBinaryFromReader(message: Author, reader: jspb.BinaryReader): Author;
+}
+
+export namespace Author {
+  export type AsObject = {
+    sn: string;
+    name: string;
+  };
+}
+
+export class Content extends jspb.Message {
+  constructor();
+  constructor(opt_data?: Content.AsObject);
+  getEditor(): Content.Editor;
+  setEditor(value: Content.Editor): Content;
+
+  getBody(): string;
+  setBody(value: string): Content;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): Content.AsObject;
+  static toObject(includeInstance: boolean, msg: Content): Content.AsObject;
+  static serializeBinaryToWriter(message: Content, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): Content;
+  static deserializeBinaryFromReader(message: Content, reader: jspb.BinaryReader): Content;
+}
+
+export namespace Content {
+  export type AsObject = {
+    editor: Content.Editor;
+    body: string;
+  };
+
+  export enum Editor {
+    TEXTAREA = 0,
+  }
+}
+
 export class PasswordBox extends jspb.Message {
   constructor();
   constructor(opt_data?: PasswordBox.AsObject);
@@ -92,60 +144,858 @@ export namespace Pagination {
   };
 }
 
-export class UserOauth2State extends jspb.Message {
+export class IdRequest extends jspb.Message {
   constructor();
-  constructor(opt_data?: UserOauth2State.AsObject);
-  getType(): UserOauth2State.Type;
-  setType(value: UserOauth2State.Type): UserOauth2State;
-
-  getUser(): string;
-  setUser(value: string): UserOauth2State;
-  hasUser(): boolean;
-  clearUser(): UserOauth2State;
+  constructor(opt_data?: IdRequest.AsObject);
+  getId(): number;
+  setId(value: number): IdRequest;
 
   serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): UserOauth2State.AsObject;
-  static toObject(includeInstance: boolean, msg: UserOauth2State): UserOauth2State.AsObject;
-  static serializeBinaryToWriter(message: UserOauth2State, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): UserOauth2State;
-  static deserializeBinaryFromReader(message: UserOauth2State, reader: jspb.BinaryReader): UserOauth2State;
+  toObject(includeInstance?: boolean): IdRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: IdRequest): IdRequest.AsObject;
+  static serializeBinaryToWriter(message: IdRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): IdRequest;
+  static deserializeBinaryFromReader(message: IdRequest, reader: jspb.BinaryReader): IdRequest;
 }
 
-export namespace UserOauth2State {
+export namespace IdRequest {
   export type AsObject = {
-    type: UserOauth2State.Type;
-    user?: string;
+    id: number;
+  };
+}
+
+export class UserLogsResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserLogsResponse.AsObject);
+  getItemsList(): Array<UserLogsResponse.Item>;
+  setItemsList(value: Array<UserLogsResponse.Item>): UserLogsResponse;
+  clearItemsList(): UserLogsResponse;
+  addItems(value?: UserLogsResponse.Item, index?: number): UserLogsResponse.Item;
+
+  getPagination(): Pagination | undefined;
+  setPagination(value?: Pagination): UserLogsResponse;
+  hasPagination(): boolean;
+  clearPagination(): UserLogsResponse;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserLogsResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: UserLogsResponse): UserLogsResponse.AsObject;
+  static serializeBinaryToWriter(message: UserLogsResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserLogsResponse;
+  static deserializeBinaryFromReader(message: UserLogsResponse, reader: jspb.BinaryReader): UserLogsResponse;
+}
+
+export namespace UserLogsResponse {
+  export type AsObject = {
+    itemsList: Array<UserLogsResponse.Item.AsObject>;
+    pagination?: Pagination.AsObject;
   };
 
-  export enum Type {
-    GOOGLE = 0,
-    WECHAT = 1,
-    FACEBOOK = 2,
+  export class Item extends jspb.Message {
+    constructor();
+    constructor(opt_data?: Item.AsObject);
+    getId(): number;
+    setId(value: number): Item;
+
+    getPlugin(): string;
+    setPlugin(value: string): Item;
+
+    getIp(): string;
+    setIp(value: string): Item;
+
+    getMessage(): string;
+    setMessage(value: string): Item;
+
+    getCreatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setCreatedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasCreatedAt(): boolean;
+    clearCreatedAt(): Item;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): Item.AsObject;
+    static toObject(includeInstance: boolean, msg: Item): Item.AsObject;
+    static serializeBinaryToWriter(message: Item, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): Item;
+    static deserializeBinaryFromReader(message: Item, reader: jspb.BinaryReader): Item;
   }
 
-  export enum UserCase {
-    _USER_NOT_SET = 0,
-    USER = 2,
+  export namespace Item {
+    export type AsObject = {
+      id: number;
+      plugin: string;
+      ip: string;
+      message: string;
+      createdAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    };
+
+    export enum Level {
+      DEBUG = 0,
+      INFO = 1,
+      WARN = 2,
+      ERROR = 3,
+      FAIL = 4,
+    }
   }
+
 }
 
-export class UserTokenPayload extends jspb.Message {
+export class UserIndexResponse extends jspb.Message {
   constructor();
-  constructor(opt_data?: UserTokenPayload.AsObject);
-  getType(): UserType;
-  setType(value: UserType): UserTokenPayload;
+  constructor(opt_data?: UserIndexResponse.AsObject);
+  getItemsList(): Array<UserIndexResponse.Item>;
+  setItemsList(value: Array<UserIndexResponse.Item>): UserIndexResponse;
+  clearItemsList(): UserIndexResponse;
+  addItems(value?: UserIndexResponse.Item, index?: number): UserIndexResponse.Item;
+
+  getPagination(): Pagination | undefined;
+  setPagination(value?: Pagination): UserIndexResponse;
+  hasPagination(): boolean;
+  clearPagination(): UserIndexResponse;
 
   serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): UserTokenPayload.AsObject;
-  static toObject(includeInstance: boolean, msg: UserTokenPayload): UserTokenPayload.AsObject;
-  static serializeBinaryToWriter(message: UserTokenPayload, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): UserTokenPayload;
-  static deserializeBinaryFromReader(message: UserTokenPayload, reader: jspb.BinaryReader): UserTokenPayload;
+  toObject(includeInstance?: boolean): UserIndexResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: UserIndexResponse): UserIndexResponse.AsObject;
+  static serializeBinaryToWriter(message: UserIndexResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserIndexResponse;
+  static deserializeBinaryFromReader(message: UserIndexResponse, reader: jspb.BinaryReader): UserIndexResponse;
 }
 
-export namespace UserTokenPayload {
+export namespace UserIndexResponse {
   export type AsObject = {
-    type: UserType;
+    itemsList: Array<UserIndexResponse.Item.AsObject>;
+    pagination?: Pagination.AsObject;
+  };
+
+  export class Item extends jspb.Message {
+    constructor();
+    constructor(opt_data?: Item.AsObject);
+    getId(): number;
+    setId(value: number): Item;
+
+    getSn(): string;
+    setSn(value: string): Item;
+
+    getName(): string;
+    setName(value: string): Item;
+
+    getAvatar(): string;
+    setAvatar(value: string): Item;
+    hasAvatar(): boolean;
+    clearAvatar(): Item;
+
+    getLang(): string;
+    setLang(value: string): Item;
+
+    getTimezone(): string;
+    setTimezone(value: string): Item;
+
+    getSignInCount(): number;
+    setSignInCount(value: number): Item;
+
+    getCurrentSignInIp(): string;
+    setCurrentSignInIp(value: string): Item;
+    hasCurrentSignInIp(): boolean;
+    clearCurrentSignInIp(): Item;
+
+    getCurrentSignInAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setCurrentSignInAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasCurrentSignInAt(): boolean;
+    clearCurrentSignInAt(): Item;
+
+    getLastSignInIp(): string;
+    setLastSignInIp(value: string): Item;
+    hasLastSignInIp(): boolean;
+    clearLastSignInIp(): Item;
+
+    getLastSignInAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setLastSignInAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasLastSignInAt(): boolean;
+    clearLastSignInAt(): Item;
+
+    getLockedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setLockedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasLockedAt(): boolean;
+    clearLockedAt(): Item;
+
+    getDeletedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setDeletedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasDeletedAt(): boolean;
+    clearDeletedAt(): Item;
+
+    getUpdatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setUpdatedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasUpdatedAt(): boolean;
+    clearUpdatedAt(): Item;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): Item.AsObject;
+    static toObject(includeInstance: boolean, msg: Item): Item.AsObject;
+    static serializeBinaryToWriter(message: Item, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): Item;
+    static deserializeBinaryFromReader(message: Item, reader: jspb.BinaryReader): Item;
+  }
+
+  export namespace Item {
+    export type AsObject = {
+      id: number;
+      sn: string;
+      name: string;
+      avatar?: string;
+      lang: string;
+      timezone: string;
+      signInCount: number;
+      currentSignInIp?: string;
+      currentSignInAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+      lastSignInIp?: string;
+      lastSignInAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+      lockedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+      deletedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+      updatedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    };
+
+    export class TokenPayload extends jspb.Message {
+      constructor();
+      constructor(opt_data?: TokenPayload.AsObject);
+      getType(): UserIndexResponse.Item.Type;
+      setType(value: UserIndexResponse.Item.Type): TokenPayload;
+
+      serializeBinary(): Uint8Array;
+      toObject(includeInstance?: boolean): TokenPayload.AsObject;
+      static toObject(includeInstance: boolean, msg: TokenPayload): TokenPayload.AsObject;
+      static serializeBinaryToWriter(message: TokenPayload, writer: jspb.BinaryWriter): void;
+      static deserializeBinary(bytes: Uint8Array): TokenPayload;
+      static deserializeBinaryFromReader(message: TokenPayload, reader: jspb.BinaryReader): TokenPayload;
+    }
+
+    export namespace TokenPayload {
+      export type AsObject = {
+        type: UserIndexResponse.Item.Type;
+      };
+    }
+
+
+    export class Oauth2State extends jspb.Message {
+      constructor();
+      constructor(opt_data?: Oauth2State.AsObject);
+      getType(): UserIndexResponse.Item.Oauth2State.Type;
+      setType(value: UserIndexResponse.Item.Oauth2State.Type): Oauth2State;
+
+      getSn(): string;
+      setSn(value: string): Oauth2State;
+      hasSn(): boolean;
+      clearSn(): Oauth2State;
+
+      serializeBinary(): Uint8Array;
+      toObject(includeInstance?: boolean): Oauth2State.AsObject;
+      static toObject(includeInstance: boolean, msg: Oauth2State): Oauth2State.AsObject;
+      static serializeBinaryToWriter(message: Oauth2State, writer: jspb.BinaryWriter): void;
+      static deserializeBinary(bytes: Uint8Array): Oauth2State;
+      static deserializeBinaryFromReader(message: Oauth2State, reader: jspb.BinaryReader): Oauth2State;
+    }
+
+    export namespace Oauth2State {
+      export type AsObject = {
+        type: UserIndexResponse.Item.Oauth2State.Type;
+        sn?: string;
+      };
+
+      export enum Type {
+        GOOGLE = 0,
+        WECHAT = 1,
+        FACEBOOK = 2,
+      }
+
+      export enum SnCase {
+        _SN_NOT_SET = 0,
+        SN = 2,
+      }
+    }
+
+
+    export enum Type {
+      EMAIL = 0,
+      SMS = 1,
+      GOOGLE_OAUTH2 = 11,
+      WECHAT_OAUTH2 = 12,
+      WECHAT_MINI_PROGRAM = 13,
+      FACEBOOK_OAUTH2 = 14,
+    }
+
+    export enum AvatarCase {
+      _AVATAR_NOT_SET = 0,
+      AVATAR = 4,
+    }
+
+    export enum CurrentSignInIpCase {
+      _CURRENT_SIGN_IN_IP_NOT_SET = 0,
+      CURRENT_SIGN_IN_IP = 12,
+    }
+
+    export enum CurrentSignInAtCase {
+      _CURRENT_SIGN_IN_AT_NOT_SET = 0,
+      CURRENT_SIGN_IN_AT = 13,
+    }
+
+    export enum LastSignInIpCase {
+      _LAST_SIGN_IN_IP_NOT_SET = 0,
+      LAST_SIGN_IN_IP = 14,
+    }
+
+    export enum LastSignInAtCase {
+      _LAST_SIGN_IN_AT_NOT_SET = 0,
+      LAST_SIGN_IN_AT = 15,
+    }
+
+    export enum LockedAtCase {
+      _LOCKED_AT_NOT_SET = 0,
+      LOCKED_AT = 97,
+    }
+
+    export enum DeletedAtCase {
+      _DELETED_AT_NOT_SET = 0,
+      DELETED_AT = 98,
+    }
+  }
+
+}
+
+export class UserSetProfileRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserSetProfileRequest.AsObject);
+  getId(): number;
+  setId(value: number): UserSetProfileRequest;
+
+  getName(): string;
+  setName(value: string): UserSetProfileRequest;
+
+  getAvatar(): string;
+  setAvatar(value: string): UserSetProfileRequest;
+
+  getLang(): string;
+  setLang(value: string): UserSetProfileRequest;
+
+  getTimezone(): string;
+  setTimezone(value: string): UserSetProfileRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserSetProfileRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UserSetProfileRequest): UserSetProfileRequest.AsObject;
+  static serializeBinaryToWriter(message: UserSetProfileRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserSetProfileRequest;
+  static deserializeBinaryFromReader(message: UserSetProfileRequest, reader: jspb.BinaryReader): UserSetProfileRequest;
+}
+
+export namespace UserSetProfileRequest {
+  export type AsObject = {
+    id: number;
+    name: string;
+    avatar: string;
+    lang: string;
+    timezone: string;
+  };
+}
+
+export class UserByEmailSetPasswordRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserByEmailSetPasswordRequest.AsObject);
+  getId(): number;
+  setId(value: number): UserByEmailSetPasswordRequest;
+
+  getPassword(): string;
+  setPassword(value: string): UserByEmailSetPasswordRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserByEmailSetPasswordRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UserByEmailSetPasswordRequest): UserByEmailSetPasswordRequest.AsObject;
+  static serializeBinaryToWriter(message: UserByEmailSetPasswordRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserByEmailSetPasswordRequest;
+  static deserializeBinaryFromReader(message: UserByEmailSetPasswordRequest, reader: jspb.BinaryReader): UserByEmailSetPasswordRequest;
+}
+
+export namespace UserByEmailSetPasswordRequest {
+  export type AsObject = {
+    id: number;
+    password: string;
+  };
+}
+
+export class UserByEmailIndexResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserByEmailIndexResponse.AsObject);
+  getItemsList(): Array<UserByEmailIndexResponse.Item>;
+  setItemsList(value: Array<UserByEmailIndexResponse.Item>): UserByEmailIndexResponse;
+  clearItemsList(): UserByEmailIndexResponse;
+  addItems(value?: UserByEmailIndexResponse.Item, index?: number): UserByEmailIndexResponse.Item;
+
+  getPagination(): Pagination | undefined;
+  setPagination(value?: Pagination): UserByEmailIndexResponse;
+  hasPagination(): boolean;
+  clearPagination(): UserByEmailIndexResponse;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserByEmailIndexResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: UserByEmailIndexResponse): UserByEmailIndexResponse.AsObject;
+  static serializeBinaryToWriter(message: UserByEmailIndexResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserByEmailIndexResponse;
+  static deserializeBinaryFromReader(message: UserByEmailIndexResponse, reader: jspb.BinaryReader): UserByEmailIndexResponse;
+}
+
+export namespace UserByEmailIndexResponse {
+  export type AsObject = {
+    itemsList: Array<UserByEmailIndexResponse.Item.AsObject>;
+    pagination?: Pagination.AsObject;
+  };
+
+  export class Item extends jspb.Message {
+    constructor();
+    constructor(opt_data?: Item.AsObject);
+    getId(): number;
+    setId(value: number): Item;
+
+    getSn(): string;
+    setSn(value: string): Item;
+
+    getEmail(): string;
+    setEmail(value: string): Item;
+
+    getName(): string;
+    setName(value: string): Item;
+
+    getAvatar(): string;
+    setAvatar(value: string): Item;
+
+    getItem(): UserIndexResponse.Item | undefined;
+    setItem(value?: UserIndexResponse.Item): Item;
+    hasItem(): boolean;
+    clearItem(): Item;
+
+    getConfirmedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setConfirmedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasConfirmedAt(): boolean;
+    clearConfirmedAt(): Item;
+
+    getLockedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setLockedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasLockedAt(): boolean;
+    clearLockedAt(): Item;
+
+    getDeletedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setDeletedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasDeletedAt(): boolean;
+    clearDeletedAt(): Item;
+
+    getUpdatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setUpdatedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasUpdatedAt(): boolean;
+    clearUpdatedAt(): Item;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): Item.AsObject;
+    static toObject(includeInstance: boolean, msg: Item): Item.AsObject;
+    static serializeBinaryToWriter(message: Item, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): Item;
+    static deserializeBinaryFromReader(message: Item, reader: jspb.BinaryReader): Item;
+  }
+
+  export namespace Item {
+    export type AsObject = {
+      id: number;
+      sn: string;
+      email: string;
+      name: string;
+      avatar: string;
+      item?: UserIndexResponse.Item.AsObject;
+      confirmedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+      lockedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+      deletedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+      updatedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    };
+
+    export enum ConfirmedAtCase {
+      _CONFIRMED_AT_NOT_SET = 0,
+      CONFIRMED_AT = 11,
+    }
+
+    export enum LockedAtCase {
+      _LOCKED_AT_NOT_SET = 0,
+      LOCKED_AT = 12,
+    }
+
+    export enum DeletedAtCase {
+      _DELETED_AT_NOT_SET = 0,
+      DELETED_AT = 13,
+    }
+  }
+
+}
+
+export class UserByEmailSignUpRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserByEmailSignUpRequest.AsObject);
+  getEmail(): string;
+  setEmail(value: string): UserByEmailSignUpRequest;
+
+  getName(): string;
+  setName(value: string): UserByEmailSignUpRequest;
+
+  getPassword(): string;
+  setPassword(value: string): UserByEmailSignUpRequest;
+
+  getLang(): string;
+  setLang(value: string): UserByEmailSignUpRequest;
+
+  getTimezone(): string;
+  setTimezone(value: string): UserByEmailSignUpRequest;
+
+  getHome(): string;
+  setHome(value: string): UserByEmailSignUpRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserByEmailSignUpRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UserByEmailSignUpRequest): UserByEmailSignUpRequest.AsObject;
+  static serializeBinaryToWriter(message: UserByEmailSignUpRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserByEmailSignUpRequest;
+  static deserializeBinaryFromReader(message: UserByEmailSignUpRequest, reader: jspb.BinaryReader): UserByEmailSignUpRequest;
+}
+
+export namespace UserByEmailSignUpRequest {
+  export type AsObject = {
+    email: string;
+    name: string;
+    password: string;
+    lang: string;
+    timezone: string;
+    home: string;
+  };
+}
+
+export class UserByEmailChangePasswordRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserByEmailChangePasswordRequest.AsObject);
+  getCurrentpassword(): string;
+  setCurrentpassword(value: string): UserByEmailChangePasswordRequest;
+
+  getNewpassword(): string;
+  setNewpassword(value: string): UserByEmailChangePasswordRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserByEmailChangePasswordRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UserByEmailChangePasswordRequest): UserByEmailChangePasswordRequest.AsObject;
+  static serializeBinaryToWriter(message: UserByEmailChangePasswordRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserByEmailChangePasswordRequest;
+  static deserializeBinaryFromReader(message: UserByEmailChangePasswordRequest, reader: jspb.BinaryReader): UserByEmailChangePasswordRequest;
+}
+
+export namespace UserByEmailChangePasswordRequest {
+  export type AsObject = {
+    currentpassword: string;
+    newpassword: string;
+  };
+}
+
+export class UserByEmailSignInRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserByEmailSignInRequest.AsObject);
+  getEmail(): string;
+  setEmail(value: string): UserByEmailSignInRequest;
+
+  getPassword(): string;
+  setPassword(value: string): UserByEmailSignInRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserByEmailSignInRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UserByEmailSignInRequest): UserByEmailSignInRequest.AsObject;
+  static serializeBinaryToWriter(message: UserByEmailSignInRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserByEmailSignInRequest;
+  static deserializeBinaryFromReader(message: UserByEmailSignInRequest, reader: jspb.BinaryReader): UserByEmailSignInRequest;
+}
+
+export namespace UserByEmailSignInRequest {
+  export type AsObject = {
+    email: string;
+    password: string;
+  };
+}
+
+export class UserSignInResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserSignInResponse.AsObject);
+  getToken(): string;
+  setToken(value: string): UserSignInResponse;
+
+  getSn(): string;
+  setSn(value: string): UserSignInResponse;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserSignInResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: UserSignInResponse): UserSignInResponse.AsObject;
+  static serializeBinaryToWriter(message: UserSignInResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserSignInResponse;
+  static deserializeBinaryFromReader(message: UserSignInResponse, reader: jspb.BinaryReader): UserSignInResponse;
+}
+
+export namespace UserSignInResponse {
+  export type AsObject = {
+    token: string;
+    sn: string;
+  };
+}
+
+export class UserByEmailRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserByEmailRequest.AsObject);
+  getEmail(): string;
+  setEmail(value: string): UserByEmailRequest;
+
+  getHome(): string;
+  setHome(value: string): UserByEmailRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserByEmailRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UserByEmailRequest): UserByEmailRequest.AsObject;
+  static serializeBinaryToWriter(message: UserByEmailRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserByEmailRequest;
+  static deserializeBinaryFromReader(message: UserByEmailRequest, reader: jspb.BinaryReader): UserByEmailRequest;
+}
+
+export namespace UserByEmailRequest {
+  export type AsObject = {
+    email: string;
+    home: string;
+  };
+}
+
+export class UserByEmailTokenRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserByEmailTokenRequest.AsObject);
+  getToken(): string;
+  setToken(value: string): UserByEmailTokenRequest;
+
+  getHome(): string;
+  setHome(value: string): UserByEmailTokenRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserByEmailTokenRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UserByEmailTokenRequest): UserByEmailTokenRequest.AsObject;
+  static serializeBinaryToWriter(message: UserByEmailTokenRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserByEmailTokenRequest;
+  static deserializeBinaryFromReader(message: UserByEmailTokenRequest, reader: jspb.BinaryReader): UserByEmailTokenRequest;
+}
+
+export namespace UserByEmailTokenRequest {
+  export type AsObject = {
+    token: string;
+    home: string;
+  };
+}
+
+export class UserByEmailResetPasswordRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: UserByEmailResetPasswordRequest.AsObject);
+  getToken(): string;
+  setToken(value: string): UserByEmailResetPasswordRequest;
+
+  getHome(): string;
+  setHome(value: string): UserByEmailResetPasswordRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): UserByEmailResetPasswordRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: UserByEmailResetPasswordRequest): UserByEmailResetPasswordRequest.AsObject;
+  static serializeBinaryToWriter(message: UserByEmailResetPasswordRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): UserByEmailResetPasswordRequest;
+  static deserializeBinaryFromReader(message: UserByEmailResetPasswordRequest, reader: jspb.BinaryReader): UserByEmailResetPasswordRequest;
+}
+
+export namespace UserByEmailResetPasswordRequest {
+  export type AsObject = {
+    token: string;
+    home: string;
+  };
+}
+
+export class CommentIndexResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: CommentIndexResponse.AsObject);
+  getItemsList(): Array<CommentIndexResponse.Item>;
+  setItemsList(value: Array<CommentIndexResponse.Item>): CommentIndexResponse;
+  clearItemsList(): CommentIndexResponse;
+  addItems(value?: CommentIndexResponse.Item, index?: number): CommentIndexResponse.Item;
+
+  getPagination(): Pagination | undefined;
+  setPagination(value?: Pagination): CommentIndexResponse;
+  hasPagination(): boolean;
+  clearPagination(): CommentIndexResponse;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): CommentIndexResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: CommentIndexResponse): CommentIndexResponse.AsObject;
+  static serializeBinaryToWriter(message: CommentIndexResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): CommentIndexResponse;
+  static deserializeBinaryFromReader(message: CommentIndexResponse, reader: jspb.BinaryReader): CommentIndexResponse;
+}
+
+export namespace CommentIndexResponse {
+  export type AsObject = {
+    itemsList: Array<CommentIndexResponse.Item.AsObject>;
+    pagination?: Pagination.AsObject;
+  };
+
+  export class Item extends jspb.Message {
+    constructor();
+    constructor(opt_data?: Item.AsObject);
+    getId(): number;
+    setId(value: number): Item;
+
+    getAuthor(): Author | undefined;
+    setAuthor(value?: Author): Item;
+    hasAuthor(): boolean;
+    clearAuthor(): Item;
+
+    getContent(): Content | undefined;
+    setContent(value?: Content): Item;
+    hasContent(): boolean;
+    clearContent(): Item;
+
+    getUpdatedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+    setUpdatedAt(value?: google_protobuf_timestamp_pb.Timestamp): Item;
+    hasUpdatedAt(): boolean;
+    clearUpdatedAt(): Item;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): Item.AsObject;
+    static toObject(includeInstance: boolean, msg: Item): Item.AsObject;
+    static serializeBinaryToWriter(message: Item, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): Item;
+    static deserializeBinaryFromReader(message: Item, reader: jspb.BinaryReader): Item;
+  }
+
+  export namespace Item {
+    export type AsObject = {
+      id: number;
+      author?: Author.AsObject;
+      content?: Content.AsObject;
+      updatedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    };
+  }
+
+}
+
+export class LocaleSetRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: LocaleSetRequest.AsObject);
+  getLang(): string;
+  setLang(value: string): LocaleSetRequest;
+
+  getCode(): string;
+  setCode(value: string): LocaleSetRequest;
+
+  getMessage(): string;
+  setMessage(value: string): LocaleSetRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): LocaleSetRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: LocaleSetRequest): LocaleSetRequest.AsObject;
+  static serializeBinaryToWriter(message: LocaleSetRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): LocaleSetRequest;
+  static deserializeBinaryFromReader(message: LocaleSetRequest, reader: jspb.BinaryReader): LocaleSetRequest;
+}
+
+export namespace LocaleSetRequest {
+  export type AsObject = {
+    lang: string;
+    code: string;
+    message: string;
+  };
+}
+
+export class LocaleIndexResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: LocaleIndexResponse.AsObject);
+  getItemsList(): Array<LocaleIndexResponse.Item>;
+  setItemsList(value: Array<LocaleIndexResponse.Item>): LocaleIndexResponse;
+  clearItemsList(): LocaleIndexResponse;
+  addItems(value?: LocaleIndexResponse.Item, index?: number): LocaleIndexResponse.Item;
+
+  getPagination(): Pagination | undefined;
+  setPagination(value?: Pagination): LocaleIndexResponse;
+  hasPagination(): boolean;
+  clearPagination(): LocaleIndexResponse;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): LocaleIndexResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: LocaleIndexResponse): LocaleIndexResponse.AsObject;
+  static serializeBinaryToWriter(message: LocaleIndexResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): LocaleIndexResponse;
+  static deserializeBinaryFromReader(message: LocaleIndexResponse, reader: jspb.BinaryReader): LocaleIndexResponse;
+}
+
+export namespace LocaleIndexResponse {
+  export type AsObject = {
+    itemsList: Array<LocaleIndexResponse.Item.AsObject>;
+    pagination?: Pagination.AsObject;
+  };
+
+  export class Item extends jspb.Message {
+    constructor();
+    constructor(opt_data?: Item.AsObject);
+    getId(): number;
+    setId(value: number): Item;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): Item.AsObject;
+    static toObject(includeInstance: boolean, msg: Item): Item.AsObject;
+    static serializeBinaryToWriter(message: Item, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): Item;
+    static deserializeBinaryFromReader(message: Item, reader: jspb.BinaryReader): Item;
+  }
+
+  export namespace Item {
+    export type AsObject = {
+      id: number;
+    };
+  }
+
+}
+
+export class LocaleByLangRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: LocaleByLangRequest.AsObject);
+  getLang(): string;
+  setLang(value: string): LocaleByLangRequest;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): LocaleByLangRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: LocaleByLangRequest): LocaleByLangRequest.AsObject;
+  static serializeBinaryToWriter(message: LocaleByLangRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): LocaleByLangRequest;
+  static deserializeBinaryFromReader(message: LocaleByLangRequest, reader: jspb.BinaryReader): LocaleByLangRequest;
+}
+
+export namespace LocaleByLangRequest {
+  export type AsObject = {
+    lang: string;
+  };
+}
+
+export class LocaleByLangResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: LocaleByLangResponse.AsObject);
+  getItemsList(): Array<LocaleIndexResponse.Item>;
+  setItemsList(value: Array<LocaleIndexResponse.Item>): LocaleByLangResponse;
+  clearItemsList(): LocaleByLangResponse;
+  addItems(value?: LocaleIndexResponse.Item, index?: number): LocaleIndexResponse.Item;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): LocaleByLangResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: LocaleByLangResponse): LocaleByLangResponse.AsObject;
+  static serializeBinaryToWriter(message: LocaleByLangResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): LocaleByLangResponse;
+  static deserializeBinaryFromReader(message: LocaleByLangResponse, reader: jspb.BinaryReader): LocaleByLangResponse;
+}
+
+export namespace LocaleByLangResponse {
+  export type AsObject = {
+    itemsList: Array<LocaleIndexResponse.Item.AsObject>;
   };
 }
 
@@ -179,11 +1029,3 @@ export namespace SiteHeartbeatResponse {
   };
 }
 
-export enum UserType {
-  EMAIL = 0,
-  SMS = 1,
-  GOOGLE_OAUTH2 = 11,
-  WECHAT_OAUTH2 = 12,
-  WECHAT_MINI_PROGRAM = 13,
-  FACEBOOK_OAUTH2 = 14,
-}

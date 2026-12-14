@@ -21,7 +21,7 @@ import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty
 import * as rbac_pb from './rbac_pb'; // proto import: "rbac.proto"
 
 
-export class EnforcerClient {
+export class EnforcerServiceClient {
   client_: grpcWeb.AbstractClientBase;
   hostname_: string;
   credentials_: null | { [index: string]: string; };
@@ -41,7 +41,7 @@ export class EnforcerClient {
   }
 
   methodDescriptorGetAllSubjects = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetAllSubjects',
+    '/palm.rbac.v1.EnforcerService/GetAllSubjects',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
     rbac_pb.SubjectsResponse,
@@ -69,7 +69,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetAllSubjects',
+          '/palm.rbac.v1.EnforcerService/GetAllSubjects',
         request,
         metadata || {},
         this.methodDescriptorGetAllSubjects,
@@ -77,14 +77,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetAllSubjects',
+      '/palm.rbac.v1.EnforcerService/GetAllSubjects',
     request,
     metadata || {},
     this.methodDescriptorGetAllSubjects);
   }
 
   methodDescriptorGetAllObjects = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetAllObjects',
+    '/palm.rbac.v1.EnforcerService/GetAllObjects',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
     rbac_pb.ObjectsResponse,
@@ -112,7 +112,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetAllObjects',
+          '/palm.rbac.v1.EnforcerService/GetAllObjects',
         request,
         metadata || {},
         this.methodDescriptorGetAllObjects,
@@ -120,14 +120,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetAllObjects',
+      '/palm.rbac.v1.EnforcerService/GetAllObjects',
     request,
     metadata || {},
     this.methodDescriptorGetAllObjects);
   }
 
   methodDescriptorGetAllActions = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetAllActions',
+    '/palm.rbac.v1.EnforcerService/GetAllActions',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
     rbac_pb.ActionsResponse,
@@ -155,7 +155,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetAllActions',
+          '/palm.rbac.v1.EnforcerService/GetAllActions',
         request,
         metadata || {},
         this.methodDescriptorGetAllActions,
@@ -163,14 +163,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetAllActions',
+      '/palm.rbac.v1.EnforcerService/GetAllActions',
     request,
     metadata || {},
     this.methodDescriptorGetAllActions);
   }
 
   methodDescriptorGetAllRoles = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetAllRoles',
+    '/palm.rbac.v1.EnforcerService/GetAllRoles',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
     rbac_pb.RolesResponse,
@@ -198,7 +198,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetAllRoles',
+          '/palm.rbac.v1.EnforcerService/GetAllRoles',
         request,
         metadata || {},
         this.methodDescriptorGetAllRoles,
@@ -206,14 +206,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetAllRoles',
+      '/palm.rbac.v1.EnforcerService/GetAllRoles',
     request,
     metadata || {},
     this.methodDescriptorGetAllRoles);
   }
 
   methodDescriptorGetRolesForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetRolesForUser',
+    '/palm.rbac.v1.EnforcerService/GetRolesForUser',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Subject.User,
     rbac_pb.RolesResponse,
@@ -241,7 +241,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetRolesForUser',
+          '/palm.rbac.v1.EnforcerService/GetRolesForUser',
         request,
         metadata || {},
         this.methodDescriptorGetRolesForUser,
@@ -249,14 +249,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetRolesForUser',
+      '/palm.rbac.v1.EnforcerService/GetRolesForUser',
     request,
     metadata || {},
     this.methodDescriptorGetRolesForUser);
   }
 
   methodDescriptorGetImplicitRolesForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetImplicitRolesForUser',
+    '/palm.rbac.v1.EnforcerService/GetImplicitRolesForUser',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Subject.User,
     rbac_pb.RolesResponse,
@@ -284,7 +284,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetImplicitRolesForUser',
+          '/palm.rbac.v1.EnforcerService/GetImplicitRolesForUser',
         request,
         metadata || {},
         this.methodDescriptorGetImplicitRolesForUser,
@@ -292,14 +292,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetImplicitRolesForUser',
+      '/palm.rbac.v1.EnforcerService/GetImplicitRolesForUser',
     request,
     metadata || {},
     this.methodDescriptorGetImplicitRolesForUser);
   }
 
   methodDescriptorGetUsersForRole = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetUsersForRole',
+    '/palm.rbac.v1.EnforcerService/GetUsersForRole',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Subject.Role,
     rbac_pb.UsersResponse,
@@ -327,7 +327,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetUsersForRole',
+          '/palm.rbac.v1.EnforcerService/GetUsersForRole',
         request,
         metadata || {},
         this.methodDescriptorGetUsersForRole,
@@ -335,14 +335,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetUsersForRole',
+      '/palm.rbac.v1.EnforcerService/GetUsersForRole',
     request,
     metadata || {},
     this.methodDescriptorGetUsersForRole);
   }
 
   methodDescriptorGetImplicitUsersForRole = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetImplicitUsersForRole',
+    '/palm.rbac.v1.EnforcerService/GetImplicitUsersForRole',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Subject.Role,
     rbac_pb.UsersResponse,
@@ -370,7 +370,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetImplicitUsersForRole',
+          '/palm.rbac.v1.EnforcerService/GetImplicitUsersForRole',
         request,
         metadata || {},
         this.methodDescriptorGetImplicitUsersForRole,
@@ -378,14 +378,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetImplicitUsersForRole',
+      '/palm.rbac.v1.EnforcerService/GetImplicitUsersForRole',
     request,
     metadata || {},
     this.methodDescriptorGetImplicitUsersForRole);
   }
 
   methodDescriptorHasRoleForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/HasRoleForUser',
+    '/palm.rbac.v1.EnforcerService/HasRoleForUser',
     grpcWeb.MethodType.UNARY,
     rbac_pb.UserRoleRequest,
     google_protobuf_empty_pb.Empty,
@@ -413,7 +413,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/HasRoleForUser',
+          '/palm.rbac.v1.EnforcerService/HasRoleForUser',
         request,
         metadata || {},
         this.methodDescriptorHasRoleForUser,
@@ -421,14 +421,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/HasRoleForUser',
+      '/palm.rbac.v1.EnforcerService/HasRoleForUser',
     request,
     metadata || {},
     this.methodDescriptorHasRoleForUser);
   }
 
   methodDescriptorAddRoleForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/AddRoleForUser',
+    '/palm.rbac.v1.EnforcerService/AddRoleForUser',
     grpcWeb.MethodType.UNARY,
     rbac_pb.UserRoleRequest,
     google_protobuf_empty_pb.Empty,
@@ -456,7 +456,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/AddRoleForUser',
+          '/palm.rbac.v1.EnforcerService/AddRoleForUser',
         request,
         metadata || {},
         this.methodDescriptorAddRoleForUser,
@@ -464,14 +464,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/AddRoleForUser',
+      '/palm.rbac.v1.EnforcerService/AddRoleForUser',
     request,
     metadata || {},
     this.methodDescriptorAddRoleForUser);
   }
 
   methodDescriptorDeleteRoleForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/DeleteRoleForUser',
+    '/palm.rbac.v1.EnforcerService/DeleteRoleForUser',
     grpcWeb.MethodType.UNARY,
     rbac_pb.UserRoleRequest,
     google_protobuf_empty_pb.Empty,
@@ -499,7 +499,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/DeleteRoleForUser',
+          '/palm.rbac.v1.EnforcerService/DeleteRoleForUser',
         request,
         metadata || {},
         this.methodDescriptorDeleteRoleForUser,
@@ -507,14 +507,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/DeleteRoleForUser',
+      '/palm.rbac.v1.EnforcerService/DeleteRoleForUser',
     request,
     metadata || {},
     this.methodDescriptorDeleteRoleForUser);
   }
 
   methodDescriptorDeleteUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/DeleteUser',
+    '/palm.rbac.v1.EnforcerService/DeleteUser',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Subject.User,
     google_protobuf_empty_pb.Empty,
@@ -542,7 +542,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/DeleteUser',
+          '/palm.rbac.v1.EnforcerService/DeleteUser',
         request,
         metadata || {},
         this.methodDescriptorDeleteUser,
@@ -550,14 +550,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/DeleteUser',
+      '/palm.rbac.v1.EnforcerService/DeleteUser',
     request,
     metadata || {},
     this.methodDescriptorDeleteUser);
   }
 
   methodDescriptorDeleteRole = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/DeleteRole',
+    '/palm.rbac.v1.EnforcerService/DeleteRole',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Subject.Role,
     google_protobuf_empty_pb.Empty,
@@ -585,7 +585,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/DeleteRole',
+          '/palm.rbac.v1.EnforcerService/DeleteRole',
         request,
         metadata || {},
         this.methodDescriptorDeleteRole,
@@ -593,14 +593,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/DeleteRole',
+      '/palm.rbac.v1.EnforcerService/DeleteRole',
     request,
     metadata || {},
     this.methodDescriptorDeleteRole);
   }
 
   methodDescriptorGetPermissions = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetPermissions',
+    '/palm.rbac.v1.EnforcerService/GetPermissions',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Subject,
     rbac_pb.PermissionsResponse,
@@ -628,7 +628,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetPermissions',
+          '/palm.rbac.v1.EnforcerService/GetPermissions',
         request,
         metadata || {},
         this.methodDescriptorGetPermissions,
@@ -636,14 +636,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetPermissions',
+      '/palm.rbac.v1.EnforcerService/GetPermissions',
     request,
     metadata || {},
     this.methodDescriptorGetPermissions);
   }
 
   methodDescriptorGetImplicitPermissions = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/GetImplicitPermissions',
+    '/palm.rbac.v1.EnforcerService/GetImplicitPermissions',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Subject,
     rbac_pb.PermissionsResponse,
@@ -671,7 +671,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/GetImplicitPermissions',
+          '/palm.rbac.v1.EnforcerService/GetImplicitPermissions',
         request,
         metadata || {},
         this.methodDescriptorGetImplicitPermissions,
@@ -679,14 +679,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/GetImplicitPermissions',
+      '/palm.rbac.v1.EnforcerService/GetImplicitPermissions',
     request,
     metadata || {},
     this.methodDescriptorGetImplicitPermissions);
   }
 
   methodDescriptorDeletePermission = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/DeletePermission',
+    '/palm.rbac.v1.EnforcerService/DeletePermission',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Permission,
     google_protobuf_empty_pb.Empty,
@@ -714,7 +714,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/DeletePermission',
+          '/palm.rbac.v1.EnforcerService/DeletePermission',
         request,
         metadata || {},
         this.methodDescriptorDeletePermission,
@@ -722,14 +722,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/DeletePermission',
+      '/palm.rbac.v1.EnforcerService/DeletePermission',
     request,
     metadata || {},
     this.methodDescriptorDeletePermission);
   }
 
   methodDescriptorAddPermission = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/AddPermission',
+    '/palm.rbac.v1.EnforcerService/AddPermission',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Permission,
     google_protobuf_empty_pb.Empty,
@@ -757,7 +757,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/AddPermission',
+          '/palm.rbac.v1.EnforcerService/AddPermission',
         request,
         metadata || {},
         this.methodDescriptorAddPermission,
@@ -765,14 +765,14 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/AddPermission',
+      '/palm.rbac.v1.EnforcerService/AddPermission',
     request,
     metadata || {},
     this.methodDescriptorAddPermission);
   }
 
   methodDescriptorHasPermission = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.Enforcer/HasPermission',
+    '/palm.rbac.v1.EnforcerService/HasPermission',
     grpcWeb.MethodType.UNARY,
     rbac_pb.Permission,
     google_protobuf_empty_pb.Empty,
@@ -800,7 +800,7 @@ export class EnforcerClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.Enforcer/HasPermission',
+          '/palm.rbac.v1.EnforcerService/HasPermission',
         request,
         metadata || {},
         this.methodDescriptorHasPermission,
@@ -808,7 +808,7 @@ export class EnforcerClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.Enforcer/HasPermission',
+      '/palm.rbac.v1.EnforcerService/HasPermission',
     request,
     metadata || {},
     this.methodDescriptorHasPermission);

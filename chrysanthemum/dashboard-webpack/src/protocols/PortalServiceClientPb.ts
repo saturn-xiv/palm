@@ -21,7 +21,7 @@ import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty
 import * as portal_pb from './portal_pb'; // proto import: "portal.proto"
 
 
-export class SiteClient {
+export class UserServiceClient {
   client_: grpcWeb.AbstractClientBase;
   hostname_: string;
   credentials_: null | { [index: string]: string; };
@@ -40,8 +40,1485 @@ export class SiteClient {
     this.options_ = options;
   }
 
-  methodDescriptorheartbeat = new grpcWeb.MethodDescriptor(
-    '/palm.portal.v1.Site/heartbeat',
+  methodDescriptorSignOut = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserService/SignOut',
+    grpcWeb.MethodType.UNARY,
+    google_protobuf_empty_pb.Empty,
+    google_protobuf_empty_pb.Empty,
+    (request: google_protobuf_empty_pb.Empty) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  signOut(
+    request: google_protobuf_empty_pb.Empty,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  signOut(
+    request: google_protobuf_empty_pb.Empty,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  signOut(
+    request: google_protobuf_empty_pb.Empty,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserService/SignOut',
+        request,
+        metadata || {},
+        this.methodDescriptorSignOut,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserService/SignOut',
+    request,
+    metadata || {},
+    this.methodDescriptorSignOut);
+  }
+
+  methodDescriptorIndex = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserService/Index',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.Page,
+    portal_pb.UserIndexResponse,
+    (request: portal_pb.Page) => {
+      return request.serializeBinary();
+    },
+    portal_pb.UserIndexResponse.deserializeBinary
+  );
+
+  index(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null): Promise<portal_pb.UserIndexResponse>;
+
+  index(
+    request: portal_pb.Page,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: portal_pb.UserIndexResponse) => void): grpcWeb.ClientReadableStream<portal_pb.UserIndexResponse>;
+
+  index(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: portal_pb.UserIndexResponse) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserService/Index',
+        request,
+        metadata || {},
+        this.methodDescriptorIndex,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserService/Index',
+    request,
+    metadata || {},
+    this.methodDescriptorIndex);
+  }
+
+  methodDescriptorLock = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserService/Lock',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  lock(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  lock(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  lock(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserService/Lock',
+        request,
+        metadata || {},
+        this.methodDescriptorLock,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserService/Lock',
+    request,
+    metadata || {},
+    this.methodDescriptorLock);
+  }
+
+  methodDescriptorUnlock = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserService/Unlock',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  unlock(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  unlock(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  unlock(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserService/Unlock',
+        request,
+        metadata || {},
+        this.methodDescriptorUnlock,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserService/Unlock',
+    request,
+    metadata || {},
+    this.methodDescriptorUnlock);
+  }
+
+  methodDescriptorDisable = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserService/Disable',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  disable(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  disable(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  disable(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserService/Disable',
+        request,
+        metadata || {},
+        this.methodDescriptorDisable,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserService/Disable',
+    request,
+    metadata || {},
+    this.methodDescriptorDisable);
+  }
+
+  methodDescriptorEnable = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserService/Enable',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  enable(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  enable(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  enable(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserService/Enable',
+        request,
+        metadata || {},
+        this.methodDescriptorEnable,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserService/Enable',
+    request,
+    metadata || {},
+    this.methodDescriptorEnable);
+  }
+
+  methodDescriptorSetProfile = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserService/SetProfile',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserSetProfileRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserSetProfileRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  setProfile(
+    request: portal_pb.UserSetProfileRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  setProfile(
+    request: portal_pb.UserSetProfileRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  setProfile(
+    request: portal_pb.UserSetProfileRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserService/SetProfile',
+        request,
+        metadata || {},
+        this.methodDescriptorSetProfile,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserService/SetProfile',
+    request,
+    metadata || {},
+    this.methodDescriptorSetProfile);
+  }
+
+  methodDescriptorLogs = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserService/Logs',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.Page,
+    portal_pb.UserLogsResponse,
+    (request: portal_pb.Page) => {
+      return request.serializeBinary();
+    },
+    portal_pb.UserLogsResponse.deserializeBinary
+  );
+
+  logs(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null): Promise<portal_pb.UserLogsResponse>;
+
+  logs(
+    request: portal_pb.Page,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: portal_pb.UserLogsResponse) => void): grpcWeb.ClientReadableStream<portal_pb.UserLogsResponse>;
+
+  logs(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: portal_pb.UserLogsResponse) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserService/Logs',
+        request,
+        metadata || {},
+        this.methodDescriptorLogs,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserService/Logs',
+    request,
+    metadata || {},
+    this.methodDescriptorLogs);
+  }
+
+}
+
+export class UserBySmsServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class UserByGoogleOauth2ServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class UserByWechatOauth2ServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class UserByWechatMiniProgramServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class UserByEmailServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+  methodDescriptorSignIn = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/SignIn',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailSignInRequest,
+    portal_pb.UserSignInResponse,
+    (request: portal_pb.UserByEmailSignInRequest) => {
+      return request.serializeBinary();
+    },
+    portal_pb.UserSignInResponse.deserializeBinary
+  );
+
+  signIn(
+    request: portal_pb.UserByEmailSignInRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<portal_pb.UserSignInResponse>;
+
+  signIn(
+    request: portal_pb.UserByEmailSignInRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: portal_pb.UserSignInResponse) => void): grpcWeb.ClientReadableStream<portal_pb.UserSignInResponse>;
+
+  signIn(
+    request: portal_pb.UserByEmailSignInRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: portal_pb.UserSignInResponse) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/SignIn',
+        request,
+        metadata || {},
+        this.methodDescriptorSignIn,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/SignIn',
+    request,
+    metadata || {},
+    this.methodDescriptorSignIn);
+  }
+
+  methodDescriptorSignUp = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/SignUp',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailSignUpRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailSignUpRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  signUp(
+    request: portal_pb.UserByEmailSignUpRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  signUp(
+    request: portal_pb.UserByEmailSignUpRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  signUp(
+    request: portal_pb.UserByEmailSignUpRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/SignUp',
+        request,
+        metadata || {},
+        this.methodDescriptorSignUp,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/SignUp',
+    request,
+    metadata || {},
+    this.methodDescriptorSignUp);
+  }
+
+  methodDescriptorConfirmByEmail = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/ConfirmByEmail',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  confirmByEmail(
+    request: portal_pb.UserByEmailRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  confirmByEmail(
+    request: portal_pb.UserByEmailRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  confirmByEmail(
+    request: portal_pb.UserByEmailRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/ConfirmByEmail',
+        request,
+        metadata || {},
+        this.methodDescriptorConfirmByEmail,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/ConfirmByEmail',
+    request,
+    metadata || {},
+    this.methodDescriptorConfirmByEmail);
+  }
+
+  methodDescriptorUnlockByEMail = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/UnlockByEMail',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  unlockByEMail(
+    request: portal_pb.UserByEmailRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  unlockByEMail(
+    request: portal_pb.UserByEmailRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  unlockByEMail(
+    request: portal_pb.UserByEmailRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/UnlockByEMail',
+        request,
+        metadata || {},
+        this.methodDescriptorUnlockByEMail,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/UnlockByEMail',
+    request,
+    metadata || {},
+    this.methodDescriptorUnlockByEMail);
+  }
+
+  methodDescriptorConfirmByToken = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/ConfirmByToken',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailTokenRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailTokenRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  confirmByToken(
+    request: portal_pb.UserByEmailTokenRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  confirmByToken(
+    request: portal_pb.UserByEmailTokenRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  confirmByToken(
+    request: portal_pb.UserByEmailTokenRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/ConfirmByToken',
+        request,
+        metadata || {},
+        this.methodDescriptorConfirmByToken,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/ConfirmByToken',
+    request,
+    metadata || {},
+    this.methodDescriptorConfirmByToken);
+  }
+
+  methodDescriptorUnlockByToken = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/UnlockByToken',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailTokenRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailTokenRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  unlockByToken(
+    request: portal_pb.UserByEmailTokenRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  unlockByToken(
+    request: portal_pb.UserByEmailTokenRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  unlockByToken(
+    request: portal_pb.UserByEmailTokenRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/UnlockByToken',
+        request,
+        metadata || {},
+        this.methodDescriptorUnlockByToken,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/UnlockByToken',
+    request,
+    metadata || {},
+    this.methodDescriptorUnlockByToken);
+  }
+
+  methodDescriptorForgotPassword = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/ForgotPassword',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  forgotPassword(
+    request: portal_pb.UserByEmailRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  forgotPassword(
+    request: portal_pb.UserByEmailRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  forgotPassword(
+    request: portal_pb.UserByEmailRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/ForgotPassword',
+        request,
+        metadata || {},
+        this.methodDescriptorForgotPassword,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/ForgotPassword',
+    request,
+    metadata || {},
+    this.methodDescriptorForgotPassword);
+  }
+
+  methodDescriptorResetPassword = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/ResetPassword',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailResetPasswordRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailResetPasswordRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  resetPassword(
+    request: portal_pb.UserByEmailResetPasswordRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  resetPassword(
+    request: portal_pb.UserByEmailResetPasswordRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  resetPassword(
+    request: portal_pb.UserByEmailResetPasswordRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/ResetPassword',
+        request,
+        metadata || {},
+        this.methodDescriptorResetPassword,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/ResetPassword',
+    request,
+    metadata || {},
+    this.methodDescriptorResetPassword);
+  }
+
+  methodDescriptorChangePassword = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/ChangePassword',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailChangePasswordRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailChangePasswordRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  changePassword(
+    request: portal_pb.UserByEmailChangePasswordRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  changePassword(
+    request: portal_pb.UserByEmailChangePasswordRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  changePassword(
+    request: portal_pb.UserByEmailChangePasswordRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/ChangePassword',
+        request,
+        metadata || {},
+        this.methodDescriptorChangePassword,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/ChangePassword',
+    request,
+    metadata || {},
+    this.methodDescriptorChangePassword);
+  }
+
+  methodDescriptorSetPassword = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/SetPassword',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.UserByEmailSetPasswordRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.UserByEmailSetPasswordRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  setPassword(
+    request: portal_pb.UserByEmailSetPasswordRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  setPassword(
+    request: portal_pb.UserByEmailSetPasswordRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  setPassword(
+    request: portal_pb.UserByEmailSetPasswordRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/SetPassword',
+        request,
+        metadata || {},
+        this.methodDescriptorSetPassword,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/SetPassword',
+    request,
+    metadata || {},
+    this.methodDescriptorSetPassword);
+  }
+
+  methodDescriptorConfirm = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/Confirm',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  confirm(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  confirm(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  confirm(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/Confirm',
+        request,
+        metadata || {},
+        this.methodDescriptorConfirm,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/Confirm',
+    request,
+    metadata || {},
+    this.methodDescriptorConfirm);
+  }
+
+  methodDescriptorLock = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/Lock',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  lock(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  lock(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  lock(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/Lock',
+        request,
+        metadata || {},
+        this.methodDescriptorLock,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/Lock',
+    request,
+    metadata || {},
+    this.methodDescriptorLock);
+  }
+
+  methodDescriptorUnlock = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/Unlock',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  unlock(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  unlock(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  unlock(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/Unlock',
+        request,
+        metadata || {},
+        this.methodDescriptorUnlock,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/Unlock',
+    request,
+    metadata || {},
+    this.methodDescriptorUnlock);
+  }
+
+  methodDescriptorDisable = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/Disable',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  disable(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  disable(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  disable(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/Disable',
+        request,
+        metadata || {},
+        this.methodDescriptorDisable,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/Disable',
+    request,
+    metadata || {},
+    this.methodDescriptorDisable);
+  }
+
+  methodDescriptorEnable = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/Enable',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.IdRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.IdRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  enable(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  enable(
+    request: portal_pb.IdRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  enable(
+    request: portal_pb.IdRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/Enable',
+        request,
+        metadata || {},
+        this.methodDescriptorEnable,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/Enable',
+    request,
+    metadata || {},
+    this.methodDescriptorEnable);
+  }
+
+  methodDescriptorIndex = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.UserByEmailService/Index',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.Page,
+    portal_pb.UserByEmailIndexResponse,
+    (request: portal_pb.Page) => {
+      return request.serializeBinary();
+    },
+    portal_pb.UserByEmailIndexResponse.deserializeBinary
+  );
+
+  index(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null): Promise<portal_pb.UserByEmailIndexResponse>;
+
+  index(
+    request: portal_pb.Page,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: portal_pb.UserByEmailIndexResponse) => void): grpcWeb.ClientReadableStream<portal_pb.UserByEmailIndexResponse>;
+
+  index(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: portal_pb.UserByEmailIndexResponse) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.UserByEmailService/Index',
+        request,
+        metadata || {},
+        this.methodDescriptorIndex,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.UserByEmailService/Index',
+    request,
+    metadata || {},
+    this.methodDescriptorIndex);
+  }
+
+}
+
+export class AttachmentServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class TagServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class CategoryServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class ShortLinkServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class VoteServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+}
+
+export class CommentServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+  methodDescriptorIndex = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.CommentService/Index',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.Page,
+    portal_pb.CommentIndexResponse,
+    (request: portal_pb.Page) => {
+      return request.serializeBinary();
+    },
+    portal_pb.CommentIndexResponse.deserializeBinary
+  );
+
+  index(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null): Promise<portal_pb.CommentIndexResponse>;
+
+  index(
+    request: portal_pb.Page,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: portal_pb.CommentIndexResponse) => void): grpcWeb.ClientReadableStream<portal_pb.CommentIndexResponse>;
+
+  index(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: portal_pb.CommentIndexResponse) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.CommentService/Index',
+        request,
+        metadata || {},
+        this.methodDescriptorIndex,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.CommentService/Index',
+    request,
+    metadata || {},
+    this.methodDescriptorIndex);
+  }
+
+}
+
+export class LocaleServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+  methodDescriptorSet = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.LocaleService/Set',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.LocaleSetRequest,
+    google_protobuf_empty_pb.Empty,
+    (request: portal_pb.LocaleSetRequest) => {
+      return request.serializeBinary();
+    },
+    google_protobuf_empty_pb.Empty.deserializeBinary
+  );
+
+  set(
+    request: portal_pb.LocaleSetRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
+
+  set(
+    request: portal_pb.LocaleSetRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
+
+  set(
+    request: portal_pb.LocaleSetRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: google_protobuf_empty_pb.Empty) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.LocaleService/Set',
+        request,
+        metadata || {},
+        this.methodDescriptorSet,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.LocaleService/Set',
+    request,
+    metadata || {},
+    this.methodDescriptorSet);
+  }
+
+  methodDescriptorIndex = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.LocaleService/Index',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.Page,
+    portal_pb.LocaleIndexResponse,
+    (request: portal_pb.Page) => {
+      return request.serializeBinary();
+    },
+    portal_pb.LocaleIndexResponse.deserializeBinary
+  );
+
+  index(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null): Promise<portal_pb.LocaleIndexResponse>;
+
+  index(
+    request: portal_pb.Page,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: portal_pb.LocaleIndexResponse) => void): grpcWeb.ClientReadableStream<portal_pb.LocaleIndexResponse>;
+
+  index(
+    request: portal_pb.Page,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: portal_pb.LocaleIndexResponse) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.LocaleService/Index',
+        request,
+        metadata || {},
+        this.methodDescriptorIndex,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.LocaleService/Index',
+    request,
+    metadata || {},
+    this.methodDescriptorIndex);
+  }
+
+  methodDescriptorByLang = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.LocaleService/ByLang',
+    grpcWeb.MethodType.UNARY,
+    portal_pb.LocaleByLangRequest,
+    portal_pb.LocaleByLangResponse,
+    (request: portal_pb.LocaleByLangRequest) => {
+      return request.serializeBinary();
+    },
+    portal_pb.LocaleByLangResponse.deserializeBinary
+  );
+
+  byLang(
+    request: portal_pb.LocaleByLangRequest,
+    metadata?: grpcWeb.Metadata | null): Promise<portal_pb.LocaleByLangResponse>;
+
+  byLang(
+    request: portal_pb.LocaleByLangRequest,
+    metadata: grpcWeb.Metadata | null,
+    callback: (err: grpcWeb.RpcError,
+               response: portal_pb.LocaleByLangResponse) => void): grpcWeb.ClientReadableStream<portal_pb.LocaleByLangResponse>;
+
+  byLang(
+    request: portal_pb.LocaleByLangRequest,
+    metadata?: grpcWeb.Metadata | null,
+    callback?: (err: grpcWeb.RpcError,
+               response: portal_pb.LocaleByLangResponse) => void) {
+    if (callback !== undefined) {
+      return this.client_.rpcCall(
+        this.hostname_ +
+          '/palm.portal.v1.LocaleService/ByLang',
+        request,
+        metadata || {},
+        this.methodDescriptorByLang,
+        callback);
+    }
+    return this.client_.unaryCall(
+    this.hostname_ +
+      '/palm.portal.v1.LocaleService/ByLang',
+    request,
+    metadata || {},
+    this.methodDescriptorByLang);
+  }
+
+}
+
+export class SiteServiceClient {
+  client_: grpcWeb.AbstractClientBase;
+  hostname_: string;
+  credentials_: null | { [index: string]: string; };
+  options_: null | { [index: string]: any; };
+
+  constructor (hostname: string,
+               credentials?: null | { [index: string]: string; },
+               options?: null | { [index: string]: any; }) {
+    if (!options) options = {};
+    if (!credentials) credentials = {};
+    options['format'] = 'binary';
+
+    this.client_ = new grpcWeb.GrpcWebClientBase(options);
+    this.hostname_ = hostname.replace(/\/+$/, '');
+    this.credentials_ = credentials;
+    this.options_ = options;
+  }
+
+  methodDescriptorHeartbeat = new grpcWeb.MethodDescriptor(
+    '/palm.portal.v1.SiteService/Heartbeat',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
     portal_pb.SiteHeartbeatResponse,
@@ -69,18 +1546,18 @@ export class SiteClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.portal.v1.Site/heartbeat',
+          '/palm.portal.v1.SiteService/Heartbeat',
         request,
         metadata || {},
-        this.methodDescriptorheartbeat,
+        this.methodDescriptorHeartbeat,
         callback);
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.portal.v1.Site/heartbeat',
+      '/palm.portal.v1.SiteService/Heartbeat',
     request,
     metadata || {},
-    this.methodDescriptorheartbeat);
+    this.methodDescriptorHeartbeat);
   }
 
 }

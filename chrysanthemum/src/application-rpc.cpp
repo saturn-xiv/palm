@@ -23,6 +23,22 @@ void chrysanthemum::Application::rpc(const toml::table& config,
 
   const std::string address = std::format("0.0.0.0:{}", port);
   chrysanthemum::portal::SiteService portal_site_service;
+  chrysanthemum::portal::UserService portal_user_service;
+  chrysanthemum::portal::UserByEmailService portal_user_by_email_service;
+  chrysanthemum::portal::UserBySmsService portal_user_by_sms_service;
+  chrysanthemum::portal::UserByGoogleOauth2Service
+      portal_user_by_google_oauth2_service;
+  chrysanthemum::portal::UserByWechatOauth2Service
+      portal_user_by_wechat_oauth2_service;
+  chrysanthemum::portal::UserByWechatMiniProgramService
+      portal_user_by_wechat_mini_program_service;
+  chrysanthemum::portal::LocaleService portal_locale_service;
+  chrysanthemum::portal::AttachmentService portal_attachment_service;
+  chrysanthemum::portal::TagService portal_tag_service;
+  chrysanthemum::portal::CategoryService portal_category_service;
+  chrysanthemum::portal::ShortLinkService portal_short_link_service;
+  chrysanthemum::portal::VoteService portal_vote_service;
+  chrysanthemum::portal::CommentService portal_comment_service;
   chrysanthemum::hydrangea::StashService hydrangea_stash_service;
   chrysanthemum::hydrangea::JobService hydrangea_job_service;
 
@@ -32,6 +48,19 @@ void chrysanthemum::Application::rpc(const toml::table& config,
 
   builder.AddListeningPort(address, grpc::InsecureServerCredentials());
   builder.RegisterService(&portal_site_service);
+  builder.RegisterService(&portal_user_service);
+  builder.RegisterService(&portal_user_by_email_service);
+  builder.RegisterService(&portal_user_by_sms_service);
+  builder.RegisterService(&portal_user_by_google_oauth2_service);
+  builder.RegisterService(&portal_user_by_wechat_oauth2_service);
+  builder.RegisterService(&portal_user_by_wechat_mini_program_service);
+  builder.RegisterService(&portal_locale_service);
+  builder.RegisterService(&portal_attachment_service);
+  builder.RegisterService(&portal_tag_service);
+  builder.RegisterService(&portal_category_service);
+  builder.RegisterService(&portal_short_link_service);
+  builder.RegisterService(&portal_vote_service);
+  builder.RegisterService(&portal_comment_service);
   builder.RegisterService(&hydrangea_stash_service);
   builder.RegisterService(&hydrangea_job_service);
 

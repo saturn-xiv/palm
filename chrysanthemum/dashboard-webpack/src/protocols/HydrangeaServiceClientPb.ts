@@ -21,7 +21,7 @@ import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty
 import * as hydrangea_pb from './hydrangea_pb'; // proto import: "hydrangea.proto"
 
 
-export class StashClient {
+export class StashServiceClient {
   client_: grpcWeb.AbstractClientBase;
   hostname_: string;
   credentials_: null | { [index: string]: string; };
@@ -42,7 +42,7 @@ export class StashClient {
 
 }
 
-export class JobClient {
+export class JobServiceClient {
   client_: grpcWeb.AbstractClientBase;
   hostname_: string;
   credentials_: null | { [index: string]: string; };
@@ -61,8 +61,8 @@ export class JobClient {
     this.options_ = options;
   }
 
-  methodDescriptorpush = new grpcWeb.MethodDescriptor(
-    '/palm.hydrangea.v1.Job/push',
+  methodDescriptorPush = new grpcWeb.MethodDescriptor(
+    '/palm.hydrangea.v1.JobService/Push',
     grpcWeb.MethodType.UNARY,
     hydrangea_pb.JobPushRequest,
     google_protobuf_empty_pb.Empty,
@@ -90,18 +90,18 @@ export class JobClient {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.hydrangea.v1.Job/push',
+          '/palm.hydrangea.v1.JobService/Push',
         request,
         metadata || {},
-        this.methodDescriptorpush,
+        this.methodDescriptorPush,
         callback);
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.hydrangea.v1.Job/push',
+      '/palm.hydrangea.v1.JobService/Push',
     request,
     metadata || {},
-    this.methodDescriptorpush);
+    this.methodDescriptorPush);
   }
 
 }

@@ -77,13 +77,14 @@ class Webhook {
   std::map<std::string, Job> _jobs;
 };
 
-class StashService final : public palm::hydrangea::v1::Stash::Service {
+class StashService final : public palm::hydrangea::v1::StashService::Service {
  public:
  private:
 };
-class JobService final : public palm::hydrangea::v1::Job::Service {
+
+class JobService final : public palm::hydrangea::v1::JobService::Service {
  public:
-  grpc::Status push(grpc::ServerContext* context,
+  grpc::Status Push(grpc::ServerContext* context,
                     const palm::hydrangea::v1::JobPushRequest* request,
                     google::protobuf::Empty* reply) override;
 

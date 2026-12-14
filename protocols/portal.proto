@@ -11,7 +11,17 @@ import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
 
 // ----------------------------------------------------------------------------
-
+message Author {
+  string sn = 1;
+  string name = 2;
+}
+message Content {
+  enum Editor {
+    TEXTAREA = 0;
+  }
+  Editor editor = 1;
+  string body = 2;
+}
 message PasswordBox {
   string payload = 1;
   double salt = 2;
@@ -30,36 +40,224 @@ message Pagination {
   bool next = 5;
   bool previous = 6;
 }
+message IdRequest {
+  uint32 id = 1;
+}
 
 // ----------------------------------------------------------------------------
 
-message UserOauth2State {
-  enum Type {
-    GOOGLE = 0;
-    WECHAT = 1;
-    FACEBOOK = 2;
+service UserService {
+  rpc SignOut(google.protobuf.Empty) returns (google.protobuf.Empty) {}
+  rpc Index(Page) returns (UserIndexResponse) {}
+  rpc Lock(IdRequest) returns (google.protobuf.Empty) {}
+  rpc Unlock(IdRequest) returns (google.protobuf.Empty) {}
+  rpc Disable(IdRequest) returns (google.protobuf.Empty) {}
+  rpc Enable(IdRequest) returns (google.protobuf.Empty) {}
+  rpc SetProfile(UserSetProfileRequest) returns (google.protobuf.Empty) {}
+  rpc Logs(Page) returns (UserLogsResponse) {}
+}
+message UserLogsResponse {
+  message Item {
+    enum Level{
+      DEBUG = 0;
+      INFO = 1;
+      WARN = 2;
+      ERROR = 3;
+      FAIL = 4;
+    }
+    uint32 id = 1;
+    string plugin = 2;
+    string ip = 3;
+    string message = 4;
+    google.protobuf.Timestamp created_at = 9;
   }
-  Type type = 1;
-  optional string user = 2;
+  repeated Item items = 1;
+  Pagination pagination = 9;
+}
+message UserIndexResponse {
+  message Item {
+    enum Type {
+      EMAIL = 0;
+      SMS = 1;
+      GOOGLE_OAUTH2 = 11;      
+      WECHAT_OAUTH2 = 12;
+      WECHAT_MINI_PROGRAM = 13;
+      FACEBOOK_OAUTH2 = 14;
+    }
+    message TokenPayload {
+      Type type = 1;
+    }
+    message Oauth2State {
+      enum Type {
+        GOOGLE = 0;
+        WECHAT = 1;
+        FACEBOOK = 2;
+      }
+      Type type = 1;
+      optional string sn = 2;
+    }
+
+    uint32 id = 1;
+    string sn = 2;
+    string name = 3;
+    optional string avatar = 4;
+    string lang = 5;
+    string timezone = 6;
+    uint32 sign_in_count = 11;
+    optional string current_sign_in_ip =12;
+    optional google.protobuf.Timestamp current_sign_in_at = 13;
+    optional string last_sign_in_ip =14;
+    optional google.protobuf.Timestamp last_sign_in_at = 15;
+    optional google.protobuf.Timestamp locked_at = 97;
+    optional google.protobuf.Timestamp deleted_at = 98;
+    google.protobuf.Timestamp updated_at = 99;
+  }
+  repeated Item items = 1;
+  Pagination pagination = 9;
+}
+message UserSetProfileRequest {
+  uint32 id = 1;
+  string name = 2;
+  string avatar = 3;
+  string lang = 98;
+  string timezone = 99;
+}
+// ----------------------------------------------------------------------------
+service UserBySmsService {}
+// ----------------------------------------------------------------------------
+service UserByGoogleOauth2Service {}
+// ----------------------------------------------------------------------------
+service UserByWechatOauth2Service {}
+// ----------------------------------------------------------------------------
+service UserByWechatMiniProgramService {}
+// ----------------------------------------------------------------------------
+service UserByEmailService {
+  rpc SignIn(UserByEmailSignInRequest) returns (UserSignInResponse) {}
+  rpc SignUp(UserByEmailSignUpRequest) returns (google.protobuf.Empty) {}
+  rpc ConfirmByEmail(UserByEmailRequest) returns (google.protobuf.Empty) {}
+  rpc UnlockByEMail(UserByEmailRequest) returns (google.protobuf.Empty) {}
+  rpc ConfirmByToken(UserByEmailTokenRequest) returns (google.protobuf.Empty) {}
+  rpc UnlockByToken(UserByEmailTokenRequest) returns (google.protobuf.Empty) {}
+  rpc ForgotPassword(UserByEmailRequest) returns (google.protobuf.Empty) {}
+  rpc ResetPassword(UserByEmailResetPasswordRequest) returns (google.protobuf.Empty) {}
+  rpc ChangePassword(UserByEmailChangePasswordRequest) returns (google.protobuf.Empty) {}  
+  rpc SetPassword(UserByEmailSetPasswordRequest) returns (google.protobuf.Empty) {}
+  rpc Confirm(IdRequest) returns (google.protobuf.Empty) {}
+  rpc Lock(IdRequest) returns (google.protobuf.Empty) {}
+  rpc Unlock(IdRequest) returns (google.protobuf.Empty) {}
+  rpc Disable(IdRequest) returns (google.protobuf.Empty) {}
+  rpc Enable(IdRequest) returns (google.protobuf.Empty) {}
+  rpc Index(Page) returns (UserByEmailIndexResponse) {}
+}
+message UserByEmailSetPasswordRequest{
+  uint32 id = 1;
+  string password = 2;
+}
+message UserByEmailIndexResponse {
+  message Item{
+    uint32 id = 1;
+    string sn = 2;
+    string email = 3;
+    string name = 4;
+    string avatar = 5;
+    UserIndexResponse.Item item = 10;
+    optional google.protobuf.Timestamp confirmed_at = 11;
+    optional google.protobuf.Timestamp locked_at = 12;
+    optional google.protobuf.Timestamp deleted_at = 13;
+    google.protobuf.Timestamp updated_at = 19;
+  }
+  repeated Item items = 1;
+  Pagination pagination = 9;  
+}
+message UserByEmailSignUpRequest {
+  string email = 1;
+  string name = 2;
+  string password = 3;
+  string lang = 11;
+  string timezone = 12;
+  string home = 13;
 }
 
-enum UserType {
-  EMAIL = 0;
-  SMS = 1;
-  GOOGLE_OAUTH2 = 11;      
-  WECHAT_OAUTH2 = 12;
-  WECHAT_MINI_PROGRAM = 13;
-  FACEBOOK_OAUTH2 = 14;
+message UserByEmailChangePasswordRequest {
+  string currentPassword = 1;
+  string newPassword = 2;
+}
+message UserByEmailSignInRequest {
+  string email = 1;
+  string password = 2;
 }
 
-message UserTokenPayload {
-  UserType type = 1;
+message  UserSignInResponse {
+ string token = 1;
+ string sn = 2; 
 }
 
+message UserByEmailRequest {
+  string email = 1;
+  string home = 2;
+}
+
+message UserByEmailTokenRequest {
+  string token = 1;
+  string home = 2;
+}
+
+message UserByEmailResetPasswordRequest {
+  string token = 1;
+  string home = 2;
+}
+// ----------------------------------------------------------------------------
+service AttachmentService {}
+// ----------------------------------------------------------------------------
+service TagService {}
+// ----------------------------------------------------------------------------
+service CategoryService {}
+// ----------------------------------------------------------------------------
+service ShortLinkService {}
+// ----------------------------------------------------------------------------
+service VoteService {}
+// ----------------------------------------------------------------------------
+service CommentService {
+  rpc Index(Page) returns (CommentIndexResponse) {}
+}
+message CommentIndexResponse {
+  message Item {
+    uint32 id = 1;
+    Author author = 2;    
+    Content content = 3;
+    google.protobuf.Timestamp updated_at = 9;    
+  }
+  repeated Item items = 1;
+  Pagination pagination = 9;  
+}
+// ----------------------------------------------------------------------------
+service LocaleService {
+  rpc Set(LocaleSetRequest) returns (google.protobuf.Empty) {}
+  rpc Index(Page) returns (LocaleIndexResponse) {}
+  rpc ByLang(LocaleByLangRequest) returns (LocaleByLangResponse) {}
+}
+message LocaleSetRequest {
+  string lang = 1;
+  string code = 2;
+  string message = 3;
+}
+message LocaleIndexResponse {
+  message Item {
+    uint32 id = 1;
+  }
+  repeated Item items = 1;
+  Pagination pagination = 9;
+}
+message LocaleByLangRequest {
+  string lang = 1;
+}
+message LocaleByLangResponse {
+  repeated LocaleIndexResponse.Item items = 1;
+}
 // ----------------------------------------------------------------------------
 
-service Site {
-  rpc heartbeat(google.protobuf.Empty) returns (SiteHeartbeatResponse) {}
+service SiteService {
+  rpc Heartbeat(google.protobuf.Empty) returns (SiteHeartbeatResponse) {}
 }
 
 message SiteHeartbeatResponse {
