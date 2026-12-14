@@ -267,3 +267,96 @@ message SiteHeartbeatResponse {
 }
 
 // ----------------------------------------------------------------------------
+message TexLiveTask {
+  enum Class {
+    ARTICLE = 0;
+    REPORT = 1;
+    BOOK = 2;
+    LETTER = 3;
+    BEAMER = 4;
+  }
+
+  string entry = 1;
+  Class class = 2;
+  map<string, bytes> files = 3;
+  string output = 4;
+}
+// ----------------------------------------------------------------------------
+message SmsTask {  
+  string from = 1;
+  repeated string to = 2;
+  string body = 3;
+  optional string status_callback = 8;
+}
+// ----------------------------------------------------------------------------
+message EmailTask {
+  enum Html {
+    NONE = 0;
+    FOUNDATION = 1;
+  }
+  message Address {
+    optional string name = 1;
+    string email = 2;
+  }
+  message Body {
+    optional Html html = 1;
+    string content = 2;
+  }
+  message Attachment {
+    optional string inline_id = 1;
+    string name = 2;
+    string content_type = 3;
+    bytes content = 9;
+  }
+
+  repeated Address to = 1;
+  optional Address reply_to = 2;
+  repeated Address cc = 3;
+  repeated Address bcc = 4;
+  string subject = 11;
+  Body body = 12;
+  repeated Attachment attachments = 19;
+}
+// ----------------------------------------------------------------------------
+message CupsTask {
+  enum JobSheet {
+    STANDARD = 0;
+    UNCLASSIFIED = 1;
+    CLASSIFIED = 2;
+    CONFIDENTIAL = 3;
+    SECRET = 4;
+    TOP_SECRET = 5;
+  }
+  enum Media {
+    A4 = 0;
+    A3 = 2;
+    LETTER = 3;
+  }
+  enum Orientation {
+    LABDSCAPE_COUNTER_CLOCKWISE90 = 0;
+    LABDSCAPE_CLOCKWISE90 = 1;
+    REVERSE_PORTRAIT = 2;
+  }
+  enum Quality {
+    DRAFT = 0;
+    NORMAL = 1;
+    BEST = 2;
+  }
+  enum Sides {
+    ONE = 0;
+    TWO_LONG = 1;
+    TWO_SHORT = 2;
+  }
+
+  string name = 1;
+  bytes document = 2;
+  uint32 number_up = 8;
+  uint32 copies = 9;
+  JobSheet job_sheet = 11;
+  Media media = 12;
+  Orientation orientation = 13;
+  Quality quality = 14;
+  Sides sides = 15;
+}
+
+// ----------------------------------------------------------------------------

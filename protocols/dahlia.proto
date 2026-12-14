@@ -1,13 +1,13 @@
 syntax = "proto3";
-package palm.rbac.v1;
+package palm.dahlia.v1;
 
-import "google/protobuf/empty.proto";
-
-option csharp_namespace = "Palm.Plugins.Rbac.Grpc";
+option csharp_namespace = "Palm.Plugins.Dahlia.Grpc";
 option go_package = "./;v2";
 option java_multiple_files = true;
-option java_outer_classname = "RbacProto";
-option java_package = "com.github.saturn_xiv.palm.plugins.rbac.v1";
+option java_outer_classname = "DahliaProto";
+option java_package = "com.github.saturn_xiv.palm.plugins.dahlia.v1";
+
+import "google/protobuf/empty.proto";
 
 message Object {
   string type = 1;

@@ -17,13 +17,13 @@ TEST_CASE("gRPC", "[serial]") {
 
   {
     const std::string code = "hi";
-    auto role = palm::rbac::role(&arena, code);
+    auto role = palm::dahlia::role(&arena, code);
     auto buf = palm::to_string(role);
     REQUIRE(buf.has_value());
     std::println("role({}): {}", code, buf.value());
     {
       auto tmp =
-          google::protobuf::Arena::Create<palm::rbac::v1::Subject>(&arena);
+          google::protobuf::Arena::Create<palm::dahlia::v1::Subject>(&arena);
       REQUIRE(palm::from_string(tmp, buf.value()));
       REQUIRE(tmp->has_role());
       REQUIRE(tmp->role().code() == code);
@@ -31,13 +31,13 @@ TEST_CASE("gRPC", "[serial]") {
   }
   {
     const uint64_t id = 123;
-    auto role = palm::rbac::role(&arena, id);
+    auto role = palm::dahlia::role(&arena, id);
     auto buf = palm::to_string(role);
     REQUIRE(buf.has_value());
     std::println("role({}): {}", id, buf.value());
     {
       auto tmp =
-          google::protobuf::Arena::Create<palm::rbac::v1::Subject>(&arena);
+          google::protobuf::Arena::Create<palm::dahlia::v1::Subject>(&arena);
       REQUIRE(palm::from_string(tmp, buf.value()));
       REQUIRE(tmp->has_role());
       REQUIRE(tmp->role().id() == id);
@@ -45,13 +45,13 @@ TEST_CASE("gRPC", "[serial]") {
   }
   {
     const std::string code = "hi";
-    auto object = palm::rbac::object<palm::testing::Hi>(&arena, code);
+    auto object = palm::dahlia::object<palm::testing::Hi>(&arena, code);
     auto buf = palm::to_string(object);
     REQUIRE(buf.has_value());
     std::println("object({}): {}", code, buf.value());
     {
       auto tmp =
-          google::protobuf::Arena::Create<palm::rbac::v1::Object>(&arena);
+          google::protobuf::Arena::Create<palm::dahlia::v1::Object>(&arena);
       REQUIRE(palm::from_string(tmp, buf.value()));
       REQUIRE(tmp->has_code());
       REQUIRE(!tmp->has_id());
@@ -60,13 +60,13 @@ TEST_CASE("gRPC", "[serial]") {
   }
   {
     const uint64_t id = 123;
-    auto object = palm::rbac::object<palm::testing::Hi>(&arena, id);
+    auto object = palm::dahlia::object<palm::testing::Hi>(&arena, id);
     auto buf = palm::to_string(object);
     REQUIRE(buf.has_value());
     std::println("object({}): {}", id, buf.value());
     {
       auto tmp =
-          google::protobuf::Arena::Create<palm::rbac::v1::Object>(&arena);
+          google::protobuf::Arena::Create<palm::dahlia::v1::Object>(&arena);
       REQUIRE(palm::from_string(tmp, buf.value()));
       REQUIRE(tmp->has_id());
       REQUIRE(!tmp->has_code());
@@ -74,13 +74,13 @@ TEST_CASE("gRPC", "[serial]") {
     }
   }
   {
-    auto object = palm::rbac::object<palm::testing::Hi>(&arena);
+    auto object = palm::dahlia::object<palm::testing::Hi>(&arena);
     auto buf = palm::to_string(object);
     REQUIRE(buf.has_value());
     std::println("object(): {}", buf.value());
     {
       auto tmp =
-          google::protobuf::Arena::Create<palm::rbac::v1::Object>(&arena);
+          google::protobuf::Arena::Create<palm::dahlia::v1::Object>(&arena);
       REQUIRE(palm::from_string(tmp, buf.value()));
       REQUIRE(tmp->has_all());
       REQUIRE(!tmp->has_id());

@@ -1029,3 +1029,343 @@ export namespace SiteHeartbeatResponse {
   };
 }
 
+export class TexLiveTask extends jspb.Message {
+  constructor();
+  constructor(opt_data?: TexLiveTask.AsObject);
+  getEntry(): string;
+  setEntry(value: string): TexLiveTask;
+
+  getClass(): TexLiveTask.Class;
+  setClass(value: TexLiveTask.Class): TexLiveTask;
+
+  getFilesMap(): jspb.Map<string, Uint8Array | string>;
+  clearFilesMap(): TexLiveTask;
+
+  getOutput(): string;
+  setOutput(value: string): TexLiveTask;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TexLiveTask.AsObject;
+  static toObject(includeInstance: boolean, msg: TexLiveTask): TexLiveTask.AsObject;
+  static serializeBinaryToWriter(message: TexLiveTask, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TexLiveTask;
+  static deserializeBinaryFromReader(message: TexLiveTask, reader: jspb.BinaryReader): TexLiveTask;
+}
+
+export namespace TexLiveTask {
+  export type AsObject = {
+    entry: string;
+    pb_class: TexLiveTask.Class;
+    filesMap: Array<[string, Uint8Array | string]>;
+    output: string;
+  };
+
+  export enum Class {
+    ARTICLE = 0,
+    REPORT = 1,
+    BOOK = 2,
+    LETTER = 3,
+    BEAMER = 4,
+  }
+}
+
+export class SmsTask extends jspb.Message {
+  constructor();
+  constructor(opt_data?: SmsTask.AsObject);
+  getFrom(): string;
+  setFrom(value: string): SmsTask;
+
+  getToList(): Array<string>;
+  setToList(value: Array<string>): SmsTask;
+  clearToList(): SmsTask;
+  addTo(value: string, index?: number): SmsTask;
+
+  getBody(): string;
+  setBody(value: string): SmsTask;
+
+  getStatusCallback(): string;
+  setStatusCallback(value: string): SmsTask;
+  hasStatusCallback(): boolean;
+  clearStatusCallback(): SmsTask;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): SmsTask.AsObject;
+  static toObject(includeInstance: boolean, msg: SmsTask): SmsTask.AsObject;
+  static serializeBinaryToWriter(message: SmsTask, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): SmsTask;
+  static deserializeBinaryFromReader(message: SmsTask, reader: jspb.BinaryReader): SmsTask;
+}
+
+export namespace SmsTask {
+  export type AsObject = {
+    from: string;
+    toList: Array<string>;
+    body: string;
+    statusCallback?: string;
+  };
+
+  export enum StatusCallbackCase {
+    _STATUS_CALLBACK_NOT_SET = 0,
+    STATUS_CALLBACK = 8,
+  }
+}
+
+export class EmailTask extends jspb.Message {
+  constructor();
+  constructor(opt_data?: EmailTask.AsObject);
+  getToList(): Array<EmailTask.Address>;
+  setToList(value: Array<EmailTask.Address>): EmailTask;
+  clearToList(): EmailTask;
+  addTo(value?: EmailTask.Address, index?: number): EmailTask.Address;
+
+  getReplyTo(): EmailTask.Address | undefined;
+  setReplyTo(value?: EmailTask.Address): EmailTask;
+  hasReplyTo(): boolean;
+  clearReplyTo(): EmailTask;
+
+  getCcList(): Array<EmailTask.Address>;
+  setCcList(value: Array<EmailTask.Address>): EmailTask;
+  clearCcList(): EmailTask;
+  addCc(value?: EmailTask.Address, index?: number): EmailTask.Address;
+
+  getBccList(): Array<EmailTask.Address>;
+  setBccList(value: Array<EmailTask.Address>): EmailTask;
+  clearBccList(): EmailTask;
+  addBcc(value?: EmailTask.Address, index?: number): EmailTask.Address;
+
+  getSubject(): string;
+  setSubject(value: string): EmailTask;
+
+  getBody(): EmailTask.Body | undefined;
+  setBody(value?: EmailTask.Body): EmailTask;
+  hasBody(): boolean;
+  clearBody(): EmailTask;
+
+  getAttachmentsList(): Array<EmailTask.Attachment>;
+  setAttachmentsList(value: Array<EmailTask.Attachment>): EmailTask;
+  clearAttachmentsList(): EmailTask;
+  addAttachments(value?: EmailTask.Attachment, index?: number): EmailTask.Attachment;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): EmailTask.AsObject;
+  static toObject(includeInstance: boolean, msg: EmailTask): EmailTask.AsObject;
+  static serializeBinaryToWriter(message: EmailTask, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): EmailTask;
+  static deserializeBinaryFromReader(message: EmailTask, reader: jspb.BinaryReader): EmailTask;
+}
+
+export namespace EmailTask {
+  export type AsObject = {
+    toList: Array<EmailTask.Address.AsObject>;
+    replyTo?: EmailTask.Address.AsObject;
+    ccList: Array<EmailTask.Address.AsObject>;
+    bccList: Array<EmailTask.Address.AsObject>;
+    subject: string;
+    body?: EmailTask.Body.AsObject;
+    attachmentsList: Array<EmailTask.Attachment.AsObject>;
+  };
+
+  export class Address extends jspb.Message {
+    constructor();
+    constructor(opt_data?: Address.AsObject);
+    getName(): string;
+    setName(value: string): Address;
+    hasName(): boolean;
+    clearName(): Address;
+
+    getEmail(): string;
+    setEmail(value: string): Address;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): Address.AsObject;
+    static toObject(includeInstance: boolean, msg: Address): Address.AsObject;
+    static serializeBinaryToWriter(message: Address, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): Address;
+    static deserializeBinaryFromReader(message: Address, reader: jspb.BinaryReader): Address;
+  }
+
+  export namespace Address {
+    export type AsObject = {
+      name?: string;
+      email: string;
+    };
+
+    export enum NameCase {
+      _NAME_NOT_SET = 0,
+      NAME = 1,
+    }
+  }
+
+
+  export class Body extends jspb.Message {
+    constructor();
+    constructor(opt_data?: Body.AsObject);
+    getHtml(): EmailTask.Html;
+    setHtml(value: EmailTask.Html): Body;
+    hasHtml(): boolean;
+    clearHtml(): Body;
+
+    getContent(): string;
+    setContent(value: string): Body;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): Body.AsObject;
+    static toObject(includeInstance: boolean, msg: Body): Body.AsObject;
+    static serializeBinaryToWriter(message: Body, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): Body;
+    static deserializeBinaryFromReader(message: Body, reader: jspb.BinaryReader): Body;
+  }
+
+  export namespace Body {
+    export type AsObject = {
+      html?: EmailTask.Html;
+      content: string;
+    };
+
+    export enum HtmlCase {
+      _HTML_NOT_SET = 0,
+      HTML = 1,
+    }
+  }
+
+
+  export class Attachment extends jspb.Message {
+    constructor();
+    constructor(opt_data?: Attachment.AsObject);
+    getInlineId(): string;
+    setInlineId(value: string): Attachment;
+    hasInlineId(): boolean;
+    clearInlineId(): Attachment;
+
+    getName(): string;
+    setName(value: string): Attachment;
+
+    getContentType(): string;
+    setContentType(value: string): Attachment;
+
+    getContent(): Uint8Array | string;
+    getContent_asU8(): Uint8Array;
+    getContent_asB64(): string;
+    setContent(value: Uint8Array | string): Attachment;
+
+    serializeBinary(): Uint8Array;
+    toObject(includeInstance?: boolean): Attachment.AsObject;
+    static toObject(includeInstance: boolean, msg: Attachment): Attachment.AsObject;
+    static serializeBinaryToWriter(message: Attachment, writer: jspb.BinaryWriter): void;
+    static deserializeBinary(bytes: Uint8Array): Attachment;
+    static deserializeBinaryFromReader(message: Attachment, reader: jspb.BinaryReader): Attachment;
+  }
+
+  export namespace Attachment {
+    export type AsObject = {
+      inlineId?: string;
+      name: string;
+      contentType: string;
+      content: Uint8Array | string;
+    };
+
+    export enum InlineIdCase {
+      _INLINE_ID_NOT_SET = 0,
+      INLINE_ID = 1,
+    }
+  }
+
+
+  export enum Html {
+    NONE = 0,
+    FOUNDATION = 1,
+  }
+
+  export enum ReplyToCase {
+    _REPLY_TO_NOT_SET = 0,
+    REPLY_TO = 2,
+  }
+}
+
+export class CupsTask extends jspb.Message {
+  constructor();
+  constructor(opt_data?: CupsTask.AsObject);
+  getName(): string;
+  setName(value: string): CupsTask;
+
+  getDocument(): Uint8Array | string;
+  getDocument_asU8(): Uint8Array;
+  getDocument_asB64(): string;
+  setDocument(value: Uint8Array | string): CupsTask;
+
+  getNumberUp(): number;
+  setNumberUp(value: number): CupsTask;
+
+  getCopies(): number;
+  setCopies(value: number): CupsTask;
+
+  getJobSheet(): CupsTask.JobSheet;
+  setJobSheet(value: CupsTask.JobSheet): CupsTask;
+
+  getMedia(): CupsTask.Media;
+  setMedia(value: CupsTask.Media): CupsTask;
+
+  getOrientation(): CupsTask.Orientation;
+  setOrientation(value: CupsTask.Orientation): CupsTask;
+
+  getQuality(): CupsTask.Quality;
+  setQuality(value: CupsTask.Quality): CupsTask;
+
+  getSides(): CupsTask.Sides;
+  setSides(value: CupsTask.Sides): CupsTask;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): CupsTask.AsObject;
+  static toObject(includeInstance: boolean, msg: CupsTask): CupsTask.AsObject;
+  static serializeBinaryToWriter(message: CupsTask, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): CupsTask;
+  static deserializeBinaryFromReader(message: CupsTask, reader: jspb.BinaryReader): CupsTask;
+}
+
+export namespace CupsTask {
+  export type AsObject = {
+    name: string;
+    document: Uint8Array | string;
+    numberUp: number;
+    copies: number;
+    jobSheet: CupsTask.JobSheet;
+    media: CupsTask.Media;
+    orientation: CupsTask.Orientation;
+    quality: CupsTask.Quality;
+    sides: CupsTask.Sides;
+  };
+
+  export enum JobSheet {
+    STANDARD = 0,
+    UNCLASSIFIED = 1,
+    CLASSIFIED = 2,
+    CONFIDENTIAL = 3,
+    SECRET = 4,
+    TOP_SECRET = 5,
+  }
+
+  export enum Media {
+    A4 = 0,
+    A3 = 2,
+    LETTER = 3,
+  }
+
+  export enum Orientation {
+    LABDSCAPE_COUNTER_CLOCKWISE90 = 0,
+    LABDSCAPE_CLOCKWISE90 = 1,
+    REVERSE_PORTRAIT = 2,
+  }
+
+  export enum Quality {
+    DRAFT = 0,
+    NORMAL = 1,
+    BEST = 2,
+  }
+
+  export enum Sides {
+    ONE = 0,
+    TWO_LONG = 1,
+    TWO_SHORT = 2,
+  }
+}
+

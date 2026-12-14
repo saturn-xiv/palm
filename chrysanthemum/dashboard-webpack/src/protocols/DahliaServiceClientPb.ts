@@ -1,5 +1,5 @@
 /**
- * @fileoverview gRPC-Web generated client stub for palm.rbac.v1
+ * @fileoverview gRPC-Web generated client stub for palm.dahlia.v1
  * @enhanceable
  * @public
  */
@@ -8,7 +8,7 @@
 // versions:
 // 	protoc-gen-grpc-web v2.1.1
 // 	protoc              v6.33.4
-// source: rbac.proto
+// source: dahlia.proto
 
 
 /* eslint-disable */
@@ -18,7 +18,7 @@
 import * as grpcWeb from 'grpc-web';
 
 import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty_pb'; // proto import: "google/protobuf/empty.proto"
-import * as rbac_pb from './rbac_pb'; // proto import: "rbac.proto"
+import * as dahlia_pb from './dahlia_pb'; // proto import: "dahlia.proto"
 
 
 export class EnforcerServiceClient {
@@ -41,35 +41,35 @@ export class EnforcerServiceClient {
   }
 
   methodDescriptorGetAllSubjects = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetAllSubjects',
+    '/palm.dahlia.v1.EnforcerService/GetAllSubjects',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
-    rbac_pb.SubjectsResponse,
+    dahlia_pb.SubjectsResponse,
     (request: google_protobuf_empty_pb.Empty) => {
       return request.serializeBinary();
     },
-    rbac_pb.SubjectsResponse.deserializeBinary
+    dahlia_pb.SubjectsResponse.deserializeBinary
   );
 
   getAllSubjects(
     request: google_protobuf_empty_pb.Empty,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.SubjectsResponse>;
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.SubjectsResponse>;
 
   getAllSubjects(
     request: google_protobuf_empty_pb.Empty,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.SubjectsResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.SubjectsResponse>;
+               response: dahlia_pb.SubjectsResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.SubjectsResponse>;
 
   getAllSubjects(
     request: google_protobuf_empty_pb.Empty,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.SubjectsResponse) => void) {
+               response: dahlia_pb.SubjectsResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetAllSubjects',
+          '/palm.dahlia.v1.EnforcerService/GetAllSubjects',
         request,
         metadata || {},
         this.methodDescriptorGetAllSubjects,
@@ -77,42 +77,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetAllSubjects',
+      '/palm.dahlia.v1.EnforcerService/GetAllSubjects',
     request,
     metadata || {},
     this.methodDescriptorGetAllSubjects);
   }
 
   methodDescriptorGetAllObjects = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetAllObjects',
+    '/palm.dahlia.v1.EnforcerService/GetAllObjects',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
-    rbac_pb.ObjectsResponse,
+    dahlia_pb.ObjectsResponse,
     (request: google_protobuf_empty_pb.Empty) => {
       return request.serializeBinary();
     },
-    rbac_pb.ObjectsResponse.deserializeBinary
+    dahlia_pb.ObjectsResponse.deserializeBinary
   );
 
   getAllObjects(
     request: google_protobuf_empty_pb.Empty,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.ObjectsResponse>;
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.ObjectsResponse>;
 
   getAllObjects(
     request: google_protobuf_empty_pb.Empty,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.ObjectsResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.ObjectsResponse>;
+               response: dahlia_pb.ObjectsResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.ObjectsResponse>;
 
   getAllObjects(
     request: google_protobuf_empty_pb.Empty,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.ObjectsResponse) => void) {
+               response: dahlia_pb.ObjectsResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetAllObjects',
+          '/palm.dahlia.v1.EnforcerService/GetAllObjects',
         request,
         metadata || {},
         this.methodDescriptorGetAllObjects,
@@ -120,42 +120,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetAllObjects',
+      '/palm.dahlia.v1.EnforcerService/GetAllObjects',
     request,
     metadata || {},
     this.methodDescriptorGetAllObjects);
   }
 
   methodDescriptorGetAllActions = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetAllActions',
+    '/palm.dahlia.v1.EnforcerService/GetAllActions',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
-    rbac_pb.ActionsResponse,
+    dahlia_pb.ActionsResponse,
     (request: google_protobuf_empty_pb.Empty) => {
       return request.serializeBinary();
     },
-    rbac_pb.ActionsResponse.deserializeBinary
+    dahlia_pb.ActionsResponse.deserializeBinary
   );
 
   getAllActions(
     request: google_protobuf_empty_pb.Empty,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.ActionsResponse>;
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.ActionsResponse>;
 
   getAllActions(
     request: google_protobuf_empty_pb.Empty,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.ActionsResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.ActionsResponse>;
+               response: dahlia_pb.ActionsResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.ActionsResponse>;
 
   getAllActions(
     request: google_protobuf_empty_pb.Empty,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.ActionsResponse) => void) {
+               response: dahlia_pb.ActionsResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetAllActions',
+          '/palm.dahlia.v1.EnforcerService/GetAllActions',
         request,
         metadata || {},
         this.methodDescriptorGetAllActions,
@@ -163,42 +163,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetAllActions',
+      '/palm.dahlia.v1.EnforcerService/GetAllActions',
     request,
     metadata || {},
     this.methodDescriptorGetAllActions);
   }
 
   methodDescriptorGetAllRoles = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetAllRoles',
+    '/palm.dahlia.v1.EnforcerService/GetAllRoles',
     grpcWeb.MethodType.UNARY,
     google_protobuf_empty_pb.Empty,
-    rbac_pb.RolesResponse,
+    dahlia_pb.RolesResponse,
     (request: google_protobuf_empty_pb.Empty) => {
       return request.serializeBinary();
     },
-    rbac_pb.RolesResponse.deserializeBinary
+    dahlia_pb.RolesResponse.deserializeBinary
   );
 
   getAllRoles(
     request: google_protobuf_empty_pb.Empty,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.RolesResponse>;
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.RolesResponse>;
 
   getAllRoles(
     request: google_protobuf_empty_pb.Empty,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.RolesResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.RolesResponse>;
+               response: dahlia_pb.RolesResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.RolesResponse>;
 
   getAllRoles(
     request: google_protobuf_empty_pb.Empty,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.RolesResponse) => void) {
+               response: dahlia_pb.RolesResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetAllRoles',
+          '/palm.dahlia.v1.EnforcerService/GetAllRoles',
         request,
         metadata || {},
         this.methodDescriptorGetAllRoles,
@@ -206,42 +206,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetAllRoles',
+      '/palm.dahlia.v1.EnforcerService/GetAllRoles',
     request,
     metadata || {},
     this.methodDescriptorGetAllRoles);
   }
 
   methodDescriptorGetRolesForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetRolesForUser',
+    '/palm.dahlia.v1.EnforcerService/GetRolesForUser',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Subject.User,
-    rbac_pb.RolesResponse,
-    (request: rbac_pb.Subject.User) => {
+    dahlia_pb.Subject.User,
+    dahlia_pb.RolesResponse,
+    (request: dahlia_pb.Subject.User) => {
       return request.serializeBinary();
     },
-    rbac_pb.RolesResponse.deserializeBinary
+    dahlia_pb.RolesResponse.deserializeBinary
   );
 
   getRolesForUser(
-    request: rbac_pb.Subject.User,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.RolesResponse>;
+    request: dahlia_pb.Subject.User,
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.RolesResponse>;
 
   getRolesForUser(
-    request: rbac_pb.Subject.User,
+    request: dahlia_pb.Subject.User,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.RolesResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.RolesResponse>;
+               response: dahlia_pb.RolesResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.RolesResponse>;
 
   getRolesForUser(
-    request: rbac_pb.Subject.User,
+    request: dahlia_pb.Subject.User,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.RolesResponse) => void) {
+               response: dahlia_pb.RolesResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetRolesForUser',
+          '/palm.dahlia.v1.EnforcerService/GetRolesForUser',
         request,
         metadata || {},
         this.methodDescriptorGetRolesForUser,
@@ -249,42 +249,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetRolesForUser',
+      '/palm.dahlia.v1.EnforcerService/GetRolesForUser',
     request,
     metadata || {},
     this.methodDescriptorGetRolesForUser);
   }
 
   methodDescriptorGetImplicitRolesForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetImplicitRolesForUser',
+    '/palm.dahlia.v1.EnforcerService/GetImplicitRolesForUser',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Subject.User,
-    rbac_pb.RolesResponse,
-    (request: rbac_pb.Subject.User) => {
+    dahlia_pb.Subject.User,
+    dahlia_pb.RolesResponse,
+    (request: dahlia_pb.Subject.User) => {
       return request.serializeBinary();
     },
-    rbac_pb.RolesResponse.deserializeBinary
+    dahlia_pb.RolesResponse.deserializeBinary
   );
 
   getImplicitRolesForUser(
-    request: rbac_pb.Subject.User,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.RolesResponse>;
+    request: dahlia_pb.Subject.User,
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.RolesResponse>;
 
   getImplicitRolesForUser(
-    request: rbac_pb.Subject.User,
+    request: dahlia_pb.Subject.User,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.RolesResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.RolesResponse>;
+               response: dahlia_pb.RolesResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.RolesResponse>;
 
   getImplicitRolesForUser(
-    request: rbac_pb.Subject.User,
+    request: dahlia_pb.Subject.User,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.RolesResponse) => void) {
+               response: dahlia_pb.RolesResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetImplicitRolesForUser',
+          '/palm.dahlia.v1.EnforcerService/GetImplicitRolesForUser',
         request,
         metadata || {},
         this.methodDescriptorGetImplicitRolesForUser,
@@ -292,42 +292,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetImplicitRolesForUser',
+      '/palm.dahlia.v1.EnforcerService/GetImplicitRolesForUser',
     request,
     metadata || {},
     this.methodDescriptorGetImplicitRolesForUser);
   }
 
   methodDescriptorGetUsersForRole = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetUsersForRole',
+    '/palm.dahlia.v1.EnforcerService/GetUsersForRole',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Subject.Role,
-    rbac_pb.UsersResponse,
-    (request: rbac_pb.Subject.Role) => {
+    dahlia_pb.Subject.Role,
+    dahlia_pb.UsersResponse,
+    (request: dahlia_pb.Subject.Role) => {
       return request.serializeBinary();
     },
-    rbac_pb.UsersResponse.deserializeBinary
+    dahlia_pb.UsersResponse.deserializeBinary
   );
 
   getUsersForRole(
-    request: rbac_pb.Subject.Role,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.UsersResponse>;
+    request: dahlia_pb.Subject.Role,
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.UsersResponse>;
 
   getUsersForRole(
-    request: rbac_pb.Subject.Role,
+    request: dahlia_pb.Subject.Role,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.UsersResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.UsersResponse>;
+               response: dahlia_pb.UsersResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.UsersResponse>;
 
   getUsersForRole(
-    request: rbac_pb.Subject.Role,
+    request: dahlia_pb.Subject.Role,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.UsersResponse) => void) {
+               response: dahlia_pb.UsersResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetUsersForRole',
+          '/palm.dahlia.v1.EnforcerService/GetUsersForRole',
         request,
         metadata || {},
         this.methodDescriptorGetUsersForRole,
@@ -335,42 +335,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetUsersForRole',
+      '/palm.dahlia.v1.EnforcerService/GetUsersForRole',
     request,
     metadata || {},
     this.methodDescriptorGetUsersForRole);
   }
 
   methodDescriptorGetImplicitUsersForRole = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetImplicitUsersForRole',
+    '/palm.dahlia.v1.EnforcerService/GetImplicitUsersForRole',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Subject.Role,
-    rbac_pb.UsersResponse,
-    (request: rbac_pb.Subject.Role) => {
+    dahlia_pb.Subject.Role,
+    dahlia_pb.UsersResponse,
+    (request: dahlia_pb.Subject.Role) => {
       return request.serializeBinary();
     },
-    rbac_pb.UsersResponse.deserializeBinary
+    dahlia_pb.UsersResponse.deserializeBinary
   );
 
   getImplicitUsersForRole(
-    request: rbac_pb.Subject.Role,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.UsersResponse>;
+    request: dahlia_pb.Subject.Role,
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.UsersResponse>;
 
   getImplicitUsersForRole(
-    request: rbac_pb.Subject.Role,
+    request: dahlia_pb.Subject.Role,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.UsersResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.UsersResponse>;
+               response: dahlia_pb.UsersResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.UsersResponse>;
 
   getImplicitUsersForRole(
-    request: rbac_pb.Subject.Role,
+    request: dahlia_pb.Subject.Role,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.UsersResponse) => void) {
+               response: dahlia_pb.UsersResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetImplicitUsersForRole',
+          '/palm.dahlia.v1.EnforcerService/GetImplicitUsersForRole',
         request,
         metadata || {},
         this.methodDescriptorGetImplicitUsersForRole,
@@ -378,42 +378,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetImplicitUsersForRole',
+      '/palm.dahlia.v1.EnforcerService/GetImplicitUsersForRole',
     request,
     metadata || {},
     this.methodDescriptorGetImplicitUsersForRole);
   }
 
   methodDescriptorHasRoleForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/HasRoleForUser',
+    '/palm.dahlia.v1.EnforcerService/HasRoleForUser',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.UserRoleRequest,
+    dahlia_pb.UserRoleRequest,
     google_protobuf_empty_pb.Empty,
-    (request: rbac_pb.UserRoleRequest) => {
+    (request: dahlia_pb.UserRoleRequest) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
   hasRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
   hasRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
   hasRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/HasRoleForUser',
+          '/palm.dahlia.v1.EnforcerService/HasRoleForUser',
         request,
         metadata || {},
         this.methodDescriptorHasRoleForUser,
@@ -421,42 +421,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/HasRoleForUser',
+      '/palm.dahlia.v1.EnforcerService/HasRoleForUser',
     request,
     metadata || {},
     this.methodDescriptorHasRoleForUser);
   }
 
   methodDescriptorAddRoleForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/AddRoleForUser',
+    '/palm.dahlia.v1.EnforcerService/AddRoleForUser',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.UserRoleRequest,
+    dahlia_pb.UserRoleRequest,
     google_protobuf_empty_pb.Empty,
-    (request: rbac_pb.UserRoleRequest) => {
+    (request: dahlia_pb.UserRoleRequest) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
   addRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
   addRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
   addRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/AddRoleForUser',
+          '/palm.dahlia.v1.EnforcerService/AddRoleForUser',
         request,
         metadata || {},
         this.methodDescriptorAddRoleForUser,
@@ -464,42 +464,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/AddRoleForUser',
+      '/palm.dahlia.v1.EnforcerService/AddRoleForUser',
     request,
     metadata || {},
     this.methodDescriptorAddRoleForUser);
   }
 
   methodDescriptorDeleteRoleForUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/DeleteRoleForUser',
+    '/palm.dahlia.v1.EnforcerService/DeleteRoleForUser',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.UserRoleRequest,
+    dahlia_pb.UserRoleRequest,
     google_protobuf_empty_pb.Empty,
-    (request: rbac_pb.UserRoleRequest) => {
+    (request: dahlia_pb.UserRoleRequest) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
   deleteRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
   deleteRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
   deleteRoleForUser(
-    request: rbac_pb.UserRoleRequest,
+    request: dahlia_pb.UserRoleRequest,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/DeleteRoleForUser',
+          '/palm.dahlia.v1.EnforcerService/DeleteRoleForUser',
         request,
         metadata || {},
         this.methodDescriptorDeleteRoleForUser,
@@ -507,42 +507,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/DeleteRoleForUser',
+      '/palm.dahlia.v1.EnforcerService/DeleteRoleForUser',
     request,
     metadata || {},
     this.methodDescriptorDeleteRoleForUser);
   }
 
   methodDescriptorDeleteUser = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/DeleteUser',
+    '/palm.dahlia.v1.EnforcerService/DeleteUser',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Subject.User,
+    dahlia_pb.Subject.User,
     google_protobuf_empty_pb.Empty,
-    (request: rbac_pb.Subject.User) => {
+    (request: dahlia_pb.Subject.User) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
   deleteUser(
-    request: rbac_pb.Subject.User,
+    request: dahlia_pb.Subject.User,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
   deleteUser(
-    request: rbac_pb.Subject.User,
+    request: dahlia_pb.Subject.User,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
   deleteUser(
-    request: rbac_pb.Subject.User,
+    request: dahlia_pb.Subject.User,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/DeleteUser',
+          '/palm.dahlia.v1.EnforcerService/DeleteUser',
         request,
         metadata || {},
         this.methodDescriptorDeleteUser,
@@ -550,42 +550,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/DeleteUser',
+      '/palm.dahlia.v1.EnforcerService/DeleteUser',
     request,
     metadata || {},
     this.methodDescriptorDeleteUser);
   }
 
   methodDescriptorDeleteRole = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/DeleteRole',
+    '/palm.dahlia.v1.EnforcerService/DeleteRole',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Subject.Role,
+    dahlia_pb.Subject.Role,
     google_protobuf_empty_pb.Empty,
-    (request: rbac_pb.Subject.Role) => {
+    (request: dahlia_pb.Subject.Role) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
   deleteRole(
-    request: rbac_pb.Subject.Role,
+    request: dahlia_pb.Subject.Role,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
   deleteRole(
-    request: rbac_pb.Subject.Role,
+    request: dahlia_pb.Subject.Role,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
   deleteRole(
-    request: rbac_pb.Subject.Role,
+    request: dahlia_pb.Subject.Role,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/DeleteRole',
+          '/palm.dahlia.v1.EnforcerService/DeleteRole',
         request,
         metadata || {},
         this.methodDescriptorDeleteRole,
@@ -593,42 +593,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/DeleteRole',
+      '/palm.dahlia.v1.EnforcerService/DeleteRole',
     request,
     metadata || {},
     this.methodDescriptorDeleteRole);
   }
 
   methodDescriptorGetPermissions = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetPermissions',
+    '/palm.dahlia.v1.EnforcerService/GetPermissions',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Subject,
-    rbac_pb.PermissionsResponse,
-    (request: rbac_pb.Subject) => {
+    dahlia_pb.Subject,
+    dahlia_pb.PermissionsResponse,
+    (request: dahlia_pb.Subject) => {
       return request.serializeBinary();
     },
-    rbac_pb.PermissionsResponse.deserializeBinary
+    dahlia_pb.PermissionsResponse.deserializeBinary
   );
 
   getPermissions(
-    request: rbac_pb.Subject,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.PermissionsResponse>;
+    request: dahlia_pb.Subject,
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.PermissionsResponse>;
 
   getPermissions(
-    request: rbac_pb.Subject,
+    request: dahlia_pb.Subject,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.PermissionsResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.PermissionsResponse>;
+               response: dahlia_pb.PermissionsResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.PermissionsResponse>;
 
   getPermissions(
-    request: rbac_pb.Subject,
+    request: dahlia_pb.Subject,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.PermissionsResponse) => void) {
+               response: dahlia_pb.PermissionsResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetPermissions',
+          '/palm.dahlia.v1.EnforcerService/GetPermissions',
         request,
         metadata || {},
         this.methodDescriptorGetPermissions,
@@ -636,42 +636,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetPermissions',
+      '/palm.dahlia.v1.EnforcerService/GetPermissions',
     request,
     metadata || {},
     this.methodDescriptorGetPermissions);
   }
 
   methodDescriptorGetImplicitPermissions = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/GetImplicitPermissions',
+    '/palm.dahlia.v1.EnforcerService/GetImplicitPermissions',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Subject,
-    rbac_pb.PermissionsResponse,
-    (request: rbac_pb.Subject) => {
+    dahlia_pb.Subject,
+    dahlia_pb.PermissionsResponse,
+    (request: dahlia_pb.Subject) => {
       return request.serializeBinary();
     },
-    rbac_pb.PermissionsResponse.deserializeBinary
+    dahlia_pb.PermissionsResponse.deserializeBinary
   );
 
   getImplicitPermissions(
-    request: rbac_pb.Subject,
-    metadata?: grpcWeb.Metadata | null): Promise<rbac_pb.PermissionsResponse>;
+    request: dahlia_pb.Subject,
+    metadata?: grpcWeb.Metadata | null): Promise<dahlia_pb.PermissionsResponse>;
 
   getImplicitPermissions(
-    request: rbac_pb.Subject,
+    request: dahlia_pb.Subject,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
-               response: rbac_pb.PermissionsResponse) => void): grpcWeb.ClientReadableStream<rbac_pb.PermissionsResponse>;
+               response: dahlia_pb.PermissionsResponse) => void): grpcWeb.ClientReadableStream<dahlia_pb.PermissionsResponse>;
 
   getImplicitPermissions(
-    request: rbac_pb.Subject,
+    request: dahlia_pb.Subject,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
-               response: rbac_pb.PermissionsResponse) => void) {
+               response: dahlia_pb.PermissionsResponse) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/GetImplicitPermissions',
+          '/palm.dahlia.v1.EnforcerService/GetImplicitPermissions',
         request,
         metadata || {},
         this.methodDescriptorGetImplicitPermissions,
@@ -679,42 +679,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/GetImplicitPermissions',
+      '/palm.dahlia.v1.EnforcerService/GetImplicitPermissions',
     request,
     metadata || {},
     this.methodDescriptorGetImplicitPermissions);
   }
 
   methodDescriptorDeletePermission = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/DeletePermission',
+    '/palm.dahlia.v1.EnforcerService/DeletePermission',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Permission,
+    dahlia_pb.Permission,
     google_protobuf_empty_pb.Empty,
-    (request: rbac_pb.Permission) => {
+    (request: dahlia_pb.Permission) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
   deletePermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
   deletePermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
   deletePermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/DeletePermission',
+          '/palm.dahlia.v1.EnforcerService/DeletePermission',
         request,
         metadata || {},
         this.methodDescriptorDeletePermission,
@@ -722,42 +722,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/DeletePermission',
+      '/palm.dahlia.v1.EnforcerService/DeletePermission',
     request,
     metadata || {},
     this.methodDescriptorDeletePermission);
   }
 
   methodDescriptorAddPermission = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/AddPermission',
+    '/palm.dahlia.v1.EnforcerService/AddPermission',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Permission,
+    dahlia_pb.Permission,
     google_protobuf_empty_pb.Empty,
-    (request: rbac_pb.Permission) => {
+    (request: dahlia_pb.Permission) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
   addPermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
   addPermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
   addPermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/AddPermission',
+          '/palm.dahlia.v1.EnforcerService/AddPermission',
         request,
         metadata || {},
         this.methodDescriptorAddPermission,
@@ -765,42 +765,42 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/AddPermission',
+      '/palm.dahlia.v1.EnforcerService/AddPermission',
     request,
     metadata || {},
     this.methodDescriptorAddPermission);
   }
 
   methodDescriptorHasPermission = new grpcWeb.MethodDescriptor(
-    '/palm.rbac.v1.EnforcerService/HasPermission',
+    '/palm.dahlia.v1.EnforcerService/HasPermission',
     grpcWeb.MethodType.UNARY,
-    rbac_pb.Permission,
+    dahlia_pb.Permission,
     google_protobuf_empty_pb.Empty,
-    (request: rbac_pb.Permission) => {
+    (request: dahlia_pb.Permission) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
   hasPermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
   hasPermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
   hasPermission(
-    request: rbac_pb.Permission,
+    request: dahlia_pb.Permission,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.rbac.v1.EnforcerService/HasPermission',
+          '/palm.dahlia.v1.EnforcerService/HasPermission',
         request,
         metadata || {},
         this.methodDescriptorHasPermission,
@@ -808,7 +808,7 @@ export class EnforcerServiceClient {
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.rbac.v1.EnforcerService/HasPermission',
+      '/palm.dahlia.v1.EnforcerService/HasPermission',
     request,
     metadata || {},
     this.methodDescriptorHasPermission);

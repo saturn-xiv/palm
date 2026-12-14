@@ -367,6 +367,58 @@ struct UserByEmailChangePasswordRequestDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 UserByEmailChangePasswordRequestDefaultTypeInternal _UserByEmailChangePasswordRequest_default_instance_;
+template <typename>
+PROTOBUF_CONSTEXPR TexLiveTask_FilesEntry_DoNotUse::TexLiveTask_FilesEntry_DoNotUse(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : TexLiveTask_FilesEntry_DoNotUse::MapEntry(TexLiveTask_FilesEntry_DoNotUse_class_data_.base()){}
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : TexLiveTask_FilesEntry_DoNotUse::MapEntry() {
+}
+#endif  // PROTOBUF_CUSTOM_VTABLE
+struct TexLiveTask_FilesEntry_DoNotUseDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR TexLiveTask_FilesEntry_DoNotUseDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~TexLiveTask_FilesEntry_DoNotUseDefaultTypeInternal() {}
+  union {
+    TexLiveTask_FilesEntry_DoNotUse _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TexLiveTask_FilesEntry_DoNotUseDefaultTypeInternal _TexLiveTask_FilesEntry_DoNotUse_default_instance_;
+
+inline constexpr SmsTask::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        to_{},
+        from_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        body_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        status_callback_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()) {}
+
+template <typename>
+PROTOBUF_CONSTEXPR SmsTask::SmsTask(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(SmsTask_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct SmsTaskDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR SmsTaskDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~SmsTaskDefaultTypeInternal() {}
+  union {
+    SmsTask _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 SmsTaskDefaultTypeInternal _SmsTask_default_instance_;
 
 inline constexpr PasswordBox::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -562,6 +614,137 @@ struct IdRequestDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 IdRequestDefaultTypeInternal _IdRequest_default_instance_;
 
+inline constexpr EmailTask_Body::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        content_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        html_{static_cast< ::palm::portal::v1::EmailTask_Html >(0)} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR EmailTask_Body::EmailTask_Body(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(EmailTask_Body_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct EmailTask_BodyDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR EmailTask_BodyDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~EmailTask_BodyDefaultTypeInternal() {}
+  union {
+    EmailTask_Body _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 EmailTask_BodyDefaultTypeInternal _EmailTask_Body_default_instance_;
+
+inline constexpr EmailTask_Attachment::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        inline_id_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        content_type_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        content_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()) {}
+
+template <typename>
+PROTOBUF_CONSTEXPR EmailTask_Attachment::EmailTask_Attachment(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(EmailTask_Attachment_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct EmailTask_AttachmentDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR EmailTask_AttachmentDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~EmailTask_AttachmentDefaultTypeInternal() {}
+  union {
+    EmailTask_Attachment _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 EmailTask_AttachmentDefaultTypeInternal _EmailTask_Attachment_default_instance_;
+
+inline constexpr EmailTask_Address::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        email_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()) {}
+
+template <typename>
+PROTOBUF_CONSTEXPR EmailTask_Address::EmailTask_Address(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(EmailTask_Address_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct EmailTask_AddressDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR EmailTask_AddressDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~EmailTask_AddressDefaultTypeInternal() {}
+  union {
+    EmailTask_Address _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 EmailTask_AddressDefaultTypeInternal _EmailTask_Address_default_instance_;
+
+inline constexpr CupsTask::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        name_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        document_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        number_up_{0u},
+        copies_{0u},
+        job_sheet_{static_cast< ::palm::portal::v1::CupsTask_JobSheet >(0)},
+        media_{static_cast< ::palm::portal::v1::CupsTask_Media >(0)},
+        orientation_{static_cast< ::palm::portal::v1::CupsTask_Orientation >(0)},
+        quality_{static_cast< ::palm::portal::v1::CupsTask_Quality >(0)},
+        sides_{static_cast< ::palm::portal::v1::CupsTask_Sides >(0)} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR CupsTask::CupsTask(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(CupsTask_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct CupsTaskDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR CupsTaskDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~CupsTaskDefaultTypeInternal() {}
+  union {
+    CupsTask _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 CupsTaskDefaultTypeInternal _CupsTask_default_instance_;
+
 inline constexpr Content::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -707,6 +890,38 @@ struct UserIndexResponse_ItemDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 UserIndexResponse_ItemDefaultTypeInternal _UserIndexResponse_Item_default_instance_;
 
+inline constexpr TexLiveTask::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        entry_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        output_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        class__{static_cast< ::palm::portal::v1::TexLiveTask_Class >(0)},
+        files_{} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR TexLiveTask::TexLiveTask(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(TexLiveTask_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct TexLiveTaskDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR TexLiveTaskDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~TexLiveTaskDefaultTypeInternal() {}
+  union {
+    TexLiveTask _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TexLiveTaskDefaultTypeInternal _TexLiveTask_default_instance_;
+
 inline constexpr SiteHeartbeatResponse::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
@@ -788,6 +1003,39 @@ struct LocaleByLangResponseDefaultTypeInternal {
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 LocaleByLangResponseDefaultTypeInternal _LocaleByLangResponse_default_instance_;
+
+inline constexpr EmailTask::Impl_::Impl_(
+    ::_pbi::ConstantInitialized) noexcept
+      : _cached_size_{0},
+        to_{},
+        cc_{},
+        bcc_{},
+        subject_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        reply_to_{nullptr},
+        body_{nullptr},
+        attachments_{} {}
+
+template <typename>
+PROTOBUF_CONSTEXPR EmailTask::EmailTask(::_pbi::ConstantInitialized)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(EmailTask_class_data_.base()),
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(),
+#endif  // PROTOBUF_CUSTOM_VTABLE
+      _impl_(::_pbi::ConstantInitialized()) {
+}
+struct EmailTaskDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR EmailTaskDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~EmailTaskDefaultTypeInternal() {}
+  union {
+    EmailTask _instance;
+  };
+};
+
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 EmailTaskDefaultTypeInternal _EmailTask_default_instance_;
 
 inline constexpr CommentIndexResponse_Item::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
@@ -966,7 +1214,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
 }  // namespace portal
 }  // namespace palm
 static const ::_pb::EnumDescriptor* PROTOBUF_NONNULL
-    file_level_enum_descriptors_portal_2eproto[4];
+    file_level_enum_descriptors_portal_2eproto[11];
 static constexpr const ::_pb::ServiceDescriptor* PROTOBUF_NONNULL* PROTOBUF_NULLABLE
     file_level_service_descriptors_portal_2eproto = nullptr;
 const ::uint32_t
@@ -1255,6 +1503,98 @@ const ::uint32_t
         0,
         1,
         2,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::TexLiveTask_FilesEntry_DoNotUse, _impl_._has_bits_),
+        5, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::TexLiveTask_FilesEntry_DoNotUse, _impl_.key_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::TexLiveTask_FilesEntry_DoNotUse, _impl_.value_),
+        0,
+        1,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::TexLiveTask, _impl_._has_bits_),
+        7, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::TexLiveTask, _impl_.entry_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::TexLiveTask, _impl_.class__),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::TexLiveTask, _impl_.files_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::TexLiveTask, _impl_.output_),
+        0,
+        2,
+        3,
+        1,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SmsTask, _impl_._has_bits_),
+        7, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SmsTask, _impl_.from_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SmsTask, _impl_.to_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SmsTask, _impl_.body_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::SmsTask, _impl_.status_callback_),
+        1,
+        0,
+        2,
+        3,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Address, _impl_._has_bits_),
+        5, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Address, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Address, _impl_.email_),
+        0,
+        1,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Body, _impl_._has_bits_),
+        5, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Body, _impl_.html_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Body, _impl_.content_),
+        1,
+        0,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Attachment, _impl_._has_bits_),
+        7, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Attachment, _impl_.inline_id_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Attachment, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Attachment, _impl_.content_type_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask_Attachment, _impl_.content_),
+        0,
+        1,
+        2,
+        3,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask, _impl_._has_bits_),
+        10, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask, _impl_.to_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask, _impl_.reply_to_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask, _impl_.cc_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask, _impl_.bcc_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask, _impl_.subject_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask, _impl_.body_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::EmailTask, _impl_.attachments_),
+        0,
+        4,
+        1,
+        2,
+        3,
+        5,
+        6,
+        0x081, // bitmap
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_._has_bits_),
+        12, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.name_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.document_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.number_up_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.copies_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.job_sheet_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.media_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.orientation_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.quality_),
+        PROTOBUF_FIELD_OFFSET(::palm::portal::v1::CupsTask, _impl_.sides_),
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
 };
 
 static const ::_pbi::MigrationSchema
@@ -1290,6 +1630,14 @@ static const ::_pbi::MigrationSchema
         {264, sizeof(::palm::portal::v1::LocaleByLangRequest)},
         {269, sizeof(::palm::portal::v1::LocaleByLangResponse)},
         {274, sizeof(::palm::portal::v1::SiteHeartbeatResponse)},
+        {283, sizeof(::palm::portal::v1::TexLiveTask_FilesEntry_DoNotUse)},
+        {290, sizeof(::palm::portal::v1::TexLiveTask)},
+        {301, sizeof(::palm::portal::v1::SmsTask)},
+        {312, sizeof(::palm::portal::v1::EmailTask_Address)},
+        {319, sizeof(::palm::portal::v1::EmailTask_Body)},
+        {326, sizeof(::palm::portal::v1::EmailTask_Attachment)},
+        {337, sizeof(::palm::portal::v1::EmailTask)},
+        {354, sizeof(::palm::portal::v1::CupsTask)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::palm::portal::v1::_Author_default_instance_._instance,
@@ -1323,6 +1671,14 @@ static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::palm::portal::v1::_LocaleByLangRequest_default_instance_._instance,
     &::palm::portal::v1::_LocaleByLangResponse_default_instance_._instance,
     &::palm::portal::v1::_SiteHeartbeatResponse_default_instance_._instance,
+    &::palm::portal::v1::_TexLiveTask_FilesEntry_DoNotUse_default_instance_._instance,
+    &::palm::portal::v1::_TexLiveTask_default_instance_._instance,
+    &::palm::portal::v1::_SmsTask_default_instance_._instance,
+    &::palm::portal::v1::_EmailTask_Address_default_instance_._instance,
+    &::palm::portal::v1::_EmailTask_Body_default_instance_._instance,
+    &::palm::portal::v1::_EmailTask_Attachment_default_instance_._instance,
+    &::palm::portal::v1::_EmailTask_default_instance_._instance,
+    &::palm::portal::v1::_CupsTask_default_instance_._instance,
 };
 const char descriptor_table_protodef_portal_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
@@ -1418,70 +1774,112 @@ const char descriptor_table_protodef_portal_2eproto[] ABSL_ATTRIBUTE_SECTION_VAR
     "xResponse.Item\"l\n\025SiteHeartbeatResponse\022"
     "\017\n\007version\030a \001(\t\022\022\n\nbuild_time\030b \001(\t\022.\n\n"
     "created_at\030c \001(\0132\032.google.protobuf.Times"
-    "tamp2\232\004\n\013UserService\022;\n\007SignOut\022\026.google"
-    ".protobuf.Empty\032\026.google.protobuf.Empty\""
-    "\000\022B\n\005Index\022\024.palm.portal.v1.Page\032!.palm."
-    "portal.v1.UserIndexResponse\"\000\022;\n\004Lock\022\031."
-    "palm.portal.v1.IdRequest\032\026.google.protob"
-    "uf.Empty\"\000\022=\n\006Unlock\022\031.palm.portal.v1.Id"
-    "Request\032\026.google.protobuf.Empty\"\000\022>\n\007Dis"
-    "able\022\031.palm.portal.v1.IdRequest\032\026.google"
-    ".protobuf.Empty\"\000\022=\n\006Enable\022\031.palm.porta"
+    "tamp\"\207\002\n\013TexLiveTask\022\r\n\005entry\030\001 \001(\t\0220\n\005c"
+    "lass\030\002 \001(\0162!.palm.portal.v1.TexLiveTask."
+    "Class\0225\n\005files\030\003 \003(\0132&.palm.portal.v1.Te"
+    "xLiveTask.FilesEntry\022\016\n\006output\030\004 \001(\t\032,\n\n"
+    "FilesEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\014:\002"
+    "8\001\"B\n\005Class\022\013\n\007ARTICLE\020\000\022\n\n\006REPORT\020\001\022\010\n\004"
+    "BOOK\020\002\022\n\n\006LETTER\020\003\022\n\n\006BEAMER\020\004\"c\n\007SmsTas"
+    "k\022\014\n\004from\030\001 \001(\t\022\n\n\002to\030\002 \003(\t\022\014\n\004body\030\003 \001("
+    "\t\022\034\n\017status_callback\030\010 \001(\tH\000\210\001\001B\022\n\020_stat"
+    "us_callback\"\360\004\n\tEmailTask\022-\n\002to\030\001 \003(\0132!."
+    "palm.portal.v1.EmailTask.Address\0228\n\010repl"
+    "y_to\030\002 \001(\0132!.palm.portal.v1.EmailTask.Ad"
+    "dressH\000\210\001\001\022-\n\002cc\030\003 \003(\0132!.palm.portal.v1."
+    "EmailTask.Address\022.\n\003bcc\030\004 \003(\0132!.palm.po"
+    "rtal.v1.EmailTask.Address\022\017\n\007subject\030\013 \001"
+    "(\t\022,\n\004body\030\014 \001(\0132\036.palm.portal.v1.EmailT"
+    "ask.Body\0229\n\013attachments\030\023 \003(\0132$.palm.por"
+    "tal.v1.EmailTask.Attachment\0324\n\007Address\022\021"
+    "\n\004name\030\001 \001(\tH\000\210\001\001\022\r\n\005email\030\002 \001(\tB\007\n\005_nam"
+    "e\032S\n\004Body\0221\n\004html\030\001 \001(\0162\036.palm.portal.v1"
+    ".EmailTask.HtmlH\000\210\001\001\022\017\n\007content\030\002 \001(\tB\007\n"
+    "\005_html\032g\n\nAttachment\022\026\n\tinline_id\030\001 \001(\tH"
+    "\000\210\001\001\022\014\n\004name\030\002 \001(\t\022\024\n\014content_type\030\003 \001(\t"
+    "\022\017\n\007content\030\t \001(\014B\014\n\n_inline_id\" \n\004Html\022"
+    "\010\n\004NONE\020\000\022\016\n\nFOUNDATION\020\001B\013\n\t_reply_to\"\234"
+    "\005\n\010CupsTask\022\014\n\004name\030\001 \001(\t\022\020\n\010document\030\002 "
+    "\001(\014\022\021\n\tnumber_up\030\010 \001(\r\022\016\n\006copies\030\t \001(\r\0224"
+    "\n\tjob_sheet\030\013 \001(\0162!.palm.portal.v1.CupsT"
+    "ask.JobSheet\022-\n\005media\030\014 \001(\0162\036.palm.porta"
+    "l.v1.CupsTask.Media\0229\n\013orientation\030\r \001(\016"
+    "2$.palm.portal.v1.CupsTask.Orientation\0221"
+    "\n\007quality\030\016 \001(\0162 .palm.portal.v1.CupsTas"
+    "k.Quality\022-\n\005sides\030\017 \001(\0162\036.palm.portal.v"
+    "1.CupsTask.Sides\"h\n\010JobSheet\022\014\n\010STANDARD"
+    "\020\000\022\020\n\014UNCLASSIFIED\020\001\022\016\n\nCLASSIFIED\020\002\022\020\n\014"
+    "CONFIDENTIAL\020\003\022\n\n\006SECRET\020\004\022\016\n\nTOP_SECRET"
+    "\020\005\"#\n\005Media\022\006\n\002A4\020\000\022\006\n\002A3\020\002\022\n\n\006LETTER\020\003\""
+    "a\n\013Orientation\022!\n\035LABDSCAPE_COUNTER_CLOC"
+    "KWISE90\020\000\022\031\n\025LABDSCAPE_CLOCKWISE90\020\001\022\024\n\020"
+    "REVERSE_PORTRAIT\020\002\"*\n\007Quality\022\t\n\005DRAFT\020\000"
+    "\022\n\n\006NORMAL\020\001\022\010\n\004BEST\020\002\"-\n\005Sides\022\007\n\003ONE\020\000"
+    "\022\014\n\010TWO_LONG\020\001\022\r\n\tTWO_SHORT\020\0022\232\004\n\013UserSe"
+    "rvice\022;\n\007SignOut\022\026.google.protobuf.Empty"
+    "\032\026.google.protobuf.Empty\"\000\022B\n\005Index\022\024.pa"
+    "lm.portal.v1.Page\032!.palm.portal.v1.UserI"
+    "ndexResponse\"\000\022;\n\004Lock\022\031.palm.portal.v1."
+    "IdRequest\032\026.google.protobuf.Empty\"\000\022=\n\006U"
+    "nlock\022\031.palm.portal.v1.IdRequest\032\026.googl"
+    "e.protobuf.Empty\"\000\022>\n\007Disable\022\031.palm.por"
+    "tal.v1.IdRequest\032\026.google.protobuf.Empty"
+    "\"\000\022=\n\006Enable\022\031.palm.portal.v1.IdRequest\032"
+    "\026.google.protobuf.Empty\"\000\022M\n\nSetProfile\022"
+    "%.palm.portal.v1.UserSetProfileRequest\032\026"
+    ".google.protobuf.Empty\"\000\022@\n\004Logs\022\024.palm."
+    "portal.v1.Page\032 .palm.portal.v1.UserLogs"
+    "Response\"\0002\022\n\020UserBySmsService2\033\n\031UserBy"
+    "GoogleOauth2Service2\033\n\031UserByWechatOauth"
+    "2Service2 \n\036UserByWechatMiniProgramServi"
+    "ce2\354\t\n\022UserByEmailService\022X\n\006SignIn\022(.pa"
+    "lm.portal.v1.UserByEmailSignInRequest\032\"."
+    "palm.portal.v1.UserSignInResponse\"\000\022L\n\006S"
+    "ignUp\022(.palm.portal.v1.UserByEmailSignUp"
+    "Request\032\026.google.protobuf.Empty\"\000\022N\n\016Con"
+    "firmByEmail\022\".palm.portal.v1.UserByEmail"
+    "Request\032\026.google.protobuf.Empty\"\000\022M\n\rUnl"
+    "ockByEMail\022\".palm.portal.v1.UserByEmailR"
+    "equest\032\026.google.protobuf.Empty\"\000\022S\n\016Conf"
+    "irmByToken\022\'.palm.portal.v1.UserByEmailT"
+    "okenRequest\032\026.google.protobuf.Empty\"\000\022R\n"
+    "\rUnlockByToken\022\'.palm.portal.v1.UserByEm"
+    "ailTokenRequest\032\026.google.protobuf.Empty\""
+    "\000\022N\n\016ForgotPassword\022\".palm.portal.v1.Use"
+    "rByEmailRequest\032\026.google.protobuf.Empty\""
+    "\000\022Z\n\rResetPassword\022/.palm.portal.v1.User"
+    "ByEmailResetPasswordRequest\032\026.google.pro"
+    "tobuf.Empty\"\000\022\\\n\016ChangePassword\0220.palm.p"
+    "ortal.v1.UserByEmailChangePasswordReques"
+    "t\032\026.google.protobuf.Empty\"\000\022V\n\013SetPasswo"
+    "rd\022-.palm.portal.v1.UserByEmailSetPasswo"
+    "rdRequest\032\026.google.protobuf.Empty\"\000\022>\n\007C"
+    "onfirm\022\031.palm.portal.v1.IdRequest\032\026.goog"
+    "le.protobuf.Empty\"\000\022;\n\004Lock\022\031.palm.porta"
     "l.v1.IdRequest\032\026.google.protobuf.Empty\"\000"
-    "\022M\n\nSetProfile\022%.palm.portal.v1.UserSetP"
-    "rofileRequest\032\026.google.protobuf.Empty\"\000\022"
-    "@\n\004Logs\022\024.palm.portal.v1.Page\032 .palm.por"
-    "tal.v1.UserLogsResponse\"\0002\022\n\020UserBySmsSe"
-    "rvice2\033\n\031UserByGoogleOauth2Service2\033\n\031Us"
-    "erByWechatOauth2Service2 \n\036UserByWechatM"
-    "iniProgramService2\354\t\n\022UserByEmailService"
-    "\022X\n\006SignIn\022(.palm.portal.v1.UserByEmailS"
-    "ignInRequest\032\".palm.portal.v1.UserSignIn"
-    "Response\"\000\022L\n\006SignUp\022(.palm.portal.v1.Us"
-    "erByEmailSignUpRequest\032\026.google.protobuf"
-    ".Empty\"\000\022N\n\016ConfirmByEmail\022\".palm.portal"
-    ".v1.UserByEmailRequest\032\026.google.protobuf"
-    ".Empty\"\000\022M\n\rUnlockByEMail\022\".palm.portal."
-    "v1.UserByEmailRequest\032\026.google.protobuf."
-    "Empty\"\000\022S\n\016ConfirmByToken\022\'.palm.portal."
-    "v1.UserByEmailTokenRequest\032\026.google.prot"
-    "obuf.Empty\"\000\022R\n\rUnlockByToken\022\'.palm.por"
-    "tal.v1.UserByEmailTokenRequest\032\026.google."
-    "protobuf.Empty\"\000\022N\n\016ForgotPassword\022\".pal"
-    "m.portal.v1.UserByEmailRequest\032\026.google."
-    "protobuf.Empty\"\000\022Z\n\rResetPassword\022/.palm"
-    ".portal.v1.UserByEmailResetPasswordReque"
-    "st\032\026.google.protobuf.Empty\"\000\022\\\n\016ChangePa"
-    "ssword\0220.palm.portal.v1.UserByEmailChang"
-    "ePasswordRequest\032\026.google.protobuf.Empty"
-    "\"\000\022V\n\013SetPassword\022-.palm.portal.v1.UserB"
-    "yEmailSetPasswordRequest\032\026.google.protob"
-    "uf.Empty\"\000\022>\n\007Confirm\022\031.palm.portal.v1.I"
-    "dRequest\032\026.google.protobuf.Empty\"\000\022;\n\004Lo"
-    "ck\022\031.palm.portal.v1.IdRequest\032\026.google.p"
-    "rotobuf.Empty\"\000\022=\n\006Unlock\022\031.palm.portal."
-    "v1.IdRequest\032\026.google.protobuf.Empty\"\000\022>"
-    "\n\007Disable\022\031.palm.portal.v1.IdRequest\032\026.g"
-    "oogle.protobuf.Empty\"\000\022=\n\006Enable\022\031.palm."
-    "portal.v1.IdRequest\032\026.google.protobuf.Em"
-    "pty\"\000\022I\n\005Index\022\024.palm.portal.v1.Page\032(.p"
-    "alm.portal.v1.UserByEmailIndexResponse\"\000"
-    "2\023\n\021AttachmentService2\014\n\nTagService2\021\n\017C"
-    "ategoryService2\022\n\020ShortLinkService2\r\n\013Vo"
-    "teService2W\n\016CommentService\022E\n\005Index\022\024.p"
-    "alm.portal.v1.Page\032$.palm.portal.v1.Comm"
-    "entIndexResponse\"\0002\357\001\n\rLocaleService\022A\n\003"
-    "Set\022 .palm.portal.v1.LocaleSetRequest\032\026."
-    "google.protobuf.Empty\"\000\022D\n\005Index\022\024.palm."
-    "portal.v1.Page\032#.palm.portal.v1.LocaleIn"
-    "dexResponse\"\000\022U\n\006ByLang\022#.palm.portal.v1"
-    ".LocaleByLangRequest\032$.palm.portal.v1.Lo"
-    "caleByLangResponse\"\0002[\n\013SiteService\022L\n\tH"
-    "eartbeat\022\026.google.protobuf.Empty\032%.palm."
-    "portal.v1.SiteHeartbeatResponse\"\000B_\n,com"
-    ".github.saturn_xiv.palm.plugins.portal.v"
-    "1B\013PortalProtoP\001Z\005./;v2\252\002\030Palm.Plugins.P"
-    "ortal.Grpcb\006proto3"
+    "\022=\n\006Unlock\022\031.palm.portal.v1.IdRequest\032\026."
+    "google.protobuf.Empty\"\000\022>\n\007Disable\022\031.pal"
+    "m.portal.v1.IdRequest\032\026.google.protobuf."
+    "Empty\"\000\022=\n\006Enable\022\031.palm.portal.v1.IdReq"
+    "uest\032\026.google.protobuf.Empty\"\000\022I\n\005Index\022"
+    "\024.palm.portal.v1.Page\032(.palm.portal.v1.U"
+    "serByEmailIndexResponse\"\0002\023\n\021AttachmentS"
+    "ervice2\014\n\nTagService2\021\n\017CategoryService2"
+    "\022\n\020ShortLinkService2\r\n\013VoteService2W\n\016Co"
+    "mmentService\022E\n\005Index\022\024.palm.portal.v1.P"
+    "age\032$.palm.portal.v1.CommentIndexRespons"
+    "e\"\0002\357\001\n\rLocaleService\022A\n\003Set\022 .palm.port"
+    "al.v1.LocaleSetRequest\032\026.google.protobuf"
+    ".Empty\"\000\022D\n\005Index\022\024.palm.portal.v1.Page\032"
+    "#.palm.portal.v1.LocaleIndexResponse\"\000\022U"
+    "\n\006ByLang\022#.palm.portal.v1.LocaleByLangRe"
+    "quest\032$.palm.portal.v1.LocaleByLangRespo"
+    "nse\"\0002[\n\013SiteService\022L\n\tHeartbeat\022\026.goog"
+    "le.protobuf.Empty\032%.palm.portal.v1.SiteH"
+    "eartbeatResponse\"\000B_\n,com.github.saturn_"
+    "xiv.palm.plugins.portal.v1B\013PortalProtoP"
+    "\001Z\005./;v2\252\002\030Palm.Plugins.Portal.Grpcb\006pro"
+    "to3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
     descriptor_table_portal_2eproto_deps[2] = {
@@ -1492,13 +1890,13 @@ static ::absl::once_flag descriptor_table_portal_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_portal_2eproto = {
     false,
     false,
-    6218,
+    7883,
     descriptor_table_protodef_portal_2eproto,
     "portal.proto",
     &descriptor_table_portal_2eproto_once,
     descriptor_table_portal_2eproto_deps,
     2,
-    31,
+    39,
     schemas,
     file_default_instances,
     TableStruct_portal_2eproto::offsets,
@@ -1532,6 +1930,48 @@ const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL UserIndexResponse_Ite
 }
 PROTOBUF_CONSTINIT const uint32_t UserIndexResponse_Item_Type_internal_data_[] = {
     131072u, 32u, 7680u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL TexLiveTask_Class_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
+  return file_level_enum_descriptors_portal_2eproto[4];
+}
+PROTOBUF_CONSTINIT const uint32_t TexLiveTask_Class_internal_data_[] = {
+    327680u, 0u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL EmailTask_Html_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
+  return file_level_enum_descriptors_portal_2eproto[5];
+}
+PROTOBUF_CONSTINIT const uint32_t EmailTask_Html_internal_data_[] = {
+    131072u, 0u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL CupsTask_JobSheet_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
+  return file_level_enum_descriptors_portal_2eproto[6];
+}
+PROTOBUF_CONSTINIT const uint32_t CupsTask_JobSheet_internal_data_[] = {
+    393216u, 0u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL CupsTask_Media_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
+  return file_level_enum_descriptors_portal_2eproto[7];
+}
+PROTOBUF_CONSTINIT const uint32_t CupsTask_Media_internal_data_[] = {
+    65536u, 32u, 6u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL CupsTask_Orientation_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
+  return file_level_enum_descriptors_portal_2eproto[8];
+}
+PROTOBUF_CONSTINIT const uint32_t CupsTask_Orientation_internal_data_[] = {
+    196608u, 0u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL CupsTask_Quality_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
+  return file_level_enum_descriptors_portal_2eproto[9];
+}
+PROTOBUF_CONSTINIT const uint32_t CupsTask_Quality_internal_data_[] = {
+    196608u, 0u, };
+const ::google::protobuf::EnumDescriptor* PROTOBUF_NONNULL CupsTask_Sides_descriptor() {
+  ::google::protobuf::internal::AssignDescriptors(&descriptor_table_portal_2eproto);
+  return file_level_enum_descriptors_portal_2eproto[10];
+}
+PROTOBUF_CONSTINIT const uint32_t CupsTask_Sides_internal_data_[] = {
+    196608u, 0u, };
 // ===================================================================
 
 class Author::_Internal {
@@ -12493,6 +12933,2989 @@ void SiteHeartbeatResponse::InternalSwap(SiteHeartbeatResponse* PROTOBUF_RESTRIC
 }
 
 ::google::protobuf::Metadata SiteHeartbeatResponse::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+TexLiveTask_FilesEntry_DoNotUse::TexLiveTask_FilesEntry_DoNotUse()
+    : SuperType(TexLiveTask_FilesEntry_DoNotUse_class_data_.base()) {}
+TexLiveTask_FilesEntry_DoNotUse::TexLiveTask_FilesEntry_DoNotUse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+    : SuperType(arena, TexLiveTask_FilesEntry_DoNotUse_class_data_.base()) {}
+#else   // PROTOBUF_CUSTOM_VTABLE
+TexLiveTask_FilesEntry_DoNotUse::TexLiveTask_FilesEntry_DoNotUse() : SuperType() {}
+TexLiveTask_FilesEntry_DoNotUse::TexLiveTask_FilesEntry_DoNotUse(::google::protobuf::Arena* PROTOBUF_NULLABLE arena) : SuperType(arena) {}
+#endif  // PROTOBUF_CUSTOM_VTABLE
+inline void* PROTOBUF_NONNULL TexLiveTask_FilesEntry_DoNotUse::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) TexLiveTask_FilesEntry_DoNotUse(arena);
+}
+constexpr auto TexLiveTask_FilesEntry_DoNotUse::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(TexLiveTask_FilesEntry_DoNotUse),
+                                            alignof(TexLiveTask_FilesEntry_DoNotUse));
+}
+constexpr auto TexLiveTask_FilesEntry_DoNotUse::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_TexLiveTask_FilesEntry_DoNotUse_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &TexLiveTask_FilesEntry_DoNotUse::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<TexLiveTask_FilesEntry_DoNotUse>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &TexLiveTask_FilesEntry_DoNotUse::SharedDtor,
+          static_cast<void (::google::protobuf::MessageLite::*)()>(&TexLiveTask_FilesEntry_DoNotUse::ClearImpl),
+              ::google::protobuf::Message::ByteSizeLongImpl, ::google::protobuf::Message::_InternalSerializeImpl
+              ,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(TexLiveTask_FilesEntry_DoNotUse, _impl_._cached_size_),
+          false,
+      },
+      &TexLiveTask_FilesEntry_DoNotUse::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull TexLiveTask_FilesEntry_DoNotUse_class_data_ =
+        TexLiveTask_FilesEntry_DoNotUse::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+TexLiveTask_FilesEntry_DoNotUse::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&TexLiveTask_FilesEntry_DoNotUse_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(TexLiveTask_FilesEntry_DoNotUse_class_data_.tc_table);
+  return TexLiveTask_FilesEntry_DoNotUse_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<1, 2, 0, 49, 2>
+TexLiveTask_FilesEntry_DoNotUse::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(TexLiveTask_FilesEntry_DoNotUse, _impl_._has_bits_),
+    0, // no _extensions_
+    2, 8,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967292,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    2,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    TexLiveTask_FilesEntry_DoNotUse_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::DiscardEverythingFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::TexLiveTask_FilesEntry_DoNotUse>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // bytes value = 2;
+    {::_pbi::TcParser::FastBS1,
+     {18, 1, 0,
+      PROTOBUF_FIELD_OFFSET(TexLiveTask_FilesEntry_DoNotUse, _impl_.value_)}},
+    // string key = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(TexLiveTask_FilesEntry_DoNotUse, _impl_.key_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string key = 1;
+    {PROTOBUF_FIELD_OFFSET(TexLiveTask_FilesEntry_DoNotUse, _impl_.key_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // bytes value = 2;
+    {PROTOBUF_FIELD_OFFSET(TexLiveTask_FilesEntry_DoNotUse, _impl_.value_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\45\3\0\0\0\0\0\0"
+    "palm.portal.v1.TexLiveTask.FilesEntry"
+    "key"
+  }},
+};
+// ===================================================================
+
+class TexLiveTask::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<TexLiveTask>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_._has_bits_);
+};
+
+TexLiveTask::TexLiveTask(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, TexLiveTask_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.TexLiveTask)
+}
+PROTOBUF_NDEBUG_INLINE TexLiveTask::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::palm::portal::v1::TexLiveTask& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        entry_(arena, from.entry_),
+        output_(arena, from.output_),
+        files_{visibility, arena, from.files_} {}
+
+TexLiveTask::TexLiveTask(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const TexLiveTask& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, TexLiveTask_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  TexLiveTask* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.class__ = from._impl_.class__;
+
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.TexLiveTask)
+}
+PROTOBUF_NDEBUG_INLINE TexLiveTask::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        entry_(arena),
+        output_(arena),
+        files_{visibility, arena} {}
+
+inline void TexLiveTask::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.class__ = {};
+}
+TexLiveTask::~TexLiveTask() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.TexLiveTask)
+  SharedDtor(*this);
+}
+inline void TexLiveTask::SharedDtor(MessageLite& self) {
+  TexLiveTask& this_ = static_cast<TexLiveTask&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.entry_.Destroy();
+  this_._impl_.output_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL TexLiveTask::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) TexLiveTask(arena);
+}
+constexpr auto TexLiveTask::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_.files_) +
+          decltype(TexLiveTask::_impl_.files_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::CopyInit(
+        sizeof(TexLiveTask), alignof(TexLiveTask), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&TexLiveTask::PlacementNew_,
+                                 sizeof(TexLiveTask),
+                                 alignof(TexLiveTask));
+  }
+}
+constexpr auto TexLiveTask::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_TexLiveTask_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &TexLiveTask::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<TexLiveTask>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &TexLiveTask::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<TexLiveTask>(), &TexLiveTask::ByteSizeLong,
+              &TexLiveTask::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_._cached_size_),
+          false,
+      },
+      &TexLiveTask::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull TexLiveTask_class_data_ =
+        TexLiveTask::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+TexLiveTask::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&TexLiveTask_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(TexLiveTask_class_data_.tc_table);
+  return TexLiveTask_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 4, 1, 51, 2>
+TexLiveTask::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_._has_bits_),
+    0, // no _extensions_
+    4, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967280,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    4,  // num_field_entries
+    1,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    TexLiveTask_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::TexLiveTask>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // string output = 4;
+    {::_pbi::TcParser::FastUS1,
+     {34, 1, 0,
+      PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_.output_)}},
+    // string entry = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_.entry_)}},
+    // .palm.portal.v1.TexLiveTask.Class class = 2;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(TexLiveTask, _impl_.class__), 2>(),
+     {16, 2, 0,
+      PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_.class__)}},
+    {::_pbi::TcParser::MiniParse, {}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string entry = 1;
+    {PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_.entry_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .palm.portal.v1.TexLiveTask.Class class = 2;
+    {PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_.class__), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    // map<string, bytes> files = 3;
+    {PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_.files_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMap)},
+    // string output = 4;
+    {PROTOBUF_FIELD_OFFSET(TexLiveTask, _impl_.output_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+  }},
+  {{
+      {::_pbi::TcParser::GetMapAuxInfo(
+          1, 0, 9, 12, 0)},
+  }},
+  {{
+    "\32\5\0\5\6\0\0\0"
+    "palm.portal.v1.TexLiveTask"
+    "entry"
+    "files"
+    "output"
+  }},
+};
+PROTOBUF_NOINLINE void TexLiveTask::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.TexLiveTask)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.entry_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _impl_.output_.ClearNonDefaultToEmpty();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000cU)) {
+    _impl_.class__ = 0;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
+      _impl_.files_.Clear();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL TexLiveTask::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const TexLiveTask& this_ = static_cast<const TexLiveTask&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL TexLiveTask::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const TexLiveTask& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.TexLiveTask)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string entry = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (!this_._internal_entry().empty()) {
+      const ::std::string& _s = this_._internal_entry();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.TexLiveTask.entry");
+      target = stream->WriteStringMaybeAliased(1, _s, target);
+    }
+  }
+
+  // .palm.portal.v1.TexLiveTask.Class class = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (this_._internal_class_() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteEnumToArray(
+          2, this_._internal_class_(), target);
+    }
+  }
+
+  // map<string, bytes> files = 3;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
+    if (!this_._internal_files().empty()) {
+      using MapType = ::google::protobuf::Map<::std::string, ::std::string>;
+      using WireHelper = _pbi::MapEntryFuncs<::std::string, ::std::string,
+                                     _pbi::WireFormatLite::TYPE_STRING,
+                                     _pbi::WireFormatLite::TYPE_BYTES>;
+      const auto& field = this_._internal_files();
+
+      if (stream->IsSerializationDeterministic() && field.size() > 1) {
+        for (const auto& entry : ::google::protobuf::internal::MapSorterPtr<MapType>(field)) {
+          target = WireHelper::InternalSerialize(
+              3, entry.first, entry.second, target, stream);
+          ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+              entry.first.data(), static_cast<int>(entry.first.length()),
+ ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.TexLiveTask.files");
+        }
+      } else {
+        for (const auto& entry : field) {
+          target = WireHelper::InternalSerialize(
+              3, entry.first, entry.second, target, stream);
+          ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+              entry.first.data(), static_cast<int>(entry.first.length()),
+ ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.TexLiveTask.files");
+        }
+      }
+    }
+  }
+
+  // string output = 4;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (!this_._internal_output().empty()) {
+      const ::std::string& _s = this_._internal_output();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.TexLiveTask.output");
+      target = stream->WriteStringMaybeAliased(4, _s, target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.TexLiveTask)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t TexLiveTask::ByteSizeLong(const MessageLite& base) {
+  const TexLiveTask& this_ = static_cast<const TexLiveTask&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t TexLiveTask::ByteSizeLong() const {
+  const TexLiveTask& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.TexLiveTask)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    // string entry = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_entry().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_entry());
+      }
+    }
+    // string output = 4;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_output().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_output());
+      }
+    }
+    // .palm.portal.v1.TexLiveTask.Class class = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (this_._internal_class_() != 0) {
+        total_size += 1 +
+                      ::_pbi::WireFormatLite::EnumSize(this_._internal_class_());
+      }
+    }
+    // map<string, bytes> files = 3;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
+      total_size +=
+          1 * ::google::protobuf::internal::FromIntSize(this_._internal_files_size());
+      for (const auto& entry : this_._internal_files()) {
+        total_size += _pbi::MapEntryFuncs<::std::string, ::std::string,
+                                       _pbi::WireFormatLite::TYPE_STRING,
+                                       _pbi::WireFormatLite::TYPE_BYTES>::ByteSizeLong(entry.first, entry.second);
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void TexLiveTask::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<TexLiveTask*>(&to_msg);
+  auto& from = static_cast<const TexLiveTask&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.TexLiveTask)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_entry().empty()) {
+        _this->_internal_set_entry(from._internal_entry());
+      } else {
+        if (_this->_impl_.entry_.IsDefault()) {
+          _this->_internal_set_entry("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_output().empty()) {
+        _this->_internal_set_output(from._internal_output());
+      } else {
+        if (_this->_impl_.output_.IsDefault()) {
+          _this->_internal_set_output("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (from._internal_class_() != 0) {
+        _this->_impl_.class__ = from._impl_.class__;
+      }
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000008U)) {
+      _this->_impl_.files_.MergeFrom(from._impl_.files_);
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void TexLiveTask::CopyFrom(const TexLiveTask& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.TexLiveTask)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void TexLiveTask::InternalSwap(TexLiveTask* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.entry_, &other->_impl_.entry_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.output_, &other->_impl_.output_, arena);
+  swap(_impl_.class__, other->_impl_.class__);
+  _impl_.files_.InternalSwap(&other->_impl_.files_);
+}
+
+::google::protobuf::Metadata TexLiveTask::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class SmsTask::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<SmsTask>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(SmsTask, _impl_._has_bits_);
+};
+
+SmsTask::SmsTask(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, SmsTask_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.SmsTask)
+}
+PROTOBUF_NDEBUG_INLINE SmsTask::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::palm::portal::v1::SmsTask& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        to_{visibility, arena, from.to_},
+        from_(arena, from.from_),
+        body_(arena, from.body_),
+        status_callback_(arena, from.status_callback_) {}
+
+SmsTask::SmsTask(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const SmsTask& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, SmsTask_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SmsTask* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.SmsTask)
+}
+PROTOBUF_NDEBUG_INLINE SmsTask::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        to_{visibility, arena},
+        from_(arena),
+        body_(arena),
+        status_callback_(arena) {}
+
+inline void SmsTask::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+}
+SmsTask::~SmsTask() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.SmsTask)
+  SharedDtor(*this);
+}
+inline void SmsTask::SharedDtor(MessageLite& self) {
+  SmsTask& this_ = static_cast<SmsTask&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.from_.Destroy();
+  this_._impl_.body_.Destroy();
+  this_._impl_.status_callback_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL SmsTask::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) SmsTask(arena);
+}
+constexpr auto SmsTask::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.to_) +
+          decltype(SmsTask::_impl_.to_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::CopyInit(
+        sizeof(SmsTask), alignof(SmsTask), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&SmsTask::PlacementNew_,
+                                 sizeof(SmsTask),
+                                 alignof(SmsTask));
+  }
+}
+constexpr auto SmsTask::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_SmsTask_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &SmsTask::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<SmsTask>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &SmsTask::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<SmsTask>(), &SmsTask::ByteSizeLong,
+              &SmsTask::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(SmsTask, _impl_._cached_size_),
+          false,
+      },
+      &SmsTask::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull SmsTask_class_data_ =
+        SmsTask::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+SmsTask::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&SmsTask_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(SmsTask_class_data_.tc_table);
+  return SmsTask_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 4, 0, 56, 2>
+SmsTask::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(SmsTask, _impl_._has_bits_),
+    0, // no _extensions_
+    8, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967160,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    4,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    SmsTask_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::SmsTask>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // optional string status_callback = 8;
+    {::_pbi::TcParser::FastUS1,
+     {66, 3, 0,
+      PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.status_callback_)}},
+    // string from = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 1, 0,
+      PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.from_)}},
+    // repeated string to = 2;
+    {::_pbi::TcParser::FastUR1,
+     {18, 0, 0,
+      PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.to_)}},
+    // string body = 3;
+    {::_pbi::TcParser::FastUS1,
+     {26, 2, 0,
+      PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.body_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string from = 1;
+    {PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.from_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // repeated string to = 2;
+    {PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.to_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
+    // string body = 3;
+    {PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.body_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // optional string status_callback = 8;
+    {PROTOBUF_FIELD_OFFSET(SmsTask, _impl_.status_callback_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\26\4\2\4\17\0\0\0"
+    "palm.portal.v1.SmsTask"
+    "from"
+    "to"
+    "body"
+    "status_callback"
+  }},
+};
+PROTOBUF_NOINLINE void SmsTask::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.SmsTask)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _impl_.to_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _impl_.from_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _impl_.body_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _impl_.status_callback_.ClearNonDefaultToEmpty();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL SmsTask::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const SmsTask& this_ = static_cast<const SmsTask&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL SmsTask::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const SmsTask& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.SmsTask)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string from = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (!this_._internal_from().empty()) {
+      const ::std::string& _s = this_._internal_from();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.SmsTask.from");
+      target = stream->WriteStringMaybeAliased(1, _s, target);
+    }
+  }
+
+  // repeated string to = 2;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    for (int i = 0, n = this_._internal_to_size(); i < n; ++i) {
+      const auto& s = this_._internal_to().Get(i);
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.SmsTask.to");
+      target = stream->WriteString(2, s, target);
+    }
+  }
+
+  // string body = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (!this_._internal_body().empty()) {
+      const ::std::string& _s = this_._internal_body();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.SmsTask.body");
+      target = stream->WriteStringMaybeAliased(3, _s, target);
+    }
+  }
+
+  // optional string status_callback = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    const ::std::string& _s = this_._internal_status_callback();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.SmsTask.status_callback");
+    target = stream->WriteStringMaybeAliased(8, _s, target);
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.SmsTask)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t SmsTask::ByteSizeLong(const MessageLite& base) {
+  const SmsTask& this_ = static_cast<const SmsTask&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t SmsTask::ByteSizeLong() const {
+  const SmsTask& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.SmsTask)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    // repeated string to = 2;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size +=
+          1 * ::google::protobuf::internal::FromIntSize(this_._internal_to().size());
+      for (int i = 0, n = this_._internal_to().size(); i < n; ++i) {
+        total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
+            this_._internal_to().Get(i));
+      }
+    }
+    // string from = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_from().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_from());
+      }
+    }
+    // string body = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (!this_._internal_body().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_body());
+      }
+    }
+    // optional string status_callback = 8;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_status_callback());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void SmsTask::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<SmsTask*>(&to_msg);
+  auto& from = static_cast<const SmsTask&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.SmsTask)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_to()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_to());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_from().empty()) {
+        _this->_internal_set_from(from._internal_from());
+      } else {
+        if (_this->_impl_.from_.IsDefault()) {
+          _this->_internal_set_from("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (!from._internal_body().empty()) {
+        _this->_internal_set_body(from._internal_body());
+      } else {
+        if (_this->_impl_.body_.IsDefault()) {
+          _this->_internal_set_body("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _this->_internal_set_status_callback(from._internal_status_callback());
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void SmsTask::CopyFrom(const SmsTask& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.SmsTask)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void SmsTask::InternalSwap(SmsTask* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.to_.InternalSwap(&other->_impl_.to_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.from_, &other->_impl_.from_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.body_, &other->_impl_.body_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.status_callback_, &other->_impl_.status_callback_, arena);
+}
+
+::google::protobuf::Metadata SmsTask::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class EmailTask_Address::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<EmailTask_Address>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(EmailTask_Address, _impl_._has_bits_);
+};
+
+EmailTask_Address::EmailTask_Address(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, EmailTask_Address_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.EmailTask.Address)
+}
+PROTOBUF_NDEBUG_INLINE EmailTask_Address::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::palm::portal::v1::EmailTask_Address& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_),
+        email_(arena, from.email_) {}
+
+EmailTask_Address::EmailTask_Address(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const EmailTask_Address& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, EmailTask_Address_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  EmailTask_Address* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.EmailTask.Address)
+}
+PROTOBUF_NDEBUG_INLINE EmailTask_Address::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena),
+        email_(arena) {}
+
+inline void EmailTask_Address::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+}
+EmailTask_Address::~EmailTask_Address() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.EmailTask.Address)
+  SharedDtor(*this);
+}
+inline void EmailTask_Address::SharedDtor(MessageLite& self) {
+  EmailTask_Address& this_ = static_cast<EmailTask_Address&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  this_._impl_.email_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL EmailTask_Address::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) EmailTask_Address(arena);
+}
+constexpr auto EmailTask_Address::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(EmailTask_Address),
+                                            alignof(EmailTask_Address));
+}
+constexpr auto EmailTask_Address::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_EmailTask_Address_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &EmailTask_Address::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<EmailTask_Address>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &EmailTask_Address::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<EmailTask_Address>(), &EmailTask_Address::ByteSizeLong,
+              &EmailTask_Address::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(EmailTask_Address, _impl_._cached_size_),
+          false,
+      },
+      &EmailTask_Address::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull EmailTask_Address_class_data_ =
+        EmailTask_Address::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+EmailTask_Address::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&EmailTask_Address_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(EmailTask_Address_class_data_.tc_table);
+  return EmailTask_Address_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<1, 2, 0, 50, 2>
+EmailTask_Address::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(EmailTask_Address, _impl_._has_bits_),
+    0, // no _extensions_
+    2, 8,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967292,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    2,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    EmailTask_Address_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Address>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // string email = 2;
+    {::_pbi::TcParser::FastUS1,
+     {18, 1, 0,
+      PROTOBUF_FIELD_OFFSET(EmailTask_Address, _impl_.email_)}},
+    // optional string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(EmailTask_Address, _impl_.name_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // optional string name = 1;
+    {PROTOBUF_FIELD_OFFSET(EmailTask_Address, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string email = 2;
+    {PROTOBUF_FIELD_OFFSET(EmailTask_Address, _impl_.email_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\40\4\5\0\0\0\0\0"
+    "palm.portal.v1.EmailTask.Address"
+    "name"
+    "email"
+  }},
+};
+PROTOBUF_NOINLINE void EmailTask_Address::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.EmailTask.Address)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _impl_.email_.ClearNonDefaultToEmpty();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL EmailTask_Address::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const EmailTask_Address& this_ = static_cast<const EmailTask_Address&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL EmailTask_Address::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const EmailTask_Address& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.EmailTask.Address)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // optional string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_name();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.EmailTask.Address.name");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // string email = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (!this_._internal_email().empty()) {
+      const ::std::string& _s = this_._internal_email();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.EmailTask.Address.email");
+      target = stream->WriteStringMaybeAliased(2, _s, target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.EmailTask.Address)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t EmailTask_Address::ByteSizeLong(const MessageLite& base) {
+  const EmailTask_Address& this_ = static_cast<const EmailTask_Address&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t EmailTask_Address::ByteSizeLong() const {
+  const EmailTask_Address& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.EmailTask.Address)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    // optional string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_name());
+    }
+    // string email = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_email().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_email());
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void EmailTask_Address::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<EmailTask_Address*>(&to_msg);
+  auto& from = static_cast<const EmailTask_Address&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.EmailTask.Address)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_name(from._internal_name());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_email().empty()) {
+        _this->_internal_set_email(from._internal_email());
+      } else {
+        if (_this->_impl_.email_.IsDefault()) {
+          _this->_internal_set_email("");
+        }
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void EmailTask_Address::CopyFrom(const EmailTask_Address& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.EmailTask.Address)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void EmailTask_Address::InternalSwap(EmailTask_Address* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.email_, &other->_impl_.email_, arena);
+}
+
+::google::protobuf::Metadata EmailTask_Address::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class EmailTask_Body::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<EmailTask_Body>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(EmailTask_Body, _impl_._has_bits_);
+};
+
+EmailTask_Body::EmailTask_Body(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, EmailTask_Body_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.EmailTask.Body)
+}
+PROTOBUF_NDEBUG_INLINE EmailTask_Body::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::palm::portal::v1::EmailTask_Body& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        content_(arena, from.content_) {}
+
+EmailTask_Body::EmailTask_Body(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const EmailTask_Body& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, EmailTask_Body_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  EmailTask_Body* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  _impl_.html_ = from._impl_.html_;
+
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.EmailTask.Body)
+}
+PROTOBUF_NDEBUG_INLINE EmailTask_Body::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        content_(arena) {}
+
+inline void EmailTask_Body::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  _impl_.html_ = {};
+}
+EmailTask_Body::~EmailTask_Body() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.EmailTask.Body)
+  SharedDtor(*this);
+}
+inline void EmailTask_Body::SharedDtor(MessageLite& self) {
+  EmailTask_Body& this_ = static_cast<EmailTask_Body&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.content_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL EmailTask_Body::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) EmailTask_Body(arena);
+}
+constexpr auto EmailTask_Body::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(EmailTask_Body),
+                                            alignof(EmailTask_Body));
+}
+constexpr auto EmailTask_Body::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_EmailTask_Body_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &EmailTask_Body::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<EmailTask_Body>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &EmailTask_Body::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<EmailTask_Body>(), &EmailTask_Body::ByteSizeLong,
+              &EmailTask_Body::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(EmailTask_Body, _impl_._cached_size_),
+          false,
+      },
+      &EmailTask_Body::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull EmailTask_Body_class_data_ =
+        EmailTask_Body::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+EmailTask_Body::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&EmailTask_Body_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(EmailTask_Body_class_data_.tc_table);
+  return EmailTask_Body_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<1, 2, 0, 45, 2>
+EmailTask_Body::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(EmailTask_Body, _impl_._has_bits_),
+    0, // no _extensions_
+    2, 8,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967292,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    2,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    EmailTask_Body_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Body>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // string content = 2;
+    {::_pbi::TcParser::FastUS1,
+     {18, 0, 0,
+      PROTOBUF_FIELD_OFFSET(EmailTask_Body, _impl_.content_)}},
+    // optional .palm.portal.v1.EmailTask.Html html = 1;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(EmailTask_Body, _impl_.html_), 1>(),
+     {8, 1, 0,
+      PROTOBUF_FIELD_OFFSET(EmailTask_Body, _impl_.html_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // optional .palm.portal.v1.EmailTask.Html html = 1;
+    {PROTOBUF_FIELD_OFFSET(EmailTask_Body, _impl_.html_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    // string content = 2;
+    {PROTOBUF_FIELD_OFFSET(EmailTask_Body, _impl_.content_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\35\0\7\0\0\0\0\0"
+    "palm.portal.v1.EmailTask.Body"
+    "content"
+  }},
+};
+PROTOBUF_NOINLINE void EmailTask_Body::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.EmailTask.Body)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    _impl_.content_.ClearNonDefaultToEmpty();
+  }
+  _impl_.html_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL EmailTask_Body::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const EmailTask_Body& this_ = static_cast<const EmailTask_Body&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL EmailTask_Body::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const EmailTask_Body& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.EmailTask.Body)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // optional .palm.portal.v1.EmailTask.Html html = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+        1, this_._internal_html(), target);
+  }
+
+  // string content = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (!this_._internal_content().empty()) {
+      const ::std::string& _s = this_._internal_content();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.EmailTask.Body.content");
+      target = stream->WriteStringMaybeAliased(2, _s, target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.EmailTask.Body)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t EmailTask_Body::ByteSizeLong(const MessageLite& base) {
+  const EmailTask_Body& this_ = static_cast<const EmailTask_Body&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t EmailTask_Body::ByteSizeLong() const {
+  const EmailTask_Body& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.EmailTask.Body)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    // string content = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_content().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_content());
+      }
+    }
+    // optional .palm.portal.v1.EmailTask.Html html = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      total_size += 1 +
+                    ::_pbi::WireFormatLite::EnumSize(this_._internal_html());
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void EmailTask_Body::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<EmailTask_Body*>(&to_msg);
+  auto& from = static_cast<const EmailTask_Body&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.EmailTask.Body)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_content().empty()) {
+        _this->_internal_set_content(from._internal_content());
+      } else {
+        if (_this->_impl_.content_.IsDefault()) {
+          _this->_internal_set_content("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _this->_impl_.html_ = from._impl_.html_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void EmailTask_Body::CopyFrom(const EmailTask_Body& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.EmailTask.Body)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void EmailTask_Body::InternalSwap(EmailTask_Body* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.content_, &other->_impl_.content_, arena);
+  swap(_impl_.html_, other->_impl_.html_);
+}
+
+::google::protobuf::Metadata EmailTask_Body::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class EmailTask_Attachment::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<EmailTask_Attachment>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_._has_bits_);
+};
+
+EmailTask_Attachment::EmailTask_Attachment(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, EmailTask_Attachment_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.EmailTask.Attachment)
+}
+PROTOBUF_NDEBUG_INLINE EmailTask_Attachment::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::palm::portal::v1::EmailTask_Attachment& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        inline_id_(arena, from.inline_id_),
+        name_(arena, from.name_),
+        content_type_(arena, from.content_type_),
+        content_(arena, from.content_) {}
+
+EmailTask_Attachment::EmailTask_Attachment(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const EmailTask_Attachment& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, EmailTask_Attachment_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  EmailTask_Attachment* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.EmailTask.Attachment)
+}
+PROTOBUF_NDEBUG_INLINE EmailTask_Attachment::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        inline_id_(arena),
+        name_(arena),
+        content_type_(arena),
+        content_(arena) {}
+
+inline void EmailTask_Attachment::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+}
+EmailTask_Attachment::~EmailTask_Attachment() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.EmailTask.Attachment)
+  SharedDtor(*this);
+}
+inline void EmailTask_Attachment::SharedDtor(MessageLite& self) {
+  EmailTask_Attachment& this_ = static_cast<EmailTask_Attachment&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.inline_id_.Destroy();
+  this_._impl_.name_.Destroy();
+  this_._impl_.content_type_.Destroy();
+  this_._impl_.content_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL EmailTask_Attachment::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) EmailTask_Attachment(arena);
+}
+constexpr auto EmailTask_Attachment::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(EmailTask_Attachment),
+                                            alignof(EmailTask_Attachment));
+}
+constexpr auto EmailTask_Attachment::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_EmailTask_Attachment_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &EmailTask_Attachment::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<EmailTask_Attachment>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &EmailTask_Attachment::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<EmailTask_Attachment>(), &EmailTask_Attachment::ByteSizeLong,
+              &EmailTask_Attachment::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_._cached_size_),
+          false,
+      },
+      &EmailTask_Attachment::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull EmailTask_Attachment_class_data_ =
+        EmailTask_Attachment::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+EmailTask_Attachment::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&EmailTask_Attachment_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(EmailTask_Attachment_class_data_.tc_table);
+  return EmailTask_Attachment_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 4, 0, 69, 2>
+EmailTask_Attachment::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_._has_bits_),
+    0, // no _extensions_
+    9, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294967032,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    4,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    EmailTask_Attachment_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Attachment>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // optional string inline_id = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_.inline_id_)}},
+    // string name = 2;
+    {::_pbi::TcParser::FastUS1,
+     {18, 1, 0,
+      PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_.name_)}},
+    // string content_type = 3;
+    {::_pbi::TcParser::FastUS1,
+     {26, 2, 0,
+      PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_.content_type_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // optional string inline_id = 1;
+    {PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_.inline_id_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string name = 2;
+    {PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_.name_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string content_type = 3;
+    {PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_.content_type_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // bytes content = 9;
+    {PROTOBUF_FIELD_OFFSET(EmailTask_Attachment, _impl_.content_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
+  }},
+  // no aux_entries
+  {{
+    "\43\11\4\14\0\0\0\0"
+    "palm.portal.v1.EmailTask.Attachment"
+    "inline_id"
+    "name"
+    "content_type"
+  }},
+};
+PROTOBUF_NOINLINE void EmailTask_Attachment::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.EmailTask.Attachment)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.inline_id_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _impl_.content_type_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _impl_.content_.ClearNonDefaultToEmpty();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL EmailTask_Attachment::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const EmailTask_Attachment& this_ = static_cast<const EmailTask_Attachment&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL EmailTask_Attachment::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const EmailTask_Attachment& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.EmailTask.Attachment)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // optional string inline_id = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    const ::std::string& _s = this_._internal_inline_id();
+    ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+        _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.EmailTask.Attachment.inline_id");
+    target = stream->WriteStringMaybeAliased(1, _s, target);
+  }
+
+  // string name = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (!this_._internal_name().empty()) {
+      const ::std::string& _s = this_._internal_name();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.EmailTask.Attachment.name");
+      target = stream->WriteStringMaybeAliased(2, _s, target);
+    }
+  }
+
+  // string content_type = 3;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (!this_._internal_content_type().empty()) {
+      const ::std::string& _s = this_._internal_content_type();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.EmailTask.Attachment.content_type");
+      target = stream->WriteStringMaybeAliased(3, _s, target);
+    }
+  }
+
+  // bytes content = 9;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (!this_._internal_content().empty()) {
+      const ::std::string& _s = this_._internal_content();
+      target = stream->WriteBytesMaybeAliased(9, _s, target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.EmailTask.Attachment)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t EmailTask_Attachment::ByteSizeLong(const MessageLite& base) {
+  const EmailTask_Attachment& this_ = static_cast<const EmailTask_Attachment&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t EmailTask_Attachment::ByteSizeLong() const {
+  const EmailTask_Attachment& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.EmailTask.Attachment)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    // optional string inline_id = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                      this_._internal_inline_id());
+    }
+    // string name = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_name().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_name());
+      }
+    }
+    // string content_type = 3;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (!this_._internal_content_type().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_content_type());
+      }
+    }
+    // bytes content = 9;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!this_._internal_content().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
+                                        this_._internal_content());
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void EmailTask_Attachment::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<EmailTask_Attachment*>(&to_msg);
+  auto& from = static_cast<const EmailTask_Attachment&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.EmailTask.Attachment)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000000fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _this->_internal_set_inline_id(from._internal_inline_id());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_name().empty()) {
+        _this->_internal_set_name(from._internal_name());
+      } else {
+        if (_this->_impl_.name_.IsDefault()) {
+          _this->_internal_set_name("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (!from._internal_content_type().empty()) {
+        _this->_internal_set_content_type(from._internal_content_type());
+      } else {
+        if (_this->_impl_.content_type_.IsDefault()) {
+          _this->_internal_set_content_type("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!from._internal_content().empty()) {
+        _this->_internal_set_content(from._internal_content());
+      } else {
+        if (_this->_impl_.content_.IsDefault()) {
+          _this->_internal_set_content("");
+        }
+      }
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void EmailTask_Attachment::CopyFrom(const EmailTask_Attachment& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.EmailTask.Attachment)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void EmailTask_Attachment::InternalSwap(EmailTask_Attachment* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.inline_id_, &other->_impl_.inline_id_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.content_type_, &other->_impl_.content_type_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.content_, &other->_impl_.content_, arena);
+}
+
+::google::protobuf::Metadata EmailTask_Attachment::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class EmailTask::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<EmailTask>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(EmailTask, _impl_._has_bits_);
+};
+
+EmailTask::EmailTask(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, EmailTask_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.EmailTask)
+}
+PROTOBUF_NDEBUG_INLINE EmailTask::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::palm::portal::v1::EmailTask& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        to_{visibility, arena, from.to_},
+        cc_{visibility, arena, from.cc_},
+        bcc_{visibility, arena, from.bcc_},
+        subject_(arena, from.subject_),
+        attachments_{visibility, arena, from.attachments_} {}
+
+EmailTask::EmailTask(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const EmailTask& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, EmailTask_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  EmailTask* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.reply_to_ = (CheckHasBit(cached_has_bits, 0x00000010U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.reply_to_)
+                : nullptr;
+  _impl_.body_ = (CheckHasBit(cached_has_bits, 0x00000020U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.body_)
+                : nullptr;
+
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.EmailTask)
+}
+PROTOBUF_NDEBUG_INLINE EmailTask::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        to_{visibility, arena},
+        cc_{visibility, arena},
+        bcc_{visibility, arena},
+        subject_(arena),
+        attachments_{visibility, arena} {}
+
+inline void EmailTask::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, reply_to_),
+           0,
+           offsetof(Impl_, body_) -
+               offsetof(Impl_, reply_to_) +
+               sizeof(Impl_::body_));
+}
+EmailTask::~EmailTask() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.EmailTask)
+  SharedDtor(*this);
+}
+inline void EmailTask::SharedDtor(MessageLite& self) {
+  EmailTask& this_ = static_cast<EmailTask&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.subject_.Destroy();
+  delete this_._impl_.reply_to_;
+  delete this_._impl_.body_;
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL EmailTask::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) EmailTask(arena);
+}
+constexpr auto EmailTask::InternalNewImpl_() {
+  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.to_) +
+          decltype(EmailTask::_impl_.to_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.cc_) +
+          decltype(EmailTask::_impl_.cc_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.bcc_) +
+          decltype(EmailTask::_impl_.bcc_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.attachments_) +
+          decltype(EmailTask::_impl_.attachments_)::
+              InternalGetArenaOffset(
+                  ::google::protobuf::Message::internal_visibility()),
+  });
+  if (arena_bits.has_value()) {
+    return ::google::protobuf::internal::MessageCreator::CopyInit(
+        sizeof(EmailTask), alignof(EmailTask), *arena_bits);
+  } else {
+    return ::google::protobuf::internal::MessageCreator(&EmailTask::PlacementNew_,
+                                 sizeof(EmailTask),
+                                 alignof(EmailTask));
+  }
+}
+constexpr auto EmailTask::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_EmailTask_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &EmailTask::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<EmailTask>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &EmailTask::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<EmailTask>(), &EmailTask::ByteSizeLong,
+              &EmailTask::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(EmailTask, _impl_._cached_size_),
+          false,
+      },
+      &EmailTask::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull EmailTask_class_data_ =
+        EmailTask::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+EmailTask::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&EmailTask_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(EmailTask_class_data_.tc_table);
+  return EmailTask_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<2, 7, 6, 40, 2>
+EmailTask::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(EmailTask, _impl_._has_bits_),
+    0, // no _extensions_
+    19, 24,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294702064,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    7,  // num_field_entries
+    6,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    EmailTask_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    // repeated .palm.portal.v1.EmailTask.Address bcc = 4;
+    {::_pbi::TcParser::FastMtR1,
+     {34, 2, 3,
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.bcc_)}},
+    // repeated .palm.portal.v1.EmailTask.Address to = 1;
+    {::_pbi::TcParser::FastMtR1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.to_)}},
+    // optional .palm.portal.v1.EmailTask.Address reply_to = 2;
+    {::_pbi::TcParser::FastMtS1,
+     {18, 4, 1,
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.reply_to_)}},
+    // repeated .palm.portal.v1.EmailTask.Address cc = 3;
+    {::_pbi::TcParser::FastMtR1,
+     {26, 1, 2,
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.cc_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // repeated .palm.portal.v1.EmailTask.Address to = 1;
+    {PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.to_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // optional .palm.portal.v1.EmailTask.Address reply_to = 2;
+    {PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.reply_to_), _Internal::kHasBitsOffset + 4, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .palm.portal.v1.EmailTask.Address cc = 3;
+    {PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.cc_), _Internal::kHasBitsOffset + 1, 2, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .palm.portal.v1.EmailTask.Address bcc = 4;
+    {PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.bcc_), _Internal::kHasBitsOffset + 2, 3, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+    // string subject = 11;
+    {PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.subject_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .palm.portal.v1.EmailTask.Body body = 12;
+    {PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.body_), _Internal::kHasBitsOffset + 5, 4, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // repeated .palm.portal.v1.EmailTask.Attachment attachments = 19;
+    {PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.attachments_), _Internal::kHasBitsOffset + 6, 5, (0 | ::_fl::kFcRepeated | ::_fl::kMessage | ::_fl::kTvTable)},
+  }},
+  {{
+      {::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Address>()},
+      {::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Address>()},
+      {::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Address>()},
+      {::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Address>()},
+      {::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Body>()},
+      {::_pbi::TcParser::GetTable<::palm::portal::v1::EmailTask_Attachment>()},
+  }},
+  {{
+    "\30\0\0\0\0\7\0\0"
+    "palm.portal.v1.EmailTask"
+    "subject"
+  }},
+};
+PROTOBUF_NOINLINE void EmailTask::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.EmailTask)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _impl_.to_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _impl_.cc_.Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      _impl_.bcc_.Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      _impl_.subject_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      ABSL_DCHECK(_impl_.reply_to_ != nullptr);
+      _impl_.reply_to_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      ABSL_DCHECK(_impl_.body_ != nullptr);
+      _impl_.body_->Clear();
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000040U)) {
+      _impl_.attachments_.Clear();
+    }
+  }
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL EmailTask::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const EmailTask& this_ = static_cast<const EmailTask&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL EmailTask::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const EmailTask& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.EmailTask)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // repeated .palm.portal.v1.EmailTask.Address to = 1;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_to_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_to().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              1, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // optional .palm.portal.v1.EmailTask.Address reply_to = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        2, *this_._impl_.reply_to_, this_._impl_.reply_to_->GetCachedSize(), target,
+        stream);
+  }
+
+  // repeated .palm.portal.v1.EmailTask.Address cc = 3;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_cc_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_cc().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              3, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // repeated .palm.portal.v1.EmailTask.Address bcc = 4;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_bcc_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_bcc().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              4, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  // string subject = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (!this_._internal_subject().empty()) {
+      const ::std::string& _s = this_._internal_subject();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.EmailTask.subject");
+      target = stream->WriteStringMaybeAliased(11, _s, target);
+    }
+  }
+
+  // .palm.portal.v1.EmailTask.Body body = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        12, *this_._impl_.body_, this_._impl_.body_->GetCachedSize(), target,
+        stream);
+  }
+
+  // repeated .palm.portal.v1.EmailTask.Attachment attachments = 19;
+  if (CheckHasBitForRepeated(cached_has_bits, 0x00000040U)) {
+    for (unsigned i = 0, n = static_cast<unsigned>(
+                             this_._internal_attachments_size());
+         i < n; i++) {
+      const auto& repfield = this_._internal_attachments().Get(i);
+      target =
+          ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+              19, repfield, repfield.GetCachedSize(),
+              target, stream);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.EmailTask)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t EmailTask::ByteSizeLong(const MessageLite& base) {
+  const EmailTask& this_ = static_cast<const EmailTask&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t EmailTask::ByteSizeLong() const {
+  const EmailTask& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.EmailTask)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
+    // repeated .palm.portal.v1.EmailTask.Address to = 1;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      total_size += 1UL * this_._internal_to_size();
+      for (const auto& msg : this_._internal_to()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // repeated .palm.portal.v1.EmailTask.Address cc = 3;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      total_size += 1UL * this_._internal_cc_size();
+      for (const auto& msg : this_._internal_cc()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // repeated .palm.portal.v1.EmailTask.Address bcc = 4;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      total_size += 1UL * this_._internal_bcc_size();
+      for (const auto& msg : this_._internal_bcc()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+    // string subject = 11;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!this_._internal_subject().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_subject());
+      }
+    }
+    // optional .palm.portal.v1.EmailTask.Address reply_to = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.reply_to_);
+    }
+    // .palm.portal.v1.EmailTask.Body body = 12;
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.body_);
+    }
+    // repeated .palm.portal.v1.EmailTask.Attachment attachments = 19;
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000040U)) {
+      total_size += 2UL * this_._internal_attachments_size();
+      for (const auto& msg : this_._internal_attachments()) {
+        total_size += ::google::protobuf::internal::WireFormatLite::MessageSize(msg);
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void EmailTask::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<EmailTask*>(&to_msg);
+  auto& from = static_cast<const EmailTask&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  ::google::protobuf::Arena* arena = _this->GetArena();
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.EmailTask)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x0000007fU)) {
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
+      _this->_internal_mutable_to()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_to());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000002U)) {
+      _this->_internal_mutable_cc()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_cc());
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000004U)) {
+      _this->_internal_mutable_bcc()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_bcc());
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (!from._internal_subject().empty()) {
+        _this->_internal_set_subject(from._internal_subject());
+      } else {
+        if (_this->_impl_.subject_.IsDefault()) {
+          _this->_internal_set_subject("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      ABSL_DCHECK(from._impl_.reply_to_ != nullptr);
+      if (_this->_impl_.reply_to_ == nullptr) {
+        _this->_impl_.reply_to_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.reply_to_);
+      } else {
+        _this->_impl_.reply_to_->MergeFrom(*from._impl_.reply_to_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      ABSL_DCHECK(from._impl_.body_ != nullptr);
+      if (_this->_impl_.body_ == nullptr) {
+        _this->_impl_.body_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.body_);
+      } else {
+        _this->_impl_.body_->MergeFrom(*from._impl_.body_);
+      }
+    }
+    if (CheckHasBitForRepeated(cached_has_bits, 0x00000040U)) {
+      _this->_internal_mutable_attachments()->InternalMergeFromWithArena(
+          ::google::protobuf::MessageLite::internal_visibility(), arena,
+          from._internal_attachments());
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void EmailTask::CopyFrom(const EmailTask& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.EmailTask)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void EmailTask::InternalSwap(EmailTask* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  _impl_.to_.InternalSwap(&other->_impl_.to_);
+  _impl_.cc_.InternalSwap(&other->_impl_.cc_);
+  _impl_.bcc_.InternalSwap(&other->_impl_.bcc_);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.subject_, &other->_impl_.subject_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.body_)
+      + sizeof(EmailTask::_impl_.body_)
+      - PROTOBUF_FIELD_OFFSET(EmailTask, _impl_.reply_to_)>(
+          reinterpret_cast<char*>(&_impl_.reply_to_),
+          reinterpret_cast<char*>(&other->_impl_.reply_to_));
+  _impl_.attachments_.InternalSwap(&other->_impl_.attachments_);
+}
+
+::google::protobuf::Metadata EmailTask::GetMetadata() const {
+  return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
+}
+// ===================================================================
+
+class CupsTask::_Internal {
+ public:
+  using HasBits =
+      decltype(::std::declval<CupsTask>()._impl_._has_bits_);
+  static constexpr ::int32_t kHasBitsOffset =
+      8 * PROTOBUF_FIELD_OFFSET(CupsTask, _impl_._has_bits_);
+};
+
+CupsTask::CupsTask(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, CupsTask_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  SharedCtor(arena);
+  // @@protoc_insertion_point(arena_constructor:palm.portal.v1.CupsTask)
+}
+PROTOBUF_NDEBUG_INLINE CupsTask::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
+    [[maybe_unused]] const ::palm::portal::v1::CupsTask& from_msg)
+      : _has_bits_{from._has_bits_},
+        _cached_size_{0},
+        name_(arena, from.name_),
+        document_(arena, from.document_) {}
+
+CupsTask::CupsTask(
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
+    const CupsTask& from)
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+    : ::google::protobuf::Message(arena, CupsTask_class_data_.base()) {
+#else   // PROTOBUF_CUSTOM_VTABLE
+    : ::google::protobuf::Message(arena) {
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  CupsTask* const _this = this;
+  (void)_this;
+  _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+  new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::memcpy(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, number_up_),
+           reinterpret_cast<const char*>(&from._impl_) +
+               offsetof(Impl_, number_up_),
+           offsetof(Impl_, sides_) -
+               offsetof(Impl_, number_up_) +
+               sizeof(Impl_::sides_));
+
+  // @@protoc_insertion_point(copy_constructor:palm.portal.v1.CupsTask)
+}
+PROTOBUF_NDEBUG_INLINE CupsTask::Impl_::Impl_(
+    [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
+    [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+      : _cached_size_{0},
+        name_(arena),
+        document_(arena) {}
+
+inline void CupsTask::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+  new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, number_up_),
+           0,
+           offsetof(Impl_, sides_) -
+               offsetof(Impl_, number_up_) +
+               sizeof(Impl_::sides_));
+}
+CupsTask::~CupsTask() {
+  // @@protoc_insertion_point(destructor:palm.portal.v1.CupsTask)
+  SharedDtor(*this);
+}
+inline void CupsTask::SharedDtor(MessageLite& self) {
+  CupsTask& this_ = static_cast<CupsTask&>(self);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
+  ABSL_DCHECK(this_.GetArena() == nullptr);
+  this_._impl_.name_.Destroy();
+  this_._impl_.document_.Destroy();
+  this_._impl_.~Impl_();
+}
+
+inline void* PROTOBUF_NONNULL CupsTask::PlacementNew_(
+    const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
+    ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
+  return ::new (mem) CupsTask(arena);
+}
+constexpr auto CupsTask::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(CupsTask),
+                                            alignof(CupsTask));
+}
+constexpr auto CupsTask::InternalGenerateClassData_() {
+  return ::google::protobuf::internal::ClassDataFull{
+      ::google::protobuf::internal::ClassData{
+          &_CupsTask_default_instance_._instance,
+          &_table_.header,
+          nullptr,  // OnDemandRegisterArenaDtor
+          nullptr,  // IsInitialized
+          &CupsTask::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<CupsTask>(),
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+          &CupsTask::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<CupsTask>(), &CupsTask::ByteSizeLong,
+              &CupsTask::_InternalSerialize,
+#endif  // PROTOBUF_CUSTOM_VTABLE
+          PROTOBUF_FIELD_OFFSET(CupsTask, _impl_._cached_size_),
+          false,
+      },
+      &CupsTask::kDescriptorMethods,
+      &descriptor_table_portal_2eproto,
+      nullptr,  // tracker
+  };
+}
+
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
+    ::google::protobuf::internal::ClassDataFull CupsTask_class_data_ =
+        CupsTask::InternalGenerateClassData_();
+
+PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
+CupsTask::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&CupsTask_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(CupsTask_class_data_.tc_table);
+  return CupsTask_class_data_.base();
+}
+PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
+const ::_pbi::TcParseTable<4, 9, 0, 44, 2>
+CupsTask::_table_ = {
+  {
+    PROTOBUF_FIELD_OFFSET(CupsTask, _impl_._has_bits_),
+    0, // no _extensions_
+    15, 120,  // max_field_number, fast_idx_mask
+    offsetof(decltype(_table_), field_lookup_table),
+    4294935164,  // skipmap
+    offsetof(decltype(_table_), field_entries),
+    9,  // num_field_entries
+    0,  // num_aux_entries
+    offsetof(decltype(_table_), field_names),  // no aux_entries
+    CupsTask_class_data_.base(),
+    nullptr,  // post_loop_handler
+    ::_pbi::TcParser::GenericFallback,  // fallback
+    #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
+    ::_pbi::TcParser::GetTable<::palm::portal::v1::CupsTask>(),  // to_prefetch
+    #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
+  }, {{
+    {::_pbi::TcParser::MiniParse, {}},
+    // string name = 1;
+    {::_pbi::TcParser::FastUS1,
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.name_)}},
+    // bytes document = 2;
+    {::_pbi::TcParser::FastBS1,
+     {18, 1, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.document_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
+    // uint32 number_up = 8;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CupsTask, _impl_.number_up_), 2>(),
+     {64, 2, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.number_up_)}},
+    // uint32 copies = 9;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CupsTask, _impl_.copies_), 3>(),
+     {72, 3, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.copies_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    // .palm.portal.v1.CupsTask.JobSheet job_sheet = 11;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CupsTask, _impl_.job_sheet_), 4>(),
+     {88, 4, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.job_sheet_)}},
+    // .palm.portal.v1.CupsTask.Media media = 12;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CupsTask, _impl_.media_), 5>(),
+     {96, 5, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.media_)}},
+    // .palm.portal.v1.CupsTask.Orientation orientation = 13;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CupsTask, _impl_.orientation_), 6>(),
+     {104, 6, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.orientation_)}},
+    // .palm.portal.v1.CupsTask.Quality quality = 14;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CupsTask, _impl_.quality_), 7>(),
+     {112, 7, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.quality_)}},
+    // .palm.portal.v1.CupsTask.Sides sides = 15;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(CupsTask, _impl_.sides_), 8>(),
+     {120, 8, 0,
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.sides_)}},
+  }}, {{
+    65535, 65535
+  }}, {{
+    // string name = 1;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.name_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // bytes document = 2;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.document_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
+    // uint32 number_up = 8;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.number_up_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
+    // uint32 copies = 9;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.copies_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kUInt32)},
+    // .palm.portal.v1.CupsTask.JobSheet job_sheet = 11;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.job_sheet_), _Internal::kHasBitsOffset + 4, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    // .palm.portal.v1.CupsTask.Media media = 12;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.media_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    // .palm.portal.v1.CupsTask.Orientation orientation = 13;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.orientation_), _Internal::kHasBitsOffset + 6, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    // .palm.portal.v1.CupsTask.Quality quality = 14;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.quality_), _Internal::kHasBitsOffset + 7, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+    // .palm.portal.v1.CupsTask.Sides sides = 15;
+    {PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.sides_), _Internal::kHasBitsOffset + 8, 0, (0 | ::_fl::kFcOptional | ::_fl::kOpenEnum)},
+  }},
+  // no aux_entries
+  {{
+    "\27\4\0\0\0\0\0\0\0\0\0\0\0\0\0\0"
+    "palm.portal.v1.CupsTask"
+    "name"
+  }},
+};
+PROTOBUF_NOINLINE void CupsTask::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.portal.v1.CupsTask)
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.name_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      _impl_.document_.ClearNonDefaultToEmpty();
+    }
+  }
+  if (BatchCheckHasBit(cached_has_bits, 0x000000fcU)) {
+    ::memset(&_impl_.number_up_, 0, static_cast<::size_t>(
+        reinterpret_cast<char*>(&_impl_.quality_) -
+        reinterpret_cast<char*>(&_impl_.number_up_)) + sizeof(_impl_.quality_));
+  }
+  _impl_.sides_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::uint8_t* PROTOBUF_NONNULL CupsTask::_InternalSerialize(
+    const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
+  const CupsTask& this_ = static_cast<const CupsTask&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::uint8_t* PROTOBUF_NONNULL CupsTask::_InternalSerialize(
+    ::uint8_t* PROTOBUF_NONNULL target,
+    ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
+  const CupsTask& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    this_.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(serialize_to_array_start:palm.portal.v1.CupsTask)
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = this_._impl_._has_bits_[0];
+  // string name = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (!this_._internal_name().empty()) {
+      const ::std::string& _s = this_._internal_name();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.portal.v1.CupsTask.name");
+      target = stream->WriteStringMaybeAliased(1, _s, target);
+    }
+  }
+
+  // bytes document = 2;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (!this_._internal_document().empty()) {
+      const ::std::string& _s = this_._internal_document();
+      target = stream->WriteBytesMaybeAliased(2, _s, target);
+    }
+  }
+
+  // uint32 number_up = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (this_._internal_number_up() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          8, this_._internal_number_up(), target);
+    }
+  }
+
+  // uint32 copies = 9;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    if (this_._internal_copies() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteUInt32ToArray(
+          9, this_._internal_copies(), target);
+    }
+  }
+
+  // .palm.portal.v1.CupsTask.JobSheet job_sheet = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    if (this_._internal_job_sheet() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteEnumToArray(
+          11, this_._internal_job_sheet(), target);
+    }
+  }
+
+  // .palm.portal.v1.CupsTask.Media media = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (this_._internal_media() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteEnumToArray(
+          12, this_._internal_media(), target);
+    }
+  }
+
+  // .palm.portal.v1.CupsTask.Orientation orientation = 13;
+  if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+    if (this_._internal_orientation() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteEnumToArray(
+          13, this_._internal_orientation(), target);
+    }
+  }
+
+  // .palm.portal.v1.CupsTask.Quality quality = 14;
+  if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+    if (this_._internal_quality() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteEnumToArray(
+          14, this_._internal_quality(), target);
+    }
+  }
+
+  // .palm.portal.v1.CupsTask.Sides sides = 15;
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (this_._internal_sides() != 0) {
+      target = stream->EnsureSpace(target);
+      target = ::_pbi::WireFormatLite::WriteEnumToArray(
+          15, this_._internal_sides(), target);
+    }
+  }
+
+  if (ABSL_PREDICT_FALSE(this_._internal_metadata_.have_unknown_fields())) {
+    target =
+        ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+            this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:palm.portal.v1.CupsTask)
+  return target;
+}
+
+#if defined(PROTOBUF_CUSTOM_VTABLE)
+::size_t CupsTask::ByteSizeLong(const MessageLite& base) {
+  const CupsTask& this_ = static_cast<const CupsTask&>(base);
+#else   // PROTOBUF_CUSTOM_VTABLE
+::size_t CupsTask::ByteSizeLong() const {
+  const CupsTask& this_ = *this;
+#endif  // PROTOBUF_CUSTOM_VTABLE
+  // @@protoc_insertion_point(message_byte_size_start:palm.portal.v1.CupsTask)
+  ::size_t total_size = 0;
+
+  ::uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void)cached_has_bits;
+
+  ::_pbi::Prefetch5LinesFrom7Lines(&this_);
+  cached_has_bits = this_._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    // string name = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_name().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_name());
+      }
+    }
+    // bytes document = 2;
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!this_._internal_document().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
+                                        this_._internal_document());
+      }
+    }
+    // uint32 number_up = 8;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (this_._internal_number_up() != 0) {
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+            this_._internal_number_up());
+      }
+    }
+    // uint32 copies = 9;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (this_._internal_copies() != 0) {
+        total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(
+            this_._internal_copies());
+      }
+    }
+    // .palm.portal.v1.CupsTask.JobSheet job_sheet = 11;
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (this_._internal_job_sheet() != 0) {
+        total_size += 1 +
+                      ::_pbi::WireFormatLite::EnumSize(this_._internal_job_sheet());
+      }
+    }
+    // .palm.portal.v1.CupsTask.Media media = 12;
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (this_._internal_media() != 0) {
+        total_size += 1 +
+                      ::_pbi::WireFormatLite::EnumSize(this_._internal_media());
+      }
+    }
+    // .palm.portal.v1.CupsTask.Orientation orientation = 13;
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (this_._internal_orientation() != 0) {
+        total_size += 1 +
+                      ::_pbi::WireFormatLite::EnumSize(this_._internal_orientation());
+      }
+    }
+    // .palm.portal.v1.CupsTask.Quality quality = 14;
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (this_._internal_quality() != 0) {
+        total_size += 1 +
+                      ::_pbi::WireFormatLite::EnumSize(this_._internal_quality());
+      }
+    }
+  }
+   {
+    // .palm.portal.v1.CupsTask.Sides sides = 15;
+    if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+      if (this_._internal_sides() != 0) {
+        total_size += 1 +
+                      ::_pbi::WireFormatLite::EnumSize(this_._internal_sides());
+      }
+    }
+  }
+  return this_.MaybeComputeUnknownFieldsSize(total_size,
+                                             &this_._impl_._cached_size_);
+}
+
+void CupsTask::MergeImpl(::google::protobuf::MessageLite& to_msg,
+                            const ::google::protobuf::MessageLite& from_msg) {
+   auto* const _this =
+      static_cast<CupsTask*>(&to_msg);
+  auto& from = static_cast<const CupsTask&>(from_msg);
+  if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
+    from.CheckHasBitConsistency();
+  }
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.portal.v1.CupsTask)
+  ABSL_DCHECK_NE(&from, _this);
+  ::uint32_t cached_has_bits = 0;
+  (void)cached_has_bits;
+
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (BatchCheckHasBit(cached_has_bits, 0x000000ffU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_name().empty()) {
+        _this->_internal_set_name(from._internal_name());
+      } else {
+        if (_this->_impl_.name_.IsDefault()) {
+          _this->_internal_set_name("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+      if (!from._internal_document().empty()) {
+        _this->_internal_set_document(from._internal_document());
+      } else {
+        if (_this->_impl_.document_.IsDefault()) {
+          _this->_internal_set_document("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (from._internal_number_up() != 0) {
+        _this->_impl_.number_up_ = from._impl_.number_up_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      if (from._internal_copies() != 0) {
+        _this->_impl_.copies_ = from._impl_.copies_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      if (from._internal_job_sheet() != 0) {
+        _this->_impl_.job_sheet_ = from._impl_.job_sheet_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (from._internal_media() != 0) {
+        _this->_impl_.media_ = from._impl_.media_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000040U)) {
+      if (from._internal_orientation() != 0) {
+        _this->_impl_.orientation_ = from._impl_.orientation_;
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000080U)) {
+      if (from._internal_quality() != 0) {
+        _this->_impl_.quality_ = from._impl_.quality_;
+      }
+    }
+  }
+  if (CheckHasBit(cached_has_bits, 0x00000100U)) {
+    if (from._internal_sides() != 0) {
+      _this->_impl_.sides_ = from._impl_.sides_;
+    }
+  }
+  _this->_impl_._has_bits_[0] |= cached_has_bits;
+  _this->_internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
+      from._internal_metadata_);
+}
+
+void CupsTask::CopyFrom(const CupsTask& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.portal.v1.CupsTask)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+
+void CupsTask::InternalSwap(CupsTask* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+  using ::std::swap;
+  auto* arena = GetArena();
+  ABSL_DCHECK_EQ(arena, other->GetArena());
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.document_, &other->_impl_.document_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.sides_)
+      + sizeof(CupsTask::_impl_.sides_)
+      - PROTOBUF_FIELD_OFFSET(CupsTask, _impl_.number_up_)>(
+          reinterpret_cast<char*>(&_impl_.number_up_),
+          reinterpret_cast<char*>(&other->_impl_.number_up_));
+}
+
+::google::protobuf::Metadata CupsTask::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // @@protoc_insertion_point(namespace_scope)
