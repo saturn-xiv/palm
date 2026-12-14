@@ -33,6 +33,7 @@ then
 fi
 
 function generate_bougainvillea() {
+    echo "generate bougainvillea..."
     local BOUGAINVILLEA_INCLUDE_DIR=$WORK_DIR/bougainvillea/include
     local BOUGAINVILLEA_SRC_DIR=$WORK_DIR/bougainvillea/src
 
@@ -60,8 +61,8 @@ function generate_bougainvillea() {
     mv $BOUGAINVILLEA_SRC_DIR/*.pb.h $BOUGAINVILLEA_INCLUDE_DIR/
 }
 
-function generate_dashboard() {
-    echo "generate dashboard protocols"
+function generate_chrysanthemum_dashboard() {
+    echo "generate chrysanthemum dashboard..."
     local target=$WORK_DIR/chrysanthemum/dashboard-webpack/src/protocols
     if [ -d $target ]
     then
@@ -78,7 +79,7 @@ function generate_dashboard() {
 }
 
 generate_bougainvillea
-generate_dashboard
+generate_chrysanthemum_dashboard
 
 echo 'done.'
 exit 0
