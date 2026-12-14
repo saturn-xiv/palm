@@ -19,30 +19,66 @@ then
     exit 1
 fi
 
-export BOUGAINVILLEA_INCLUDE_DIR=$WORK_DIR/bougainvillea/include
-export BOUGAINVILLEA_SRC_DIR=$WORK_DIR/bougainvillea/src
-
-if [[ -d $BOUGAINVILLEA_INCLUDE_DIR ]]
+if [[ ! -f $PYTHON_HOME/bin/python-grpc-tools-protoc ]]
 then
-    rm -r $BOUGAINVILLEA_INCLUDE_DIR
+    echo "Couldn't found protoc plugin for Python: pip install 'grpcio-tools~=1.82'"
+    exit 1
 fi
-mkdir -p $BOUGAINVILLEA_INCLUDE_DIR
 
-if [[ -d $BOUGAINVILLEA_SRC_DIR ]]
+#
+if [[ ! -f $(dirname $NODE_BIN)/protoc-gen-js || ! -f $(dirname $NODE_BIN)/protoc-gen-grpc-web ]]
 then
-    rm -r $BOUGAINVILLEA_SRC_DIR
+    echo "Couldn't found protoc plugin for TypeScript, please check: https://github.com/grpc/grpc-web#code-generator-plugins"
+    exit 1
 fi
-mkdir -p $BOUGAINVILLEA_SRC_DIR
 
-$VCPKG_PACKAGES_HOME/flatbuffers_x64-linux/tools/flatbuffers/flatc -o $BOUGAINVILLEA_SRC_DIR --cpp $WORK_DIR/protocols/*.fbs
-mv $BOUGAINVILLEA_SRC_DIR/*_generated.h $BOUGAINVILLEA_INCLUDE_DIR/
+function generate_bougainvillea() {
+    local BOUGAINVILLEA_INCLUDE_DIR=$WORK_DIR/bougainvillea/include
+    local BOUGAINVILLEA_SRC_DIR=$WORK_DIR/bougainvillea/src
 
-$VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/tools/protobuf/protoc \
-    --plugin=protoc-gen-grpc=$VCPKG_PACKAGES_HOME/grpc_x64-linux/tools/grpc/grpc_cpp_plugin \
-    -I $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/include/google/protobuf \
-    -I $WORK_DIR/protocols \
-    --cpp_out=$BOUGAINVILLEA_SRC_DIR --grpc_out=$BOUGAINVILLEA_SRC_DIR \
-    $WORK_DIR/protocols/*.proto
-mv $BOUGAINVILLEA_SRC_DIR/*.pb.h $BOUGAINVILLEA_INCLUDE_DIR/
+    if [[ -d $BOUGAINVILLEA_INCLUDE_DIR ]]
+    then
+        rm -r $BOUGAINVILLEA_INCLUDE_DIR
+    fi
+    mkdir -p $BOUGAINVILLEA_INCLUDE_DIR
 
+    if [[ -d $BOUGAINVILLEA_SRC_DIR ]]
+    then
+        rm -r $BOUGAINVILLEA_SRC_DIR
+    fi
+    mkdir -p $BOUGAINVILLEA_SRC_DIR
+
+    $VCPKG_PACKAGES_HOME/flatbuffers_x64-linux/tools/flatbuffers/flatc -o $BOUGAINVILLEA_SRC_DIR --cpp $WORK_DIR/protocols/*.fbs
+    mv $BOUGAINVILLEA_SRC_DIR/*_generated.h $BOUGAINVILLEA_INCLUDE_DIR/
+
+    $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/tools/protobuf/protoc \
+        --plugin=protoc-gen-grpc=$VCPKG_PACKAGES_HOME/grpc_x64-linux/tools/grpc/grpc_cpp_plugin \
+        -I $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/include/google/protobuf \
+        -I $WORK_DIR/protocols \
+        --cpp_out=$BOUGAINVILLEA_SRC_DIR --grpc_out=$BOUGAINVILLEA_SRC_DIR \
+        $WORK_DIR/protocols/*.proto
+    mv $BOUGAINVILLEA_SRC_DIR/*.pb.h $BOUGAINVILLEA_INCLUDE_DIR/
+}
+
+function generate_dashboard() {
+    echo "generate dashboard protocols"
+    local target=$WORK_DIR/chrysanthemum/dashboard-webpack/src/protocols
+    if [ -d $target ]
+    then
+        rm -r $target
+    fi
+    mkdir -p $target
+
+    $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/tools/protobuf/protoc \
+        -I $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/include/google/protobuf \
+        -I $WORK_DIR/protocols \
+        --js_out=import_style=commonjs,binary:$target \
+        --grpc-web_out=import_style=typescript,mode=grpcweb:$target \
+        $WORK_DIR/protocols/*.proto
+}
+
+generate_bougainvillea
+generate_dashboard
+
+echo 'done.'
 exit 0
