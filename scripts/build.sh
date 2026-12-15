@@ -27,7 +27,7 @@ function build_dashboard() {
     then
         npm install --silent
     fi
-    npm run build -- --logLevel silent
+    npm run build
 }
 
 function build_maven() {
@@ -37,18 +37,25 @@ function build_maven() {
 
 function build_deb() {
     local package=${PACKAGE_NAME}_$1
+    local target_dir=${TARGET_DIR}/${package}
     echo "building $package.deb"
 
-    cd ${TARGET_DIR}/${package}/
-    mkdir -p usr/share/palm/chrysanthemum
-    cp -r $WORK_DIR/chrysanthemum/dashboard-webpack/dist usr/share/palm/chrysanthemum/dashboard
+    cd $WORK_DIR/chrysanthemum/
+    mkdir -p ${target_dir}/usr/share/palm/chrysanthemum
+    cp -r dashboard-webpack/dist usr/share/palm/chrysanthemum/dashboard
+    cp -r assets locales README.md ${target_dir}/usr/share/palm/chrysanthemum/
+    mkdir -p ${target_dir}/usr/share/palm/chrysanthemum/db
+    cd db/
+    cp -r change-logs README.md ${target_dir}/usr/share/palm/chrysanthemum/db/
+    mkdir -p ${target_dir}/etc/palm/chrysanthemum
+    cp staging.properties ${target_dir}/etc/palm/chrysanthemum/liquibase/staging.properties
 
     cd $WORK_DIR/marigold/
-    mkdir -p ${TARGET_DIR}/${package}/usr/share/palm/marigold
-    cp application.properties logback.xml README.md ${TARGET_DIR}/${package}/usr/share/palm/marigold/
+    cp target/marigold-*.jar $target_dir/usr/share/palm/
+    mkdir -p ${target_dir}/etc/palm/marigold
+    cp application.properties logback.xml README.md $target_dir/etc/palm/marigold/
 
-    mkdir -p etc/palm
-    cat <<EOF >etc/palm/chrysanthemum.toml
+    cat <<EOF >$target_dir/etc/palm/chrysanthemum/config.toml
 [http]
 cookie-key="openssl rand -base64 64"
 
@@ -62,8 +69,8 @@ cookie-key="openssl rand -base64 64"
 
 EOF
 
-    mkdir -p DEBIAN
-    cat <<EOF > DEBIAN/control
+    mkdir -p $target_dir/DEBIAN
+    cat <<EOF > $target_dir/DEBIAN/control
 Package: palm
 Version: $(date +"%Y.%-m.%-d")-$(git rev-parse --short HEAD)
 Architecture: ${1}
