@@ -8,7 +8,7 @@ RUN pacman-key --init \
 
 RUN pacman bzip2 bzip3 p7zip unarchiver \
     git subversion screen vim wget zsh man-db man-pages \
-    pwgen sshpass openssl openssh rsync zip unzip tree tmux asciidoc doxygen cpio net-tools bind-tools \
+    pwgen sshpass openssl openssh rsync zip unzip tree tmux asciidoc doxygen cpio net-tools nethogs bind-tools \
     -S --needed --noconfirm && pacman -Scc --noconfirm
 RUN pacman imagemagick ffmpeg xorg-font-util \
     pandoc graphviz \
@@ -37,7 +37,7 @@ RUN pacman wqy-bitmapfont wqy-microhei wqy-zenhei \
     -S --needed --noconfirm && pacman -Scc --noconfirm
 RUN pacman texlive -S --needed --noconfirm && pacman -Scc --noconfirm
 RUN pacman texlive-lang -S --needed --noconfirm && pacman -Scc --noconfirm
-RUN pacman nerd-fonts -S --needed --noconfirm && pacman -Scc --noconfirm
+RUN pacman nerd-fonts noto-fonts noto-fonts-cjk noto-fonts-emoji noto-fonts-emoji-3d noto-fonts-extra -S --needed --noconfirm && pacman -Scc --noconfirm
 
 RUN echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && locale-gen
 RUN useradd -s /bin/zsh -m deploy
