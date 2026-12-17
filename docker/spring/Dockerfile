@@ -60,7 +60,7 @@ RUN git clone https://aur.archlinux.org/ttf-arphic-tex-extra.git $HOME/downloads
     && sudo pacman -U --noconfirm ttf-arphic-tex-extra-${ARPHIC_TTF_VERSION}-any.pkg.tar.zst
 
 # https://github.com/envoyproxy/envoy
-ENV ENVOY_VERSION="1.40.1"
+ENV ENVOY_VERSION="1.40.2"
 RUN wget -q -O $HOME/downloads/envoy https://github.com/envoyproxy/envoy/releases/download/v${ENVOY_VERSION}/envoy-${ENVOY_VERSION}-linux-x86_64 \
     && sudo cp $HOME/downloads/envoy /usr/local/bin/ \
     && sudo chmod +x /usr/local/bin/envoy
@@ -73,13 +73,13 @@ RUN wget -q -O $HOME/downloads/composer https://getcomposer.org/installer \
 RUN echo 'export PATH=$HOME/.config/composer/vendor/bin:$PATH' >> $HOME/.zshrc
 
 # https://github.com/bazelbuild/bazelisk
-ENV BAZEL_VERSION="v1.30.0"
+ENV BAZEL_VERSION="v1.31.0"
 RUN wget -q -O $HOME/downloads/bazel https://github.com/bazelbuild/bazelisk/releases/download/${BAZEL_VERSION}/bazelisk-linux-amd64 \
     && sudo cp $HOME/downloads/bazel /usr/local/bin && sudo chmod +x /usr/local/bin/bazel
 
 # https://github.com/seaweedfs/seaweedfs/tags
 # https://github.com/seaweedfs/seaweedfs/wiki/Quick-Start-with-weed-mini
-ENV SEAWEEDFS_VERSION="4.53"
+ENV SEAWEEDFS_VERSION="4.58"
 RUN wget -q -P $HOME/downloads/ https://github.com/seaweedfs/seaweedfs/releases/download/${SEAWEEDFS_VERSION}/linux_amd64.tar.gz \
     && cd $HOME/downloads/ \
     && tar xf linux_amd64.tar.gz \
@@ -144,13 +144,13 @@ RUN wget -q -P $HOME/downloads https://github.com/asdf-vm/asdf/releases/download
     && rm $HOME/downloads/asdf \
     && echo 'export PATH=${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH' >> $HOME/.zshrc
 
-RUN zsh -c "source $HOME/.zshrc && asdf plugin add erlang && asdf install erlang 29.1.2 && asdf set --home erlang 29.1.2"
+RUN zsh -c "source $HOME/.zshrc && asdf plugin add erlang && asdf install erlang 29.2 && asdf set --home erlang 29.2"
 RUN zsh -c "source $HOME/.zshrc && asdf plugin add elixir && asdf install elixir 1.20.5-otp-29 && asdf set --home elixir 1.20.5-otp-29"
 RUN echo "export HEX_HTTP_CONCURRENCY=1" >> $HOME/.zshrc && echo "export HEX_HTTP_TIMEOUT=120" >> $HOME/.zshrc
 # https://thrift.apache.org/lib/java.html
-RUN zsh -c "source $HOME/.zshrc && asdf plugin add java && asdf install java corretto-27.0.1.0.11 && asdf set --home java corretto-27.0.1.0.11"
+RUN zsh -c "source $HOME/.zshrc && asdf plugin add java && asdf install java latest:corretto-27 && asdf set --home java latest:corretto-27"
 # https://docs.gradle.org/current/userguide/compatibility.html
-RUN zsh -c "source $HOME/.zshrc && asdf plugin add gradle && asdf install gradle 9.9.0 && asdf set --home gradle 9.9.0"
+RUN zsh -c "source $HOME/.zshrc && asdf plugin add gradle && asdf install gradle 9.9.4 && asdf set --home gradle 9.9.4"
 RUN zsh -c "source $HOME/.zshrc && asdf plugin add maven && asdf install maven latest && asdf set --home maven latest"
 
 RUN zsh -c "source $HOME/.zshrc && asdf plugin add golang && asdf install golang latest && asdf set --home golang latest"
@@ -240,7 +240,7 @@ RUN tar xf $HOME/downloads/opensearch-${OPENSEARCH_VERSION}-linux-x64.tar.gz -C 
     && bin/opensearch-plugin install https://github.com/aparo/opensearch-analysis-pinyin/releases/download/${OPENSEARCH_VERSION}/opensearch-analysis-pinyin.zip
 
 # https://github.com/grpc/grpc
-ENV GRPC_VERSION="v1.84.0"
+ENV GRPC_VERSION="v1.86.1"
 RUN git clone -b $GRPC_VERSION https://github.com/grpc/grpc.git $HOME/downloads/grpc
 RUN cd $HOME/downloads/grpc/ && git submodule update --init --recursive
 # ENV PROTOBUF_VERSION "v3.21.8"
@@ -249,9 +249,9 @@ RUN cd $HOME/downloads/grpc/ && git submodule update --init --recursive
 #     && git submodule update --init --recursive
 RUN zsh -c "source $HOME/.zshrc \
     && mkdir -pv $HOME/build/grpc \
-    && cmake -DCMAKE_BUILD_TYPE=Release -G Ninja \
-    -DgRPC_INSTALL=ON -DgRPC_SSL_PROVIDER=package -DgRPC_BUILD_TESTS=OFF \
-    -DCMAKE_INSTALL_PREFIX=$HOME/.local -B $HOME/build/grpc -S $HOME/downloads/grpc \
+    && cmake -DCMAKE_CXX_STANDARD=17 -DCMAKE_CXX_STANDARD_REQUIRED=ON -DCMAKE_BUILD_TYPE=Release -G Ninja \
+      -DgRPC_INSTALL=ON -DgRPC_BUILD_TESTS=OFF \
+      -DCMAKE_INSTALL_PREFIX=$HOME/.local -B $HOME/build/grpc -S $HOME/downloads/grpc \
     && cmake --build $HOME/build/grpc \
     && cmake --install $HOME/build/grpc \
     && rm -r $HOME/build/grpc"
@@ -272,13 +272,13 @@ RUN mkdir -p $HOME/build/protobuf-javascript \
 
 # https://repo1.maven.org/maven2/io/grpc/protoc-gen-grpc-java/
 # https://github.com/grpc/grpc-java
-ENV GRPC_JAVA_PLUGIN_VERSION="1.85.1"
+ENV GRPC_JAVA_PLUGIN_VERSION="1.86.0"
 RUN wget -q -O $HOME/.local/bin/grpc_java_plugin \
     https://repo1.maven.org/maven2/io/grpc/protoc-gen-grpc-java/${GRPC_JAVA_PLUGIN_VERSION}/protoc-gen-grpc-java-${GRPC_JAVA_PLUGIN_VERSION}-linux-x86_64.exe
 RUN chmod +x $HOME/.local/bin/grpc_java_plugin
 
 # https://github.com/google/flatbuffers
-ENV FLATBUFFERS_VERSION="v25.12.19-2026-02-06-03fffb2"
+ENV FLATBUFFERS_VERSION="v26.12.11"
 RUN git clone -b $FLATBUFFERS_VERSION https://github.com/google/flatbuffers.git $HOME/downloads/flatbuffers
 RUN zsh -c "source $HOME/.zshrc \
     && mkdir -pv $HOME/build/flatbuffers \
