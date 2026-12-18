@@ -28,7 +28,7 @@ fi
 #
 if [[ ! -f $(dirname $NODE_BIN)/protoc-gen-js || ! -f $(dirname $NODE_BIN)/protoc-gen-grpc-web ]]
 then
-    echo "Couldn't found protoc plugin for TypeScript, please check: https://github.com/grpc/grpc-web#code-generator-plugins"
+	echo "Couldn't found protoc plugin for TypeScript in $(dirname $NODE_BIN), please check: https://github.com/grpc/grpc-web#code-generator-plugins"
     exit 1
 fi
 

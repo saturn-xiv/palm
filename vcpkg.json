@@ -29,7 +29,6 @@
     { "name": "protobuf", "features": ["libprotoc"] },
     { "name": "grpc", "features": ["codegen"] },
     "flatbuffers",
-    { "name": "cppgraphqlgen", "features": ["schemagen", "rapidjson"] },
     "catch2"
   ]
 }

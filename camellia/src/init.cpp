@@ -5,7 +5,6 @@
 
 #include <absl/log/initialize.h>
 #include <flatbuffers/flatbuffers.h>
-#include <graphqlservice/internal/Version.h>
 #include <grpcpp/grpcpp.h>
 #include <hiredis/hiredis.h>
 #include <libpq-fe.h>
@@ -16,6 +15,8 @@
 #include <tink/config/tink_config.h>
 #include <tink/jwt/jwt_mac_config.h>
 #include <tink/version.h>
+
+// #include <graphqlservice/internal/Version.h>
 
 bool camellia::init(bool debug) {
   absl::InitializeLog();
@@ -42,7 +43,7 @@ bool camellia::init(bool debug) {
         google::protobuf::internal::VersionString(GOOGLE_PROTOBUF_VERSION));
     spdlog::debug("gRPC v{}", grpc::Version());
   }
-  spdlog::debug("GraphQL v{}", graphql::internal::FullVersion);
+  // spdlog::debug("GraphQL v{}", graphql::internal::FullVersion);
   if (sodium_init() < 0) {
     spdlog::error(
         "the libsodium couldn't be initialized; it is not safe to use");
