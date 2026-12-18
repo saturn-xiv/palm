@@ -1,0 +1,28 @@
+- name: Create certs.d folder
+  become: true
+  ansible.builtin.file:
+    path: /etc/containerd/certs.d/{{ app_docker_registry_host }}
+    state: directory
+    mode: "0755"
+
+- name: Upload hosts.toml
+  become: true
+  ansible.builtin.template:
+    src: kubernetes.list.j2
+    dest: /etc/containerd/certs.d/{{ app_docker_registry_host }}/hosts.toml
+    mode: "0644"
+
+- name: Add certs.d for containerd service
+  ansible.builtin.blockinfile:
+    path: /etc/containerd/config.toml
+    marker: "# {mark} registry servers"
+    block: |
+      [plugins."io.containerd.grpc.v1.cri".registry]
+        config_path = "/etc/containerd/certs.d"
+
+- name: Restart containerd service
+  become: true
+  ansible.builtin.systemd_service:
+    name: containerd.service
+    state: restarted
+    daemon_reload: true

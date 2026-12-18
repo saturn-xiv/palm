@@ -6,6 +6,7 @@
     - ubuntu
     - random-passwords
     - docker
+    # - docker-registry
   environment:
     # http_proxy: "http://172.26.176.222:8000"
     # https_proxy: "http://172.26.176.222:8000"
