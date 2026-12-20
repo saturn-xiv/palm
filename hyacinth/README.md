@@ -12,8 +12,7 @@ $ source $PWD/tmp/python/bin/activate
 $ cd hyacinth/
 # Install dependencies for development
 > python3 -m pip install -e .
-# start rpc server
-> python3 -m hyacinth -d -p 11002
+> python3 -m hyacinth -h
 
 # Install for production
 > pip install build
