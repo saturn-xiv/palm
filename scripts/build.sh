@@ -16,7 +16,8 @@ mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
 
 # https://github.com/tink-crypto/tink-cc/blob/main/cmake/TinkWorkspace.cmake
 function build_cpp() {
-  cmake -DTINK_CXX_STANDARD=17 -DTINK_USE_INSTALLED_ABSEIL=ON -DTINK_USE_INSTALLED_PROTOBUF=ON -DTINK_USE_SYSTEM_OPENSSL=ON -DTINK_BUILD_TESTS=OFF --preset=$1
+  # -DTINK_CXX_STANDARD=17 -DTINK_USE_INSTALLED_ABSEIL=ON -DTINK_USE_INSTALLED_PROTOBUF=ON -DTINK_USE_SYSTEM_OPENSSL=ON -DTINK_BUILD_TESTS=OFF
+  cmake --preset=$1
   cmake --build build/$1
 }
 
@@ -42,7 +43,7 @@ function build_deb() {
 
     cd $WORK_DIR/chrysanthemum/
     mkdir -p ${target_dir}/usr/share/palm/chrysanthemum
-    cp -r dashboard-webpack/dist usr/share/palm/chrysanthemum/dashboard
+    cp -r dashboard-webpack/dist ${target_dir}/usr/share/palm/chrysanthemum/dashboard
     cp -r assets locales README.md ${target_dir}/usr/share/palm/chrysanthemum/
     mkdir -p ${target_dir}/usr/share/palm/chrysanthemum/db
     cd db/
@@ -51,11 +52,11 @@ function build_deb() {
     cp staging.properties ${target_dir}/etc/palm/chrysanthemum/liquibase/staging.properties
 
     cd $WORK_DIR/marigold/
-    cp target/marigold-*.jar $target_dir/usr/share/palm/
+    cp target/marigold-*.jar ${target_dir}/usr/share/palm/
     mkdir -p ${target_dir}/etc/palm/marigold
-    cp application.properties logback.xml README.md $target_dir/etc/palm/marigold/
+    cp application.properties logback.xml README.md ${target_dir}/etc/palm/marigold/
 
-    cat <<EOF >$target_dir/etc/palm/chrysanthemum/config.toml
+    cat <<EOF >${target_dir}/etc/palm/chrysanthemum/config.toml
 [http]
 cookie-key="openssl rand -base64 64"
 
@@ -69,8 +70,8 @@ cookie-key="openssl rand -base64 64"
 
 EOF
 
-    mkdir -p $target_dir/DEBIAN
-    cat <<EOF > $target_dir/DEBIAN/control
+    mkdir -p ${target_dir}/DEBIAN
+    cat <<EOF > ${target_dir}/DEBIAN/control
 Package: palm
 Version: $(date +"%Y.%-m.%-d")-$(git rev-parse --short HEAD)
 Architecture: ${1}
