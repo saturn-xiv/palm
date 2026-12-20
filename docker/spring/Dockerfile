@@ -8,7 +8,7 @@ RUN pacman-key --init \
 
 RUN pacman bzip2 bzip3 p7zip unarchiver \
     git subversion screen vim wget zsh man-db man-pages \
-    pwgen sshpass openssl openssh rsync zip unzip tree tmux asciidoc doxygen cpio net-tools nethogs bind-tools \
+    pwgen sshpass openssl openssh rsync zip unzip tree btop iotop tmux asciidoc doxygen cpio net-tools nethogs bind-tools \
     -S --needed --noconfirm && pacman -Scc --noconfirm
 RUN pacman imagemagick ffmpeg xorg-font-util \
     pandoc graphviz \
@@ -47,56 +47,62 @@ USER deploy
 RUN mkdir -p $HOME/downloads $HOME/build $HOME/local $HOME/tmp
 
 # https://pkl-lang.org/main/current/pkl-cli/index.html#linux-executable
-ENV PKL_VERSION="0.32.1"
+ENV PKL_VERSION="0.33.2"
 RUN curl -L -o $HOME/downloads/pkl https://github.com/apple/pkl/releases/download/$PKL_VERSION/pkl-linux-amd64 \
     && sudo cp $HOME/downloads/pkl /usr/local/bin/ \
-    && sudo chmod +x /usr/local/bin/pkl
+    && sudo chmod +x /usr/local/bin/pkl \
+    && rm $HOME/downloads/pkl
 
 # https://aur.archlinux.org/packages/ttf-arphic-tex-extra
 ENV ARPHIC_TTF_VERSION="20161212-1"
 RUN git clone https://aur.archlinux.org/ttf-arphic-tex-extra.git $HOME/downloads/ttf-arphic-tex-extra \
     && cd $HOME/downloads/ttf-arphic-tex-extra/ \
     && makepkg \
-    && sudo pacman -U --noconfirm ttf-arphic-tex-extra-${ARPHIC_TTF_VERSION}-any.pkg.tar.zst
+    && sudo pacman -U --noconfirm ttf-arphic-tex-extra-${ARPHIC_TTF_VERSION}-any.pkg.tar.zst \
+    && rm -r ttf-arphic-tex-extra-${ARPHIC_TTF_VERSION}-any.pkg.tar.zst pkg src
 
 # https://github.com/envoyproxy/envoy
 ENV ENVOY_VERSION="1.40.2"
 RUN wget -q -O $HOME/downloads/envoy https://github.com/envoyproxy/envoy/releases/download/v${ENVOY_VERSION}/envoy-${ENVOY_VERSION}-linux-x86_64 \
-    && sudo cp $HOME/downloads/envoy /usr/local/bin/ \
-    && sudo chmod +x /usr/local/bin/envoy
+  && sudo cp $HOME/downloads/envoy /usr/local/bin/ \
+  && sudo chmod +x /usr/local/bin/envoy \
+  && rm $HOME/downloads/envoy
 
 # https://getcomposer.org/doc/00-intro.md#installation-linux-unix-macos
 RUN wget -q -O $HOME/downloads/composer https://getcomposer.org/installer \
-    && cd $HOME/downloads \
-    && php composer \
-    && sudo cp composer.phar /usr/local/bin/composer
-RUN echo 'export PATH=$HOME/.config/composer/vendor/bin:$PATH' >> $HOME/.zshrc
+  && cd $HOME/downloads \
+  && php composer \
+  && sudo cp composer.phar /usr/local/bin/composer \
+  && echo 'export PATH=$HOME/.config/composer/vendor/bin:$PATH' >> $HOME/.zshrc \
+  && rm composer composer.phar
 
 # https://github.com/bazelbuild/bazelisk
 ENV BAZEL_VERSION="v1.31.0"
 RUN wget -q -O $HOME/downloads/bazel https://github.com/bazelbuild/bazelisk/releases/download/${BAZEL_VERSION}/bazelisk-linux-amd64 \
-    && sudo cp $HOME/downloads/bazel /usr/local/bin && sudo chmod +x /usr/local/bin/bazel
+  && sudo cp $HOME/downloads/bazel /usr/local/bin && sudo chmod +x /usr/local/bin/bazel \
+  && rm $HOME/downloads/bazel
 
 # https://github.com/seaweedfs/seaweedfs/tags
 # https://github.com/seaweedfs/seaweedfs/wiki/Quick-Start-with-weed-mini
 ENV SEAWEEDFS_VERSION="4.58"
 RUN wget -q -P $HOME/downloads/ https://github.com/seaweedfs/seaweedfs/releases/download/${SEAWEEDFS_VERSION}/linux_amd64.tar.gz \
-    && cd $HOME/downloads/ \
-    && tar xf linux_amd64.tar.gz \
-    && sudo cp $HOME/downloads/weed /usr/local/bin/ \
-    && rm $HOME/downloads/linux_amd64.tar.gz
+  && cd $HOME/downloads/ \
+  && tar xf linux_amd64.tar.gz \
+  && sudo cp $HOME/downloads/weed /usr/local/bin/ \
+  && rm linux_amd64.tar.gz LICENSE weed
 
 # https://github.com/amacneil/dbmate
 RUN curl -fsSL -o $HOME/downloads/dbmate https://github.com/amacneil/dbmate/releases/latest/download/dbmate-linux-amd64 \
     && sudo cp $HOME/downloads/dbmate /usr/local/bin/ \
-    && sudo chmod +x /usr/local/bin/dbmate
+    && sudo chmod +x /usr/local/bin/dbmate \
+    && rm $HOME/downloads/dbmate
 
 # https://github.com/fullstorydev/grpcurl?tab=readme-ov-file#from-source
 ENV GRPCURL_VERSION="1.9.4"
 RUN wget -q -P $HOME/downloads https://github.com/fullstorydev/grpcurl/releases/download/v${GRPCURL_VERSION}/grpcurl_${GRPCURL_VERSION}_linux_x86_64.tar.gz \
     && tar xf $HOME/downloads/grpcurl_${GRPCURL_VERSION}_linux_x86_64.tar.gz -C $HOME/downloads \
     && sudo cp $HOME/downloads/grpcurl /usr/local/bin/ \
-    && rm $HOME/downloads/grpcurl
+    && rm $HOME/downloads/grpcurl $HOME/downloads/grpcurl_${GRPCURL_VERSION}_linux_x86_64.tar.gz
 
 # https://github.com/ohmyzsh/ohmyzsh
 RUN git clone https://github.com/ohmyzsh/ohmyzsh.git $HOME/.oh-my-zsh \
@@ -117,20 +123,24 @@ RUN echo 'set-option -g history-limit 102400' > $HOME/.tmux.conf \
 RUN echo 'term xterm-256color' >> $HOME/.screenrc
 
 # https://github.com/cross-tools/musl-cross
-RUN git clone https://github.com/cross-tools/musl-cross.git $HOME/build/musl-cross
+RUN git clone https://github.com/cross-tools/musl-cross.git $HOME/downloads/musl-cross
 ENV MUSL_TOOLCHAIN_VERSION=20261001
 RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/releases/download/${MUSL_TOOLCHAIN_VERSION}/x86_64-unknown-linux-musl.tar.xz \
-    && tar xf $HOME/downloads/x86_64-unknown-linux-musl.tar.xz -C $HOME/local \
-    && echo 'export PATH=$HOME/local/x86_64-unknown-linux-musl/bin:$PATH' >> $HOME/.zshrc
+  && tar xf $HOME/downloads/x86_64-unknown-linux-musl.tar.xz -C $HOME/local \
+  && echo 'export PATH=$HOME/local/x86_64-unknown-linux-musl/bin:$PATH' >> $HOME/.zshrc \
+  && rm $HOME/downloads/x86_64-unknown-linux-musl.tar.xz
 RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/releases/download/${MUSL_TOOLCHAIN_VERSION}/aarch64-unknown-linux-musl.tar.xz \
-    && tar xf $HOME/downloads/aarch64-unknown-linux-musl.tar.xz -C $HOME/local \
-    && echo 'export PATH=$HOME/local/aarch64-unknown-linux-musl/bin:$PATH' >> $HOME/.zshrc
+  && tar xf $HOME/downloads/aarch64-unknown-linux-musl.tar.xz -C $HOME/local \
+  && echo 'export PATH=$HOME/local/aarch64-unknown-linux-musl/bin:$PATH' >> $HOME/.zshrc \
+  && rm tar xf $HOME/downloads/aarch64-unknown-linux-musl.tar.xz
 RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/releases/download/${MUSL_TOOLCHAIN_VERSION}/riscv64-unknown-linux-musl.tar.xz \
-    && tar xf $HOME/downloads/riscv64-unknown-linux-musl.tar.xz -C $HOME/local \
-    && echo 'export PATH=$HOME/local/x86_64-linux-musl-cross/bin:$PATH' >> $HOME/.zshrc
+  && tar xf $HOME/downloads/riscv64-unknown-linux-musl.tar.xz -C $HOME/local \
+  && echo 'export PATH=$HOME/local/x86_64-linux-musl-cross/bin:$PATH' >> $HOME/.zshrc \
+  && rm tar xf $HOME/downloads/riscv64-unknown-linux-musl.tar.xz
 RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/releases/download/${MUSL_TOOLCHAIN_VERSION}/loongarch64-unknown-linux-musl.tar.xz \
-    && tar xf $HOME/downloads/loongarch64-unknown-linux-musl.tar.xz -C $HOME/local \
-    && echo 'export PATH=$HOME/local/loongarch64-unknown-linux-musl/bin:$PATH' >> $HOME/.zshrc
+  && tar xf $HOME/downloads/loongarch64-unknown-linux-musl.tar.xz -C $HOME/local \
+  && echo 'export PATH=$HOME/local/loongarch64-unknown-linux-musl/bin:$PATH' >> $HOME/.zshrc \
+  && rm tar xf $HOME/downloads/loongarch64-unknown-linux-musl.tar.xz
 
 # https://github.com/asdf-vm/asdf
 # asdf plugin list --urls
@@ -142,7 +152,8 @@ RUN wget -q -P $HOME/downloads https://github.com/asdf-vm/asdf/releases/download
     && tar xf $HOME/downloads/asdf-v${ASDF_VERSION}-linux-amd64.tar.gz -C $HOME/downloads \
     && sudo cp $HOME/downloads/asdf /usr/local/bin/ \
     && rm $HOME/downloads/asdf \
-    && echo 'export PATH=${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH' >> $HOME/.zshrc
+    && echo 'export PATH=${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH' >> $HOME/.zshrc \
+    && rm $HOME/downloads/asdf-v${ASDF_VERSION}-linux-amd64.tar.gz
 
 RUN zsh -c "source $HOME/.zshrc && asdf plugin add erlang && asdf install erlang 29.2 && asdf set --home erlang 29.2"
 RUN zsh -c "source $HOME/.zshrc && asdf plugin add elixir && asdf install elixir 1.20.5-otp-29 && asdf set --home elixir 1.20.5-otp-29"
@@ -207,14 +218,13 @@ RUN zsh -c "source $HOME/.zshrc \
     && cargo install curlgenerator \
     && cargo install cross"
 
-# FIXME Unable to find release information from file /etc/os-release
 # https://www.swift.org/install/linux/
 # https://www.swift.org/swiftly/documentation/swiftly/swiftly-cli-reference/
 RUN wget -q -P $HOME/downloads/ https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz \
-    && mkdir -p $HOME/local/swift \
-    && tar zxf $HOME/downloads/swiftly-$(uname -m).tar.gz -C $HOME/local/swift \
-    && cd $HOME/local/swift/ \
-    && ./swiftly init --quiet-shell-followup --platform "ubuntu24.04" --assume-yes
+    && cd $HOME/downloads/ \
+    && tar xf $HOME/downloads/swiftly-$(uname -m).tar.gz \
+    && ./swiftly init --quiet-shell-followup --platform "ubuntu26.04" --assume-yes \
+    && rm swiftly-$(uname -m).tar.gz LICENSE.txt
 
 
 # https://xmake.io/#/guide/installation?id=via-curl
@@ -237,7 +247,8 @@ RUN tar xf $HOME/downloads/opensearch-${OPENSEARCH_VERSION}-linux-x64.tar.gz -C 
     && cd /opt/opensearch/ \
     && bin/opensearch-plugin install https://github.com/aparo/opensearch-analysis-ik/releases/download/${OPENSEARCH_VERSION}/opensearch-analysis-ik.zip \
     && bin/opensearch-plugin install https://github.com/aparo/opensearch-analysis-stconvert/releases/download/${OPENSEARCH_VERSION}/opensearch-analysis-stconvert.zip \
-    && bin/opensearch-plugin install https://github.com/aparo/opensearch-analysis-pinyin/releases/download/${OPENSEARCH_VERSION}/opensearch-analysis-pinyin.zip
+    && bin/opensearch-plugin install https://github.com/aparo/opensearch-analysis-pinyin/releases/download/${OPENSEARCH_VERSION}/opensearch-analysis-pinyin.zip \
+    && rm $HOME/downloads/opensearch-3.0.0-linux-x64.tar.gz
 
 # https://github.com/grpc/grpc
 ENV GRPC_VERSION="v1.86.1"
@@ -265,17 +276,18 @@ RUN chmod +x $HOME/.local/bin/protoc-gen-grpc-web
 # https://github.com/protocolbuffers/protobuf-javascript
 ENV GRPC_JS_PLUGIN_VERSION="4.0.3"
 RUN wget -q -P $HOME/downloads \
-    https://github.com/protocolbuffers/protobuf-javascript/releases/download/v${GRPC_JS_PLUGIN_VERSION}/protobuf-javascript-${GRPC_JS_PLUGIN_VERSION}-linux-x86_64.tar.gz
-RUN mkdir -p $HOME/build/protobuf-javascript \
-    && tar xf $HOME/downloads/protobuf-javascript-${GRPC_JS_PLUGIN_VERSION}-linux-x86_64.tar.gz -C $HOME/build/protobuf-javascript \
-    && cp $HOME/build/protobuf-javascript/bin/protoc-gen-js $HOME/.local/bin/
+  https://github.com/protocolbuffers/protobuf-javascript/releases/download/v${GRPC_JS_PLUGIN_VERSION}/protobuf-javascript-${GRPC_JS_PLUGIN_VERSION}-linux-x86_64.tar.gz \
+  && mkdir -p $HOME/build/protobuf-javascript \
+  && tar xf $HOME/downloads/protobuf-javascript-${GRPC_JS_PLUGIN_VERSION}-linux-x86_64.tar.gz -C $HOME/build/protobuf-javascript \
+  && cp $HOME/build/protobuf-javascript/bin/protoc-gen-js $HOME/.local/bin/ \
+  && rm -r $HOME/build/protobuf-javascript $HOME/downloads/protobuf-javascript-${GRPC_JS_PLUGIN_VERSION}-linux-x86_64.tar.gz
 
 # https://repo1.maven.org/maven2/io/grpc/protoc-gen-grpc-java/
 # https://github.com/grpc/grpc-java
 ENV GRPC_JAVA_PLUGIN_VERSION="1.86.0"
 RUN wget -q -O $HOME/.local/bin/grpc_java_plugin \
-    https://repo1.maven.org/maven2/io/grpc/protoc-gen-grpc-java/${GRPC_JAVA_PLUGIN_VERSION}/protoc-gen-grpc-java-${GRPC_JAVA_PLUGIN_VERSION}-linux-x86_64.exe
-RUN chmod +x $HOME/.local/bin/grpc_java_plugin
+  https://repo1.maven.org/maven2/io/grpc/protoc-gen-grpc-java/${GRPC_JAVA_PLUGIN_VERSION}/protoc-gen-grpc-java-${GRPC_JAVA_PLUGIN_VERSION}-linux-x86_64.exe \
+  && chmod +x $HOME/.local/bin/grpc_java_plugin
 
 # https://github.com/google/flatbuffers
 ENV FLATBUFFERS_VERSION="v26.12.11"
@@ -299,7 +311,7 @@ RUN cd /opt/opensearch/ \
     && touch config/opensearch-performance-analyzer/plugin-stats-metadata \
     && cp -r config/opensearch-analysis-ik plugins/opensearch-analysis-ik/config
 
-RUN sudo mkdir -p /var/lib/seaweedfs/data && sudo chown -R nobody:nobody /var/lib/seaweedfs
+RUN sudo mkdir -p /var/lib/seaweedfs/data && sudo chown deploy /var/lib/seaweedfs
 
 # https://www.rabbitmq.com/access-control.html#loopback-users
 # https://www.rabbitmq.com/docs/download
@@ -329,7 +341,7 @@ RUN sudo mkdir -p /var/www/html \
     && sudo cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.orig \
     && echo "daemon off;" | sudo tee -a /etc/nginx/nginx.conf \
     && sudo sed -i '35,82d' /etc/nginx/nginx.conf \
-    && sudo sed -i '35i include sites-enabled/*.conf;' /etc/nginx/nginx.conf    
+    && sudo sed -i '35i include sites-enabled/*.conf;' /etc/nginx/nginx.conf
 ADD etc/nginx/sites-enabled/localhost.conf /etc/nginx/sites-enabled/localhost.conf
 
 # php -i
@@ -373,7 +385,8 @@ RUN sudo sed -i 's/memory_limit =.*/memory_limit = 1G/' /etc/php/php.ini \
     && echo 'xdebug.start_with_request=trigger' | sudo tee -a /etc/php/conf.d/xdebug.ini \
     && echo 'xdebug.client_host=0.0.0.0' | sudo tee -a /etc/php/conf.d/xdebug.ini \
     && echo 'xdebug.client_port=9003' | sudo tee -a /etc/php/conf.d/xdebug.ini \
-    && echo 'xdebug.cli_color = 2' | sudo tee -a /etc/php/conf.d/xdebug.ini
+    && echo 'xdebug.cli_color=2' | sudo tee -a /etc/php/conf.d/xdebug.ini \
+    && echo 'xdebug.remote_autostart=on' | sudo tee -a /etc/php/conf.d/xdebug.ini
 
 # && sudo sed -i 's/;xdebug.mode=debug/xdebug.mode=develop,profile,coverage,debug/' /etc/php/conf.d/xdebug.ini \
 

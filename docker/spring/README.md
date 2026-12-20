@@ -13,12 +13,13 @@
 
   ```bash
   $ cd ~/mnt/
+  # setting remote ssh login
+  $ touch authorized_keys
   # start a spring container
   $ ~/workspace/saturn-xiv/palm/docker/spring/start.sh
-  # start services
-  > sudo supervisord -c /etc/supervisor/supervisord.conf
-  # init redis cluster
-  > /etc/redis/clusters-init.sh
+
+  # SSH into the container
+  > ssh -p 10022 deploy@127.0.0.1
   ```
 
 - PostgreSql
@@ -39,17 +40,17 @@
 - Redis
 
   ```bash
+  # init redis cluster
+  > /etc/redis/clusters-init.sh
   # connect to redis cluster
   $ redis-cli -c -h 127.0.0.1 -p 6371
   # check cluster status
   $ redis-cli --cluster check 127.0.0.1:6371
   ```
 
-- Minio [dashboard](http://localhost:9091) (`admin:12345678`)
-
 - RabbitMQ [dashboard](http://localhost:15672) (`guest:guest`)
 
-- Php [info.php](http://localhost:10080/info.php) [XDebug](https://wiki.archlinux.org/index.php/PHP#XDebug) [XDebug mode](https://xdebug.org/docs/install#mode) [ERR_UNSAFE_PORT](https://stackoverflow.com/questions/58284965/after-publishing-all-code-getting-err-unsafe-port-on-chrome)
+- Php [info.php](http://localhost:18089/info.php) [XDebug](https://wiki.archlinux.org/index.php/PHP#XDebug) [XDebug mode](https://xdebug.org/docs/install#mode) [ERR_UNSAFE_PORT](https://stackoverflow.com/questions/58284965/after-publishing-all-code-getting-err-unsafe-port-on-chrome)
 
   ```bash
   php -r "var_dump(extension_loaded('xdebug'));"
@@ -85,5 +86,6 @@
 ## Issues
 
 <!-- TODO -->
+
 - Xdebug:[Step Debug] could not connect to debugging client. Tried:0.0.0.0:9003(through xdebug.client host/xdebug.client port).
 - [RabbitMQ and Erlang/OTP Compatibility Matrix](https://www.rabbitmq.com/docs/which-erlang#compatibility-matrix)
