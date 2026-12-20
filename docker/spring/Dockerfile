@@ -133,15 +133,15 @@ RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/release
 RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/releases/download/${MUSL_TOOLCHAIN_VERSION}/aarch64-unknown-linux-musl.tar.xz \
   && tar xf $HOME/downloads/aarch64-unknown-linux-musl.tar.xz -C $HOME/local \
   && echo 'export PATH=$HOME/local/aarch64-unknown-linux-musl/bin:$PATH' >> $HOME/.zshrc \
-  && rm tar xf $HOME/downloads/aarch64-unknown-linux-musl.tar.xz
+  && rm $HOME/downloads/aarch64-unknown-linux-musl.tar.xz
 RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/releases/download/${MUSL_TOOLCHAIN_VERSION}/riscv64-unknown-linux-musl.tar.xz \
   && tar xf $HOME/downloads/riscv64-unknown-linux-musl.tar.xz -C $HOME/local \
   && echo 'export PATH=$HOME/local/x86_64-linux-musl-cross/bin:$PATH' >> $HOME/.zshrc \
-  && rm tar xf $HOME/downloads/riscv64-unknown-linux-musl.tar.xz
+  && rm $HOME/downloads/riscv64-unknown-linux-musl.tar.xz
 RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/releases/download/${MUSL_TOOLCHAIN_VERSION}/loongarch64-unknown-linux-musl.tar.xz \
   && tar xf $HOME/downloads/loongarch64-unknown-linux-musl.tar.xz -C $HOME/local \
   && echo 'export PATH=$HOME/local/loongarch64-unknown-linux-musl/bin:$PATH' >> $HOME/.zshrc \
-  && rm tar xf $HOME/downloads/loongarch64-unknown-linux-musl.tar.xz
+  && rm $HOME/downloads/loongarch64-unknown-linux-musl.tar.xz
 
 # https://github.com/asdf-vm/asdf
 # asdf plugin list --urls

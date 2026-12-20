@@ -14,6 +14,24 @@ mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
 
 # -----------------------------------------------------------------------------
 
+function build_python3() {
+  local python_home=$WORK_DIR/tmp/python
+  if [ ! -d $python_home ]
+  then
+      python3 -m venv $python_home
+  fi
+  source $python_home/bin/activate
+  pip install build
+
+  cd $WORK_DIR/$1/
+  if [ -d dist ]
+  then
+      rm -r dist
+  fi
+  python3 -m build
+  deactivate
+}
+
 # https://github.com/tink-crypto/tink-cc/blob/main/cmake/TinkWorkspace.cmake
 function build_cpp() {
   # -DTINK_CXX_STANDARD=17 -DTINK_USE_INSTALLED_ABSEIL=ON -DTINK_USE_INSTALLED_PROTOBUF=ON -DTINK_USE_SYSTEM_OPENSSL=ON -DTINK_BUILD_TESTS=OFF
@@ -22,13 +40,13 @@ function build_cpp() {
 }
 
 function build_dashboard() {
-    cd $WORK_DIR/${1}/dashboard-webpack/
+  cd $WORK_DIR/${1}/dashboard-webpack/
 
-    if [[ ! -d node_modules ]]
-    then
-        npm install --silent
-    fi
-    npm run build
+  if [[ ! -d node_modules ]]
+  then
+      npm install --silent
+  fi
+  npm run build
 }
 
 function build_maven() {
@@ -37,26 +55,34 @@ function build_maven() {
 }
 
 function build_deb() {
-    local package=${PACKAGE_NAME}_$1
-    local target_dir=${TARGET_DIR}/${package}
-    echo "building $package.deb"
+  local package=${PACKAGE_NAME}_$1
+  local target_dir=${TARGET_DIR}/${package}
+  echo "building $package.deb"
 
-    cd $WORK_DIR/chrysanthemum/
-    mkdir -p ${target_dir}/usr/share/palm/chrysanthemum
-    cp -r dashboard-webpack/dist ${target_dir}/usr/share/palm/chrysanthemum/dashboard
-    cp -r assets locales README.md ${target_dir}/usr/share/palm/chrysanthemum/
-    mkdir -p ${target_dir}/usr/share/palm/chrysanthemum/db
-    cd db/
-    cp -r change-logs README.md ${target_dir}/usr/share/palm/chrysanthemum/db/
-    mkdir -p ${target_dir}/etc/palm/chrysanthemum
-    cp staging.properties ${target_dir}/etc/palm/chrysanthemum/liquibase/staging.properties
+  cd $WORK_DIR/chrysanthemum/
+  mkdir -p ${target_dir}/etc/palm/chrysanthemum
+  cp staging.toml ${target_dir}/etc/palm/chrysanthemum/config.toml
+  cp db/staging.properties ${target_dir}/etc/palm/chrysanthemum/liquibase.properties
+  mkdir -p ${target_dir}/usr/share/palm/chrysanthemum
+  cp -r dashboard-webpack/dist ${target_dir}/usr/share/palm/chrysanthemum/dashboard
+  cp -r assets locales README.md ${target_dir}/usr/share/palm/chrysanthemum/
+  mkdir -p ${target_dir}/usr/share/palm/chrysanthemum/db
+  cd db/
+  cp -r change-logs README.md ${target_dir}/usr/share/palm/chrysanthemum/db/
 
-    cd $WORK_DIR/marigold/
-    cp target/marigold-*.jar ${target_dir}/usr/share/palm/
-    mkdir -p ${target_dir}/etc/palm/marigold
-    cp application.properties logback.xml README.md ${target_dir}/etc/palm/marigold/
+  cd $WORK_DIR/marigold/
+  cp target/marigold-*.jar ${target_dir}/usr/share/palm/
+  mkdir -p ${target_dir}/etc/palm/marigold
+  cp logback.xml README.md ${target_dir}/etc/palm/marigold/
+  cp staging.properties ${target_dir}/etc/palm/marigold/config.properties
 
-    cat <<EOF >${target_dir}/etc/palm/chrysanthemum/config.toml
+  cd $WORK_DIR/hyacinth/
+  cp dist/hyacinth-*-py3-none-any.whl ${target_dir}/user/share/palm
+  mkdir -p ${target_dir}/etc/palm/hyacinth/
+  cp README.md ${target_dir}/etc/palm/hyacinth/
+  cp staging.toml ${target_dir}/etc/palm/hyacinth/config.toml
+
+  cat <<EOF >${target_dir}/etc/palm/chrysanthemum/config.toml
 [http]
 cookie-key="openssl rand -base64 64"
 
@@ -70,8 +96,8 @@ cookie-key="openssl rand -base64 64"
 
 EOF
 
-    mkdir -p ${target_dir}/DEBIAN
-    cat <<EOF > ${target_dir}/DEBIAN/control
+  mkdir -p ${target_dir}/DEBIAN
+  cat <<EOF > ${target_dir}/DEBIAN/control
 Package: palm
 Version: $(date +"%Y.%-m.%-d")-$(git rev-parse --short HEAD)
 Architecture: ${1}
@@ -83,10 +109,10 @@ Description: An open-source online education solution
     This package need jvm & python3 runtime.
 EOF
 
-    cd ${TARGET_DIR}/
-    dpkg-deb --root-owner-group --build $package ${package}.deb
-    md5sum ${package}.deb > ${package}.md5
-    rm -r $package
+  cd ${TARGET_DIR}/
+  dpkg-deb --root-owner-group --build $package ${package}.deb
+  md5sum ${package}.deb > ${package}.md5
+  rm -r $package
 }
 
 # -----------------------------------------------------------------------------
@@ -97,6 +123,7 @@ then
     npm install --silent
 fi
 
+build_python3 hyacinth
 build_dashboard chrysanthemum
 
 cd $WORK_DIR/
