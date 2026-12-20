@@ -21,15 +21,8 @@ configure_file(
   include/palm/version.h.in ${PROJECT_SOURCE_DIR}/include/palm/version.hpp
 )
 # --------------------------------------------------------
-# https://github.com/tink-crypto/tink-cc
-FetchContent_Declare(tink
-  GIT_REPOSITORY  "https://github.com/tink-crypto/tink-cc.git"
-  GIT_TAG         "v2.8.0"
-)
-
-FetchContent_MakeAvailable(tink)
-# --------------------------------------------------------
+add_subdirectory(loquat)
 add_subdirectory(bougainvillea)
-add_subdirectory(camellia)
-add_subdirectory(chrysanthemum)
-add_subdirectory(tests)
+# add_subdirectory(camellia)
+# add_subdirectory(chrysanthemum)
+# add_subdirectory(tests)

@@ -86,6 +86,7 @@ def __handle_hydrangea_task_worker_parser(args: argparse.Namespace) -> None:
         config = tomllib.load(file)
     print(args)
 
+
 def __setup_logger(args: argparse.Namespace) -> None:
     logging.basicConfig(
         format="%(asctime)s %(levelname).1s %(message)s",
