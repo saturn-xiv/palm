@@ -312,7 +312,7 @@ RUN cd /opt/opensearch/ \
   && touch config/opensearch-performance-analyzer/plugin-stats-metadata \
   && cp -r config/opensearch-analysis-ik plugins/opensearch-analysis-ik/config
 
-RUN sudo mkdir -p /var/lib/seaweedfs/data && sudo chown deploy /var/lib/seaweedfs
+RUN sudo mkdir -p /var/lib/seaweedfs/data && sudo chown -R deploy /var/lib/seaweedfs
 
 # https://www.rabbitmq.com/access-control.html#loopback-users
 # https://www.rabbitmq.com/docs/download
@@ -411,4 +411,4 @@ RUN echo "$(date -u +%4Y%m%d%H%M%S)" | sudo tee /VERSION
 VOLUME /mnt
 WORKDIR /mnt
 
-CMD ["/opt/bin/start.sh"]
+CMD ["/opt/bin/palm.sh"]
