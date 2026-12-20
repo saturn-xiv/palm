@@ -4,7 +4,7 @@ set -e
 
 export WORK_DIR=$PWD
 
-declare -a cpp_projects=("camellia" "chrysanthemum")
+declare -a cpp_projects=("loquat" "camellia" "chrysanthemum")
 for p in "${cpp_projects[@]}"
 do
     clang-format -i $WORK_DIR/$p/include/$p/*.hpp $WORK_DIR/$p/src/*.cpp

@@ -25,9 +25,10 @@ then
   exit 1
 fi
 
-if [[ ! -f $(dirname $NODE_BIN)/protoc-gen-js || ! -f $(dirname $NODE_BIN)/protoc-gen-grpc-web ]]
+# if [[ ! -f $(dirname $NODE_BIN)/protoc-gen-js || ! -f $(dirname $NODE_BIN)/protoc-gen-grpc-web ]]
+if ! command -v protoc-gen-js >/dev/null 2>&1 || ! command -v protoc-gen-grpc-web >/dev/null 2>&1
 then
-	echo "Couldn't found protoc plugin for TypeScript in $(dirname $NODE_BIN), please check: https://github.com/grpc/grpc-web#code-generator-plugins"
+	echo "Couldn't found protoc plugin for TypeScript, please check: https://github.com/grpc/grpc-web#code-generator-plugins"
   exit 1
 fi
 
@@ -84,7 +85,7 @@ function generate_hyacinth() {
   PYTHON_GIL=0 python3 -m grpc_tools.protoc \
     -Ihyacinth/protocols=$WORK_DIR/protocols -I $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/include/google/protobuf \
     --python_out=. --pyi_out=. --grpc_python_out=. \
-    $WORK_DIR/protocols/hydrangea.proto
+    $WORK_DIR/protocols/hydrangea.proto $WORK_DIR/protocols/portal.proto
 }
 
 generate_hyacinth
