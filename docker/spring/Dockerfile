@@ -202,6 +202,8 @@ RUN zsh -c ". $HOME/.zshrc \
 RUN echo 'export ANSIBLE_HOST_KEY_CHECKING=False' >> $HOME/.zshrc \
   && echo 'alias peony="ANSIBLE_LOG_PATH=$HOME/tmp/$(date +%Y%m%d%H%M%S).log ansible-playbook"' >> $HOME/.zshrc
 
+RUN bash -c "source $HOME/.profile && cd ~/ && asdf plugin add zig && asdf install zig latest && asdf set --home zig latest"
+
 # https://www.rust-lang.org/tools/install
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 # https://doc.rust-lang.org/nightly/rustc/platform-support.html
