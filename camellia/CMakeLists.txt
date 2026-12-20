@@ -11,6 +11,7 @@ find_package(Boost CONFIG REQUIRED COMPONENTS
 find_package(nlohmann_json CONFIG REQUIRED)
 find_package(inja CONFIG REQUIRED)
 find_package(OpenSSL REQUIRED)
+find_package(unofficial-sodium CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
 find_package(httplib CONFIG REQUIRED)
 find_package(cpr CONFIG REQUIRED)
@@ -23,6 +24,15 @@ find_package(yaml-cpp CONFIG REQUIRED)
 
 find_path(CPPCODEC_INCLUDE_DIRS "cppcodec/base32_crockford.hpp")
 
+# --------------------------------------------------------
+# https://github.com/tink-crypto/tink-cc
+FetchContent_Declare(tink
+  GIT_REPOSITORY  "https://github.com/tink-crypto/tink-cc.git"
+  GIT_TAG         "v2.8.0"
+)
+FetchContent_MakeAvailable(tink)
+# --------------------------------------------------------
+
 target_link_libraries(camellia PUBLIC bougainvillea
   Boost::exception Boost::property_tree
   Boost::algorithm Boost::json Boost::hash2
@@ -32,7 +42,9 @@ target_link_libraries(camellia PUBLIC bougainvillea
   spdlog::spdlog_header_only
   libpqxx::pqxx redis++::redis++_static rabbitmq::rabbitmq-static
   cpr::cpr
-  OpenSSL::SSL OpenSSL::Crypto
+  OpenSSL::SSL OpenSSL::Crypto unofficial-sodium::sodium
+  tink::static tink::jwt::jwt_key_templates
+  tink::jwt::jwt_mac tink::jwt::jwt_mac_config
 )
 
 target_include_directories(camellia PUBLIC

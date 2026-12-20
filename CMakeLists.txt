@@ -3,7 +3,7 @@ include(FetchContent)
 
 project(
     palm
-    VERSION 2026.12.7
+    VERSION 2026.12.21
     DESCRIPTION "An open-source online education solution."
     LANGUAGES C CXX)
 # --------------------------------------------------------
@@ -21,8 +21,8 @@ configure_file(
   include/palm/version.h.in ${PROJECT_SOURCE_DIR}/include/palm/version.hpp
 )
 # --------------------------------------------------------
-add_subdirectory(loquat)
+# add_subdirectory(loquat)
 add_subdirectory(bougainvillea)
-# add_subdirectory(camellia)
-# add_subdirectory(chrysanthemum)
-# add_subdirectory(tests)
+add_subdirectory(camellia)
+add_subdirectory(chrysanthemum)
+add_subdirectory(tests)
