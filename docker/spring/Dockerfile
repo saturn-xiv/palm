@@ -89,7 +89,7 @@ RUN wget -q -P $HOME/downloads/ https://github.com/seaweedfs/seaweedfs/releases/
   && cd $HOME/downloads/ \
   && tar xf linux_amd64.tar.gz \
   && sudo cp $HOME/downloads/weed /usr/local/bin/ \
-  && rm linux_amd64.tar.gz LICENSE weed
+  && rm linux_amd64.tar.gz weed
 
 # https://github.com/amacneil/dbmate
 RUN curl -fsSL -o $HOME/downloads/dbmate https://github.com/amacneil/dbmate/releases/latest/download/dbmate-linux-amd64 \
@@ -100,9 +100,10 @@ RUN curl -fsSL -o $HOME/downloads/dbmate https://github.com/amacneil/dbmate/rele
 # https://github.com/fullstorydev/grpcurl?tab=readme-ov-file#from-source
 ENV GRPCURL_VERSION="1.9.4"
 RUN wget -q -P $HOME/downloads https://github.com/fullstorydev/grpcurl/releases/download/v${GRPCURL_VERSION}/grpcurl_${GRPCURL_VERSION}_linux_x86_64.tar.gz \
-  && tar xf $HOME/downloads/grpcurl_${GRPCURL_VERSION}_linux_x86_64.tar.gz -C $HOME/downloads \
-  && sudo cp $HOME/downloads/grpcurl /usr/local/bin/ \
-  && rm $HOME/downloads/grpcurl $HOME/downloads/grpcurl_${GRPCURL_VERSION}_linux_x86_64.tar.gz
+  && cd $HOME/downloads/ \
+  && tar xf $HOME/downloads/grpcurl_${GRPCURL_VERSION}_linux_x86_64.tar.gz \
+  && sudo cp grpcurl /usr/local/bin/ \
+  && rm LICENSE grpcurl grpcurl_${GRPCURL_VERSION}_linux_x86_64.tar.gz
 
 # https://github.com/ohmyzsh/ohmyzsh
 RUN git clone https://github.com/ohmyzsh/ohmyzsh.git $HOME/.oh-my-zsh \
