@@ -12,6 +12,7 @@ find_package(nlohmann_json CONFIG REQUIRED)
 find_package(inja CONFIG REQUIRED)
 find_package(OpenSSL REQUIRED)
 find_package(unofficial-sodium CONFIG REQUIRED)
+find_package(unofficial-argon2 CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
 find_package(httplib CONFIG REQUIRED)
 find_package(cpr CONFIG REQUIRED)
@@ -42,7 +43,9 @@ target_link_libraries(camellia PUBLIC bougainvillea
   spdlog::spdlog_header_only
   libpqxx::pqxx redis++::redis++_static rabbitmq::rabbitmq-static
   cpr::cpr
-  OpenSSL::SSL OpenSSL::Crypto unofficial-sodium::sodium
+  OpenSSL::SSL OpenSSL::Crypto
+  unofficial-sodium::sodium
+  unofficial::argon2::libargon2
   tink::static tink::jwt::jwt_key_templates
   tink::jwt::jwt_mac tink::jwt::jwt_mac_config
 )

@@ -17,17 +17,40 @@
     "pugixml",
     "openssl",
     "libsodium",
+    "argon2",
     "mailio",
     "cpr",
     "libpqxx",
-    { "name": "redis-plus-plus", "features": ["cxx17"] },
+    {
+      "name": "redis-plus-plus",
+      "features": [
+        "cxx17"
+      ]
+    },
     "librabbitmq",
     "paho-mqttpp3",
-    { "name": "aws-sdk-cpp", "features": ["s3", "queues", "opensearch"] },
+    {
+      "name": "aws-sdk-cpp",
+      "features": [
+        "s3",
+        "queues",
+        "opensearch"
+      ]
+    },
     "cpp-httplib",
     "abseil",
-    { "name": "protobuf", "features": ["libprotoc"] },
-    { "name": "grpc", "features": ["codegen"] },
+    {
+      "name": "protobuf",
+      "features": [
+        "libprotoc"
+      ]
+    },
+    {
+      "name": "grpc",
+      "features": [
+        "codegen"
+      ]
+    },
     "flatbuffers",
     "catch2"
   ]
