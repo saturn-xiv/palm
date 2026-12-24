@@ -5,9 +5,9 @@
 - PostgreSql
 
   ```sql
-  CREATE USER 'www' WITH PASSWORD 'change-me';
+  CREATE USER www WITH PASSWORD 'change-me';
 
-  CREATE DATABASE palm_dev WITH OWNER 'www' ENCODING='UTF8';
+  CREATE DATABASE palm_dev WITH OWNER www ENCODING='UTF8';
   ```
 
 - RabbitMq

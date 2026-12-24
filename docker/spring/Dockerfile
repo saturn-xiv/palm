@@ -148,6 +148,7 @@ RUN wget -q -P $HOME/downloads https://github.com/cross-tools/musl-cross/release
 # asdf plugin list all
 # asdf plugin update --all
 # asdf list all XXX
+# export ASDF_PYTHON_VERSION=system
 ENV ASDF_VERSION="0.20.2"
 RUN wget -q -P $HOME/downloads https://github.com/asdf-vm/asdf/releases/download/v${ASDF_VERSION}/asdf-v${ASDF_VERSION}-linux-amd64.tar.gz \
   && tar xf $HOME/downloads/asdf-v${ASDF_VERSION}-linux-amd64.tar.gz -C $HOME/downloads \
