@@ -37,5 +37,6 @@ class Application {
   inline static const std::string SEAWEEDFS = "seaweedfs";
   inline static const std::string OPENSEARCH = "openserch";
   inline static const std::string HYDRANGEA = "hydrangea";
+  inline static const std::string WEBHOOK = "webhook";
 };
 }  // namespace chrysanthemum

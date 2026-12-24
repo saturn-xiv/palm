@@ -8,6 +8,7 @@
 #include <grpcpp/grpcpp.h>
 #include <httplib.h>
 #include <spdlog/fmt/chrono.h>
+#include <spdlog/fmt/ranges.h>
 #include <spdlog/spdlog.h>
 #include <inja/inja.hpp>
 

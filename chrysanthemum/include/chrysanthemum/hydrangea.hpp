@@ -9,6 +9,8 @@ namespace hydrangea {
 class Webhook {
  public:
   struct Job {
+    Job(const toml::table& config);
+
     std::string version;
     std::string summary;
     std::string secret;
@@ -24,7 +26,7 @@ class Webhook {
   template <typename T>
   int execute(const toml::table& rabbitmq_config, const std::string& id,
               const T& header, const std::string& body) const {
-    auto job = this->_jobs.find("alice");
+    auto job = this->_jobs.find(id);
     if (job == this->_jobs.end()) {
       spdlog::warn("couldn't found job {}", id);
       return httplib::StatusCode::NotFound_404;

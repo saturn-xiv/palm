@@ -25,7 +25,13 @@ void chrysanthemum::Application::http(const toml::table& config,
     spdlog::error("couldn't found {} field", HYDRANGEA);
     return;
   }
-  const chrysanthemum::hydrangea::Webhook hydrangea_webhook(*hydrangea_config);
+  auto hydrangea_webhook_config = (*hydrangea_config)[WEBHOOK].as_table();
+  if (hydrangea_webhook_config == nullptr) {
+    spdlog::error("couldn't found {}.{} field", HYDRANGEA, WEBHOOK);
+    return;
+  }
+  const chrysanthemum::hydrangea::Webhook hydrangea_webhook(
+      *hydrangea_webhook_config);
 
   auto rabbitmq = config[RABBITMQ].as_table();
   if (rabbitmq == nullptr) {

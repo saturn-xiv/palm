@@ -1,0 +1,17 @@
+[rabbitmq]
+host = "127.0.0.1"
+port = 5672
+user = "www"
+password = "change-me"
+virtual-host = "palm.dev"
+
+[hydrangea]
+
+[hydrangea.webhook]
+cc = []
+bcc = ["ven.kassapa@qq.com"]
+[hydrangea.webhook.jobs]
+[hydrangea.webhook.jobs.echo]
+version = "v2026.12.24"
+secret = "sss"
+script = "tmp/echo.sh"
