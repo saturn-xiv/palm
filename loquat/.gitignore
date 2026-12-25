@@ -1,5 +1,3 @@
+/include/loquat/version.hpp
 /build/
-/tmp/
-/.xmake/
-
-/protoc-*/
+/.cache/

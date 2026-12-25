@@ -1,0 +1,17 @@
+{
+  "dependencies": [
+    "boringssl",
+    "argon2",
+    "inja",
+    "nlohmann-json",
+    {
+      "name": "libevent",
+      "features": [
+        "openssl"
+      ]
+    },
+    "spdlog",
+    "argparse",
+    "thrift"
+  ]
+}

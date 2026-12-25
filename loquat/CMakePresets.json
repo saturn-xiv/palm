@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "configurePresets": [
+    {
+      "name": "vcpkg",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "TINK_CXX_STANDARD": "17",
+        "TINK_USE_SYSTEM_OPENSSL": "ON",
+        "TINK_USE_INSTALLED_ABSEIL": "ON",
+        "TINK_USE_INSTALLED_PROTOBUF": "ON",
+        "TINK_BUILD_TESTS": "OFF"
+      }
+    }
+  ]
+}
