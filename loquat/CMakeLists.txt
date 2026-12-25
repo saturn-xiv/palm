@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.28)
 project(palm VERSION 2026.12.25 LANGUAGES CXX)
 
 # --------------------------------------------------------
@@ -24,12 +24,28 @@ endif()
 include(FetchContent)
 set(FETCHCONTENT_QUIET OFF)
 # --------------------------------------------------------
+# https://github.com/abseil/abseil-cpp
+FetchContent_Declare(absl
+  GIT_REPOSITORY "https://github.com/abseil/abseil-cpp.git"
+  GIT_TAG        "20260817.0"
+  OVERRIDE_FIND_PACKAGE
+)
+# https://github.com/protocolbuffers/protobuf
+FetchContent_Declare(Protobuf
+  GIT_REPOSITORY "https://github.com/protocolbuffers/protobuf.git"
+  GIT_TAG        "v37.1"
+  OVERRIDE_FIND_PACKAGE
+)
+FetchContent_MakeAvailable(absl Protobuf)
+
 # https://grpc.io/blog/cmake-improvements/
+# https://github.com/grpc/grpc
 FetchContent_Declare(gRPC
   GIT_REPOSITORY "https://github.com/grpc/grpc.git"
-  GIT_TAG        "v1.81.1"
+  GIT_TAG        "v1.86.1"
 )
 
+# https://developers.google.com/tink/setup/cc
 # https://github.com/tink-crypto/tink-cc
 FetchContent_Declare(tink
   GIT_REPOSITORY  "https://github.com/tink-crypto/tink-cc.git"

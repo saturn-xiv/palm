@@ -9,9 +9,11 @@ function build_project() {
   # xmake
 
   cmake -DCMAKE_BUILD_TYPE=Release -G Ninja \
-    -DTINK_BUILD_TESTS=OFF \
-    -Dprotobuf_BUILD_PROTOC_BINARIES=OFF -DProtobuf_PROTOC_EXECUTABLE=$PWD/protoc-36.2/bin/protoc \
-    -DgRPC_BUILD_GRPC_PYTHON_PLUGIN=OFF \
+    -DABSL_PROPAGATE_CXX_STD=ON \
+    -Dprotobuf_BUILD_TESTS=OFF \
+    -DTINK_USE_INSTALLED_ABSEIL=ON -DTINK_USE_INSTALLED_PROTOBUF=ON -DTINK_BUILD_TESTS=OFF \
+    -Dprotobuf_BUILD_PROTOC_BINARIES=OFF -DProtobuf_PROTOC_EXECUTABLE=$PWD/protoc-37.1/bin/protoc \
+    -DgRPC_BUILD_GRPC_PYTHON_PLUGIN=OFF -DgRPC_ABSL_PROVIDER=package -DgRPC_PROTOBUF_PROVIDER=package -DgRPC_BUILD_TESTS=OFF \
     --toolchain $(dirname -- "$PWD")/toolchains/clang/$1.cmake \
     -B build/$1 -S .
   cmake --build build/$1
