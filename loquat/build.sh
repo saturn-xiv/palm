@@ -9,8 +9,9 @@ function build_project() {
   # xmake
 
   cmake -DCMAKE_BUILD_TYPE=Release -G Ninja \
-    -DTINK_CXX_STANDARD=17 -DTINK_BUILD_TESTS=OFF \
+    -DTINK_BUILD_TESTS=OFF \
     -Dprotobuf_BUILD_PROTOC_BINARIES=OFF -DProtobuf_PROTOC_EXECUTABLE=$PWD/protoc-36.2/bin/protoc \
+    -DgRPC_BUILD_GRPC_PYTHON_PLUGIN=OFF \
     --toolchain $(dirname -- "$PWD")/toolchains/clang/$1.cmake \
     -B build/$1 -S .
   cmake --build build/$1
