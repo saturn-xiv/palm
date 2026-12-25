@@ -64,9 +64,9 @@ class JobServiceStub:
         Args:
             channel: A grpc.Channel.
         """
-        self.Push = channel.unary_unary(
-                '/palm.hydrangea.v1.JobService/Push',
-                request_serializer=hyacinth_dot_protocols_dot_hydrangea__pb2.JobPushRequest.SerializeToString,
+        self.Report = channel.unary_unary(
+                '/palm.hydrangea.v1.JobService/Report',
+                request_serializer=hyacinth_dot_protocols_dot_hydrangea__pb2.JobReportRequest.SerializeToString,
                 response_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
                 _registered_method=True)
 
@@ -74,7 +74,7 @@ class JobServiceStub:
 class JobServiceServicer:
     """Missing associated documentation comment in .proto file."""
 
-    def Push(self, request, context):
+    def Report(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -83,9 +83,9 @@ class JobServiceServicer:
 
 def add_JobServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
-            'Push': grpc.unary_unary_rpc_method_handler(
-                    servicer.Push,
-                    request_deserializer=hyacinth_dot_protocols_dot_hydrangea__pb2.JobPushRequest.FromString,
+            'Report': grpc.unary_unary_rpc_method_handler(
+                    servicer.Report,
+                    request_deserializer=hyacinth_dot_protocols_dot_hydrangea__pb2.JobReportRequest.FromString,
                     response_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
             ),
     }
@@ -100,7 +100,7 @@ class JobService:
     """Missing associated documentation comment in .proto file."""
 
     @staticmethod
-    def Push(request,
+    def Report(request,
             target,
             options=(),
             channel_credentials=None,
@@ -113,8 +113,8 @@ class JobService:
         return grpc.experimental.unary_unary(
             request,
             target,
-            '/palm.hydrangea.v1.JobService/Push',
-            hyacinth_dot_protocols_dot_hydrangea__pb2.JobPushRequest.SerializeToString,
+            '/palm.hydrangea.v1.JobService/Report',
+            hyacinth_dot_protocols_dot_hydrangea__pb2.JobReportRequest.SerializeToString,
             google_dot_protobuf_dot_empty__pb2.Empty.FromString,
             options,
             channel_credentials,

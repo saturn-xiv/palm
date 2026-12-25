@@ -86,9 +86,9 @@ class StashService final : public palm::hydrangea::v1::StashService::Service {
 
 class JobService final : public palm::hydrangea::v1::JobService::Service {
  public:
-  grpc::Status Push(grpc::ServerContext* context,
-                    const palm::hydrangea::v1::JobPushRequest* request,
-                    google::protobuf::Empty* reply) override;
+  grpc::Status Report(grpc::ServerContext* context,
+                      const palm::hydrangea::v1::JobReportRequest* request,
+                      google::protobuf::Empty* reply) override;
 
  private:
 };

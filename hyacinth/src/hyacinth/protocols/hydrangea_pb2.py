@@ -23,9 +23,11 @@ _sym_db = _symbol_database.Default()
 
 
 from google.protobuf import empty_pb2 as google_dot_protobuf_dot_empty__pb2
+from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
+from google.protobuf import duration_pb2 as google_dot_protobuf_dot_duration__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\"hyacinth/protocols/hydrangea.proto\x12\x11palm.hydrangea.v1\x1a\x1bgoogle/protobuf/empty.proto\"`\n\x04Task\x12\n\n\x02sn\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x0f\n\x07summary\x18\x03 \x01(\t\x12\x0f\n\x07version\x18\x04 \x01(\t\x12\x0e\n\x06script\x18\x0b \x01(\t\x12\x0c\n\x04\x61rgs\x18\x0c \x03(\t\",\n\x0eJobPushRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x0c\n\x04\x61rgs\x18\x02 \x03(\t2\x0e\n\x0cStashService2Q\n\nJobService\x12\x43\n\x04Push\x12!.palm.hydrangea.v1.JobPushRequest\x1a\x16.google.protobuf.Empty\"\x00\x42h\n/com.github.saturn_xiv.palm.plugins.hydrangea.v1B\x0eHydrangeaProtoP\x01Z\x05./;v2\xaa\x02\x1bPalm.Plugins.Hydrangea.Grpcb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\"hyacinth/protocols/hydrangea.proto\x12\x11palm.hydrangea.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1egoogle/protobuf/duration.proto\"`\n\x04Task\x12\n\n\x02sn\x18\x01 \x01(\t\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x0f\n\x07summary\x18\x03 \x01(\t\x12\x0f\n\x07version\x18\x04 \x01(\t\x12\x0e\n\x06script\x18\x0b \x01(\t\x12\x0c\n\x04\x61rgs\x18\x0c \x03(\t\"\xb0\x01\n\x10JobReportRequest\x12\n\n\x02sn\x18\x01 \x01(\t\x12/\n\x0blaunched_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12*\n\x07\x65lapsed\x18\t \x01(\x0b\x32\x19.google.protobuf.Duration\x12\x13\n\x0bstatus_code\x18\x0b \x01(\x05\x12\x0e\n\x06stdout\x18\x0c \x01(\t\x12\x0e\n\x06stderr\x18\r \x01(\t2\x0e\n\x0cStashService2U\n\nJobService\x12G\n\x06Report\x12#.palm.hydrangea.v1.JobReportRequest\x1a\x16.google.protobuf.Empty\"\x00\x42h\n/com.github.saturn_xiv.palm.plugins.hydrangea.v1B\x0eHydrangeaProtoP\x01Z\x05./;v2\xaa\x02\x1bPalm.Plugins.Hydrangea.Grpcb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -33,12 +35,12 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'hyacinth.protocols.hydrange
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n/com.github.saturn_xiv.palm.plugins.hydrangea.v1B\016HydrangeaProtoP\001Z\005./;v2\252\002\033Palm.Plugins.Hydrangea.Grpc'
-  _globals['_TASK']._serialized_start=86
-  _globals['_TASK']._serialized_end=182
-  _globals['_JOBPUSHREQUEST']._serialized_start=184
-  _globals['_JOBPUSHREQUEST']._serialized_end=228
-  _globals['_STASHSERVICE']._serialized_start=230
-  _globals['_STASHSERVICE']._serialized_end=244
-  _globals['_JOBSERVICE']._serialized_start=246
-  _globals['_JOBSERVICE']._serialized_end=327
+  _globals['_TASK']._serialized_start=151
+  _globals['_TASK']._serialized_end=247
+  _globals['_JOBREPORTREQUEST']._serialized_start=250
+  _globals['_JOBREPORTREQUEST']._serialized_end=426
+  _globals['_STASHSERVICE']._serialized_start=428
+  _globals['_STASHSERVICE']._serialized_end=442
+  _globals['_JOBSERVICE']._serialized_start=444
+  _globals['_JOBSERVICE']._serialized_end=529
 # @@protoc_insertion_point(module_scope)

@@ -8,9 +8,11 @@ option java_outer_classname = "HydrangeaProto";
 option java_package = "com.github.saturn_xiv.palm.plugins.hydrangea.v1";
 
 import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
 
 service StashService {
-  
+
 }
 
 message Task {
@@ -23,10 +25,14 @@ message Task {
 }
 
 service JobService {
-  rpc Push(JobPushRequest) returns (google.protobuf.Empty) {}
+  rpc Report(JobReportRequest) returns (google.protobuf.Empty) {}
 }
 
-message JobPushRequest {
-  string name = 1;
-  repeated string args = 2;
+message JobReportRequest {
+  string sn = 1;
+  google.protobuf.Timestamp launched_at = 8;
+  google.protobuf.Duration elapsed = 9;
+  int32 status_code = 11;
+  string stdout = 12;
+  string stderr = 13;
 }

@@ -68,33 +68,41 @@ struct TaskDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
     PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TaskDefaultTypeInternal _Task_default_instance_;
 
-inline constexpr JobPushRequest::Impl_::Impl_(
+inline constexpr JobReportRequest::Impl_::Impl_(
     ::_pbi::ConstantInitialized) noexcept
       : _cached_size_{0},
-        args_{},
-        name_(
+        sn_(
             &::google::protobuf::internal::fixed_address_empty_string,
-            ::_pbi::ConstantInitialized()) {}
+            ::_pbi::ConstantInitialized()),
+        stdout_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        stderr_(
+            &::google::protobuf::internal::fixed_address_empty_string,
+            ::_pbi::ConstantInitialized()),
+        launched_at_{nullptr},
+        elapsed_{nullptr},
+        status_code_{0} {}
 
 template <typename>
-PROTOBUF_CONSTEXPR JobPushRequest::JobPushRequest(::_pbi::ConstantInitialized)
+PROTOBUF_CONSTEXPR JobReportRequest::JobReportRequest(::_pbi::ConstantInitialized)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(JobPushRequest_class_data_.base()),
+    : ::google::protobuf::Message(JobReportRequest_class_data_.base()),
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(),
 #endif  // PROTOBUF_CUSTOM_VTABLE
       _impl_(::_pbi::ConstantInitialized()) {
 }
-struct JobPushRequestDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR JobPushRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
-  ~JobPushRequestDefaultTypeInternal() {}
+struct JobReportRequestDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR JobReportRequestDefaultTypeInternal() : _instance(::_pbi::ConstantInitialized{}) {}
+  ~JobReportRequestDefaultTypeInternal() {}
   union {
-    JobPushRequest _instance;
+    JobReportRequest _instance;
   };
 };
 
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT
-    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 JobPushRequestDefaultTypeInternal _JobPushRequest_default_instance_;
+    PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 JobReportRequestDefaultTypeInternal _JobReportRequest_default_instance_;
 }  // namespace v1
 }  // namespace hydrangea
 }  // namespace palm
@@ -121,51 +129,66 @@ const ::uint32_t
         4,
         5,
         0x081, // bitmap
-        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobPushRequest, _impl_._has_bits_),
-        5, // hasbit index offset
-        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobPushRequest, _impl_.name_),
-        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobPushRequest, _impl_.args_),
-        1,
+        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobReportRequest, _impl_._has_bits_),
+        9, // hasbit index offset
+        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobReportRequest, _impl_.sn_),
+        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobReportRequest, _impl_.launched_at_),
+        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobReportRequest, _impl_.elapsed_),
+        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobReportRequest, _impl_.status_code_),
+        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobReportRequest, _impl_.stdout_),
+        PROTOBUF_FIELD_OFFSET(::palm::hydrangea::v1::JobReportRequest, _impl_.stderr_),
         0,
+        3,
+        4,
+        5,
+        1,
+        2,
 };
 
 static const ::_pbi::MigrationSchema
     schemas[] ABSL_ATTRIBUTE_SECTION_VARIABLE(protodesc_cold) = {
         {0, sizeof(::palm::hydrangea::v1::Task)},
-        {15, sizeof(::palm::hydrangea::v1::JobPushRequest)},
+        {15, sizeof(::palm::hydrangea::v1::JobReportRequest)},
 };
 static const ::_pb::Message* PROTOBUF_NONNULL const file_default_instances[] = {
     &::palm::hydrangea::v1::_Task_default_instance_._instance,
-    &::palm::hydrangea::v1::_JobPushRequest_default_instance_._instance,
+    &::palm::hydrangea::v1::_JobReportRequest_default_instance_._instance,
 };
 const char descriptor_table_protodef_hydrangea_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
     "\n\017hydrangea.proto\022\021palm.hydrangea.v1\032\033go"
-    "ogle/protobuf/empty.proto\"`\n\004Task\022\n\n\002sn\030"
-    "\001 \001(\t\022\014\n\004name\030\002 \001(\t\022\017\n\007summary\030\003 \001(\t\022\017\n\007"
-    "version\030\004 \001(\t\022\016\n\006script\030\013 \001(\t\022\014\n\004args\030\014 "
-    "\003(\t\",\n\016JobPushRequest\022\014\n\004name\030\001 \001(\t\022\014\n\004a"
-    "rgs\030\002 \003(\t2\016\n\014StashService2Q\n\nJobService\022"
-    "C\n\004Push\022!.palm.hydrangea.v1.JobPushReque"
-    "st\032\026.google.protobuf.Empty\"\000Bh\n/com.gith"
-    "ub.saturn_xiv.palm.plugins.hydrangea.v1B"
-    "\016HydrangeaProtoP\001Z\005./;v2\252\002\033Palm.Plugins."
-    "Hydrangea.Grpcb\006proto3"
+    "ogle/protobuf/empty.proto\032\037google/protob"
+    "uf/timestamp.proto\032\036google/protobuf/dura"
+    "tion.proto\"`\n\004Task\022\n\n\002sn\030\001 \001(\t\022\014\n\004name\030\002"
+    " \001(\t\022\017\n\007summary\030\003 \001(\t\022\017\n\007version\030\004 \001(\t\022\016"
+    "\n\006script\030\013 \001(\t\022\014\n\004args\030\014 \003(\t\"\260\001\n\020JobRepo"
+    "rtRequest\022\n\n\002sn\030\001 \001(\t\022/\n\013launched_at\030\010 \001"
+    "(\0132\032.google.protobuf.Timestamp\022*\n\007elapse"
+    "d\030\t \001(\0132\031.google.protobuf.Duration\022\023\n\013st"
+    "atus_code\030\013 \001(\005\022\016\n\006stdout\030\014 \001(\t\022\016\n\006stder"
+    "r\030\r \001(\t2\016\n\014StashService2U\n\nJobService\022G\n"
+    "\006Report\022#.palm.hydrangea.v1.JobReportReq"
+    "uest\032\026.google.protobuf.Empty\"\000Bh\n/com.gi"
+    "thub.saturn_xiv.palm.plugins.hydrangea.v"
+    "1B\016HydrangeaProtoP\001Z\005./;v2\252\002\033Palm.Plugin"
+    "s.Hydrangea.Grpcb\006proto3"
 };
 static const ::_pbi::DescriptorTable* PROTOBUF_NONNULL const
-    descriptor_table_hydrangea_2eproto_deps[1] = {
+    descriptor_table_hydrangea_2eproto_deps[3] = {
+        &::descriptor_table_google_2fprotobuf_2fduration_2eproto,
         &::descriptor_table_google_2fprotobuf_2fempty_2eproto,
+        &::descriptor_table_google_2fprotobuf_2ftimestamp_2eproto,
 };
 static ::absl::once_flag descriptor_table_hydrangea_2eproto_once;
 PROTOBUF_CONSTINIT const ::_pbi::DescriptorTable descriptor_table_hydrangea_2eproto = {
     false,
     false,
-    422,
+    624,
     descriptor_table_protodef_hydrangea_2eproto,
     "hydrangea.proto",
     &descriptor_table_hydrangea_2eproto_once,
     descriptor_table_hydrangea_2eproto_deps,
-    1,
+    3,
     2,
     schemas,
     file_default_instances,
@@ -660,227 +683,319 @@ void Task::InternalSwap(Task* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
 }
 // ===================================================================
 
-class JobPushRequest::_Internal {
+class JobReportRequest::_Internal {
  public:
   using HasBits =
-      decltype(::std::declval<JobPushRequest>()._impl_._has_bits_);
+      decltype(::std::declval<JobReportRequest>()._impl_._has_bits_);
   static constexpr ::int32_t kHasBitsOffset =
-      8 * PROTOBUF_FIELD_OFFSET(JobPushRequest, _impl_._has_bits_);
+      8 * PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_._has_bits_);
 };
 
-JobPushRequest::JobPushRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
+void JobReportRequest::clear_launched_at() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.launched_at_ != nullptr) _impl_.launched_at_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000008U);
+}
+void JobReportRequest::clear_elapsed() {
+  ::google::protobuf::internal::TSanWrite(&_impl_);
+  if (_impl_.elapsed_ != nullptr) _impl_.elapsed_->Clear();
+  ClearHasBit(_impl_._has_bits_[0],
+                  0x00000010U);
+}
+JobReportRequest::JobReportRequest(::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, JobPushRequest_class_data_.base()) {
+    : ::google::protobuf::Message(arena, JobReportRequest_class_data_.base()) {
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(arena) {
 #endif  // PROTOBUF_CUSTOM_VTABLE
   SharedCtor(arena);
-  // @@protoc_insertion_point(arena_constructor:palm.hydrangea.v1.JobPushRequest)
+  // @@protoc_insertion_point(arena_constructor:palm.hydrangea.v1.JobReportRequest)
 }
-PROTOBUF_NDEBUG_INLINE JobPushRequest::Impl_::Impl_(
+PROTOBUF_NDEBUG_INLINE JobReportRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena, const Impl_& from,
-    [[maybe_unused]] const ::palm::hydrangea::v1::JobPushRequest& from_msg)
+    [[maybe_unused]] const ::palm::hydrangea::v1::JobReportRequest& from_msg)
       : _has_bits_{from._has_bits_},
         _cached_size_{0},
-        args_{visibility, arena, from.args_},
-        name_(arena, from.name_) {}
+        sn_(arena, from.sn_),
+        stdout_(arena, from.stdout_),
+        stderr_(arena, from.stderr_) {}
 
-JobPushRequest::JobPushRequest(
+JobReportRequest::JobReportRequest(
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena,
-    const JobPushRequest& from)
+    const JobReportRequest& from)
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-    : ::google::protobuf::Message(arena, JobPushRequest_class_data_.base()) {
+    : ::google::protobuf::Message(arena, JobReportRequest_class_data_.base()) {
 #else   // PROTOBUF_CUSTOM_VTABLE
     : ::google::protobuf::Message(arena) {
 #endif  // PROTOBUF_CUSTOM_VTABLE
-  JobPushRequest* const _this = this;
+  JobReportRequest* const _this = this;
   (void)_this;
   _internal_metadata_.MergeFrom<::google::protobuf::UnknownFieldSet>(
       from._internal_metadata_);
   new (&_impl_) Impl_(internal_visibility(), arena, from._impl_, from);
+  ::uint32_t cached_has_bits = _impl_._has_bits_[0];
+  _impl_.launched_at_ = (CheckHasBit(cached_has_bits, 0x00000008U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.launched_at_)
+                : nullptr;
+  _impl_.elapsed_ = (CheckHasBit(cached_has_bits, 0x00000010U))
+                ? ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.elapsed_)
+                : nullptr;
+  _impl_.status_code_ = from._impl_.status_code_;
 
-  // @@protoc_insertion_point(copy_constructor:palm.hydrangea.v1.JobPushRequest)
+  // @@protoc_insertion_point(copy_constructor:palm.hydrangea.v1.JobReportRequest)
 }
-PROTOBUF_NDEBUG_INLINE JobPushRequest::Impl_::Impl_(
+PROTOBUF_NDEBUG_INLINE JobReportRequest::Impl_::Impl_(
     [[maybe_unused]] ::google::protobuf::internal::InternalVisibility visibility,
     [[maybe_unused]] ::google::protobuf::Arena* PROTOBUF_NULLABLE arena)
       : _cached_size_{0},
-        args_{visibility, arena},
-        name_(arena) {}
+        sn_(arena),
+        stdout_(arena),
+        stderr_(arena) {}
 
-inline void JobPushRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
+inline void JobReportRequest::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
+  ::memset(reinterpret_cast<char*>(&_impl_) +
+               offsetof(Impl_, launched_at_),
+           0,
+           offsetof(Impl_, status_code_) -
+               offsetof(Impl_, launched_at_) +
+               sizeof(Impl_::status_code_));
 }
-JobPushRequest::~JobPushRequest() {
-  // @@protoc_insertion_point(destructor:palm.hydrangea.v1.JobPushRequest)
+JobReportRequest::~JobReportRequest() {
+  // @@protoc_insertion_point(destructor:palm.hydrangea.v1.JobReportRequest)
   SharedDtor(*this);
 }
-inline void JobPushRequest::SharedDtor(MessageLite& self) {
-  JobPushRequest& this_ = static_cast<JobPushRequest&>(self);
+inline void JobReportRequest::SharedDtor(MessageLite& self) {
+  JobReportRequest& this_ = static_cast<JobReportRequest&>(self);
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     this_.CheckHasBitConsistency();
   }
   this_._internal_metadata_.Delete<::google::protobuf::UnknownFieldSet>();
   ABSL_DCHECK(this_.GetArena() == nullptr);
-  this_._impl_.name_.Destroy();
+  this_._impl_.sn_.Destroy();
+  this_._impl_.stdout_.Destroy();
+  this_._impl_.stderr_.Destroy();
+  delete this_._impl_.launched_at_;
+  delete this_._impl_.elapsed_;
   this_._impl_.~Impl_();
 }
 
-inline void* PROTOBUF_NONNULL JobPushRequest::PlacementNew_(
+inline void* PROTOBUF_NONNULL JobReportRequest::PlacementNew_(
     const void* PROTOBUF_NONNULL, void* PROTOBUF_NONNULL mem,
     ::google::protobuf::Arena* PROTOBUF_NULLABLE arena) {
-  return ::new (mem) JobPushRequest(arena);
+  return ::new (mem) JobReportRequest(arena);
 }
-constexpr auto JobPushRequest::InternalNewImpl_() {
-  constexpr auto arena_bits = ::google::protobuf::internal::EncodePlacementArenaOffsets({
-      PROTOBUF_FIELD_OFFSET(JobPushRequest, _impl_.args_) +
-          decltype(JobPushRequest::_impl_.args_)::
-              InternalGetArenaOffset(
-                  ::google::protobuf::Message::internal_visibility()),
-  });
-  if (arena_bits.has_value()) {
-    return ::google::protobuf::internal::MessageCreator::CopyInit(
-        sizeof(JobPushRequest), alignof(JobPushRequest), *arena_bits);
-  } else {
-    return ::google::protobuf::internal::MessageCreator(&JobPushRequest::PlacementNew_,
-                                 sizeof(JobPushRequest),
-                                 alignof(JobPushRequest));
-  }
+constexpr auto JobReportRequest::InternalNewImpl_() {
+  return ::google::protobuf::internal::MessageCreator::CopyInit(sizeof(JobReportRequest),
+                                            alignof(JobReportRequest));
 }
-constexpr auto JobPushRequest::InternalGenerateClassData_() {
+constexpr auto JobReportRequest::InternalGenerateClassData_() {
   return ::google::protobuf::internal::ClassDataFull{
       ::google::protobuf::internal::ClassData{
-          &_JobPushRequest_default_instance_._instance,
+          &_JobReportRequest_default_instance_._instance,
           &_table_.header,
           nullptr,  // OnDemandRegisterArenaDtor
           nullptr,  // IsInitialized
-          &JobPushRequest::MergeImpl,
-          ::google::protobuf::Message::GetNewImpl<JobPushRequest>(),
+          &JobReportRequest::MergeImpl,
+          ::google::protobuf::Message::GetNewImpl<JobReportRequest>(),
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-          &JobPushRequest::SharedDtor,
-          ::google::protobuf::Message::GetClearImpl<JobPushRequest>(), &JobPushRequest::ByteSizeLong,
-              &JobPushRequest::_InternalSerialize,
+          &JobReportRequest::SharedDtor,
+          ::google::protobuf::Message::GetClearImpl<JobReportRequest>(), &JobReportRequest::ByteSizeLong,
+              &JobReportRequest::_InternalSerialize,
 #endif  // PROTOBUF_CUSTOM_VTABLE
-          PROTOBUF_FIELD_OFFSET(JobPushRequest, _impl_._cached_size_),
+          PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_._cached_size_),
           false,
       },
-      &JobPushRequest::kDescriptorMethods,
+      &JobReportRequest::kDescriptorMethods,
       &descriptor_table_hydrangea_2eproto,
       nullptr,  // tracker
   };
 }
 
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 const
-    ::google::protobuf::internal::ClassDataFull JobPushRequest_class_data_ =
-        JobPushRequest::InternalGenerateClassData_();
+    ::google::protobuf::internal::ClassDataFull JobReportRequest_class_data_ =
+        JobReportRequest::InternalGenerateClassData_();
 
 PROTOBUF_ATTRIBUTE_WEAK const ::google::protobuf::internal::ClassData* PROTOBUF_NONNULL
-JobPushRequest::GetClassData() const {
-  ::google::protobuf::internal::PrefetchToLocalCache(&JobPushRequest_class_data_);
-  ::google::protobuf::internal::PrefetchToLocalCache(JobPushRequest_class_data_.tc_table);
-  return JobPushRequest_class_data_.base();
+JobReportRequest::GetClassData() const {
+  ::google::protobuf::internal::PrefetchToLocalCache(&JobReportRequest_class_data_);
+  ::google::protobuf::internal::PrefetchToLocalCache(JobReportRequest_class_data_.tc_table);
+  return JobReportRequest_class_data_.base();
 }
 PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1
-const ::_pbi::TcParseTable<1, 2, 0, 49, 2>
-JobPushRequest::_table_ = {
+const ::_pbi::TcParseTable<3, 6, 2, 57, 2>
+JobReportRequest::_table_ = {
   {
-    PROTOBUF_FIELD_OFFSET(JobPushRequest, _impl_._has_bits_),
+    PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_._has_bits_),
     0, // no _extensions_
-    2, 8,  // max_field_number, fast_idx_mask
+    13, 56,  // max_field_number, fast_idx_mask
     offsetof(decltype(_table_), field_lookup_table),
-    4294967292,  // skipmap
+    4294959742,  // skipmap
     offsetof(decltype(_table_), field_entries),
-    2,  // num_field_entries
-    0,  // num_aux_entries
-    offsetof(decltype(_table_), field_names),  // no aux_entries
-    JobPushRequest_class_data_.base(),
+    6,  // num_field_entries
+    2,  // num_aux_entries
+    offsetof(decltype(_table_), aux_entries),
+    JobReportRequest_class_data_.base(),
     nullptr,  // post_loop_handler
     ::_pbi::TcParser::GenericFallback,  // fallback
     #ifdef PROTOBUF_PREFETCH_PARSE_TABLE
-    ::_pbi::TcParser::GetTable<::palm::hydrangea::v1::JobPushRequest>(),  // to_prefetch
+    ::_pbi::TcParser::GetTable<::palm::hydrangea::v1::JobReportRequest>(),  // to_prefetch
     #endif  // PROTOBUF_PREFETCH_PARSE_TABLE
   }, {{
-    // repeated string args = 2;
-    {::_pbi::TcParser::FastUR1,
-     {18, 0, 0,
-      PROTOBUF_FIELD_OFFSET(JobPushRequest, _impl_.args_)}},
-    // string name = 1;
+    // .google.protobuf.Timestamp launched_at = 8;
+    {::_pbi::TcParser::FastMtS1,
+     {66, 3, 0,
+      PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.launched_at_)}},
+    // string sn = 1;
     {::_pbi::TcParser::FastUS1,
-     {10, 1, 0,
-      PROTOBUF_FIELD_OFFSET(JobPushRequest, _impl_.name_)}},
+     {10, 0, 0,
+      PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.sn_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    // int32 status_code = 11;
+    {::_pbi::TcParser::SingularVarintNoZag1<::uint32_t, offsetof(JobReportRequest, _impl_.status_code_), 5>(),
+     {88, 5, 0,
+      PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.status_code_)}},
+    // string stdout = 12;
+    {::_pbi::TcParser::FastUS1,
+     {98, 1, 0,
+      PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.stdout_)}},
+    // string stderr = 13;
+    {::_pbi::TcParser::FastUS1,
+     {106, 2, 0,
+      PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.stderr_)}},
+    {::_pbi::TcParser::MiniParse, {}},
+    {::_pbi::TcParser::MiniParse, {}},
   }}, {{
     65535, 65535
   }}, {{
-    // string name = 1;
-    {PROTOBUF_FIELD_OFFSET(JobPushRequest, _impl_.name_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-    // repeated string args = 2;
-    {PROTOBUF_FIELD_OFFSET(JobPushRequest, _impl_.args_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcRepeated | ::_fl::kUtf8String | ::_fl::kRepSString)},
+    // string sn = 1;
+    {PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.sn_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // .google.protobuf.Timestamp launched_at = 8;
+    {PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.launched_at_), _Internal::kHasBitsOffset + 3, 0, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // .google.protobuf.Duration elapsed = 9;
+    {PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.elapsed_), _Internal::kHasBitsOffset + 4, 1, (0 | ::_fl::kFcOptional | ::_fl::kMessage | ::_fl::kTvTable)},
+    // int32 status_code = 11;
+    {PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.status_code_), _Internal::kHasBitsOffset + 5, 0, (0 | ::_fl::kFcOptional | ::_fl::kInt32)},
+    // string stdout = 12;
+    {PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.stdout_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+    // string stderr = 13;
+    {PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.stderr_), _Internal::kHasBitsOffset + 2, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
   }},
-  // no aux_entries
   {{
-    "\40\4\4\0\0\0\0\0"
-    "palm.hydrangea.v1.JobPushRequest"
-    "name"
-    "args"
+      {::_pbi::TcParser::GetTable<::google::protobuf::Timestamp>()},
+      {::_pbi::TcParser::GetTable<::google::protobuf::Duration>()},
+  }},
+  {{
+    "\42\2\0\0\0\6\6\0"
+    "palm.hydrangea.v1.JobReportRequest"
+    "sn"
+    "stdout"
+    "stderr"
   }},
 };
-PROTOBUF_NOINLINE void JobPushRequest::Clear() {
-// @@protoc_insertion_point(message_clear_start:palm.hydrangea.v1.JobPushRequest)
+PROTOBUF_NOINLINE void JobReportRequest::Clear() {
+// @@protoc_insertion_point(message_clear_start:palm.hydrangea.v1.JobReportRequest)
   ::google::protobuf::internal::TSanWrite(&_impl_);
   ::uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
   cached_has_bits = _impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
-      _impl_.args_.Clear();
+  if (BatchCheckHasBit(cached_has_bits, 0x0000001fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      _impl_.sn_.ClearNonDefaultToEmpty();
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      _impl_.name_.ClearNonDefaultToEmpty();
+      _impl_.stdout_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      _impl_.stderr_.ClearNonDefaultToEmpty();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(_impl_.launched_at_ != nullptr);
+      _impl_.launched_at_->Clear();
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      ABSL_DCHECK(_impl_.elapsed_ != nullptr);
+      _impl_.elapsed_->Clear();
     }
   }
+  _impl_.status_code_ = 0;
   _impl_._has_bits_.Clear();
   _internal_metadata_.Clear<::google::protobuf::UnknownFieldSet>();
 }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-::uint8_t* PROTOBUF_NONNULL JobPushRequest::_InternalSerialize(
+::uint8_t* PROTOBUF_NONNULL JobReportRequest::_InternalSerialize(
     const ::google::protobuf::MessageLite& base, ::uint8_t* PROTOBUF_NONNULL target,
     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) {
-  const JobPushRequest& this_ = static_cast<const JobPushRequest&>(base);
+  const JobReportRequest& this_ = static_cast<const JobReportRequest&>(base);
 #else   // PROTOBUF_CUSTOM_VTABLE
-::uint8_t* PROTOBUF_NONNULL JobPushRequest::_InternalSerialize(
+::uint8_t* PROTOBUF_NONNULL JobReportRequest::_InternalSerialize(
     ::uint8_t* PROTOBUF_NONNULL target,
     ::google::protobuf::io::EpsCopyOutputStream* PROTOBUF_NONNULL stream) const {
-  const JobPushRequest& this_ = *this;
+  const JobReportRequest& this_ = *this;
 #endif  // PROTOBUF_CUSTOM_VTABLE
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     this_.CheckHasBitConsistency();
   }
-  // @@protoc_insertion_point(serialize_to_array_start:palm.hydrangea.v1.JobPushRequest)
+  // @@protoc_insertion_point(serialize_to_array_start:palm.hydrangea.v1.JobReportRequest)
   ::uint32_t cached_has_bits = 0;
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string name = 1;
-  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-    if (!this_._internal_name().empty()) {
-      const ::std::string& _s = this_._internal_name();
+  // string sn = 1;
+  if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+    if (!this_._internal_sn().empty()) {
+      const ::std::string& _s = this_._internal_sn();
       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.hydrangea.v1.JobPushRequest.name");
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.hydrangea.v1.JobReportRequest.sn");
       target = stream->WriteStringMaybeAliased(1, _s, target);
     }
   }
 
-  // repeated string args = 2;
-  if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
-    for (int i = 0, n = this_._internal_args_size(); i < n; ++i) {
-      const auto& s = this_._internal_args().Get(i);
+  // .google.protobuf.Timestamp launched_at = 8;
+  if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        8, *this_._impl_.launched_at_, this_._impl_.launched_at_->GetCachedSize(), target,
+        stream);
+  }
+
+  // .google.protobuf.Duration elapsed = 9;
+  if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+    target = ::google::protobuf::internal::WireFormatLite::InternalWriteMessage(
+        9, *this_._impl_.elapsed_, this_._impl_.elapsed_->GetCachedSize(), target,
+        stream);
+  }
+
+  // int32 status_code = 11;
+  if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+    if (this_._internal_status_code() != 0) {
+      target =
+          ::google::protobuf::internal::WireFormatLite::WriteInt32ToArrayWithField<11>(
+              stream, this_._internal_status_code(), target);
+    }
+  }
+
+  // string stdout = 12;
+  if (CheckHasBit(cached_has_bits, 0x00000002U)) {
+    if (!this_._internal_stdout().empty()) {
+      const ::std::string& _s = this_._internal_stdout();
       ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          s.data(), static_cast<int>(s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.hydrangea.v1.JobPushRequest.args");
-      target = stream->WriteString(2, s, target);
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.hydrangea.v1.JobReportRequest.stdout");
+      target = stream->WriteStringMaybeAliased(12, _s, target);
+    }
+  }
+
+  // string stderr = 13;
+  if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+    if (!this_._internal_stderr().empty()) {
+      const ::std::string& _s = this_._internal_stderr();
+      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
+          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.hydrangea.v1.JobReportRequest.stderr");
+      target = stream->WriteStringMaybeAliased(13, _s, target);
     }
   }
 
@@ -889,18 +1004,18 @@ PROTOBUF_NOINLINE void JobPushRequest::Clear() {
         ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
             this_._internal_metadata_.unknown_fields<::google::protobuf::UnknownFieldSet>(::google::protobuf::UnknownFieldSet::default_instance), target, stream);
   }
-  // @@protoc_insertion_point(serialize_to_array_end:palm.hydrangea.v1.JobPushRequest)
+  // @@protoc_insertion_point(serialize_to_array_end:palm.hydrangea.v1.JobReportRequest)
   return target;
 }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
-::size_t JobPushRequest::ByteSizeLong(const MessageLite& base) {
-  const JobPushRequest& this_ = static_cast<const JobPushRequest&>(base);
+::size_t JobReportRequest::ByteSizeLong(const MessageLite& base) {
+  const JobReportRequest& this_ = static_cast<const JobReportRequest&>(base);
 #else   // PROTOBUF_CUSTOM_VTABLE
-::size_t JobPushRequest::ByteSizeLong() const {
-  const JobPushRequest& this_ = *this;
+::size_t JobReportRequest::ByteSizeLong() const {
+  const JobReportRequest& this_ = *this;
 #endif  // PROTOBUF_CUSTOM_VTABLE
-  // @@protoc_insertion_point(message_byte_size_start:palm.hydrangea.v1.JobPushRequest)
+  // @@protoc_insertion_point(message_byte_size_start:palm.hydrangea.v1.JobReportRequest)
   ::size_t total_size = 0;
 
   ::uint32_t cached_has_bits = 0;
@@ -909,21 +1024,43 @@ PROTOBUF_NOINLINE void JobPushRequest::Clear() {
 
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    // repeated string args = 2;
-    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
-      total_size +=
-          1 * ::google::protobuf::internal::FromIntSize(this_._internal_args().size());
-      for (int i = 0, n = this_._internal_args().size(); i < n; ++i) {
-        total_size += ::google::protobuf::internal::WireFormatLite::StringSize(
-            this_._internal_args().Get(i));
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
+    // string sn = 1;
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!this_._internal_sn().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_sn());
       }
     }
-    // string name = 1;
+    // string stdout = 12;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!this_._internal_name().empty()) {
+      if (!this_._internal_stdout().empty()) {
         total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
-                                        this_._internal_name());
+                                        this_._internal_stdout());
+      }
+    }
+    // string stderr = 13;
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (!this_._internal_stderr().empty()) {
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+                                        this_._internal_stderr());
+      }
+    }
+    // .google.protobuf.Timestamp launched_at = 8;
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.launched_at_);
+    }
+    // .google.protobuf.Duration elapsed = 9;
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      total_size += 1 +
+                    ::google::protobuf::internal::WireFormatLite::MessageSize(*this_._impl_.elapsed_);
+    }
+    // int32 status_code = 11;
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (this_._internal_status_code() != 0) {
+        total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(
+            this_._internal_status_code());
       }
     }
   }
@@ -931,34 +1068,68 @@ PROTOBUF_NOINLINE void JobPushRequest::Clear() {
                                              &this_._impl_._cached_size_);
 }
 
-void JobPushRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
+void JobReportRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
                             const ::google::protobuf::MessageLite& from_msg) {
    auto* const _this =
-      static_cast<JobPushRequest*>(&to_msg);
-  auto& from = static_cast<const JobPushRequest&>(from_msg);
+      static_cast<JobReportRequest*>(&to_msg);
+  auto& from = static_cast<const JobReportRequest&>(from_msg);
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     from.CheckHasBitConsistency();
   }
   ::google::protobuf::Arena* arena = _this->GetArena();
-  // @@protoc_insertion_point(class_specific_merge_from_start:palm.hydrangea.v1.JobPushRequest)
+  // @@protoc_insertion_point(class_specific_merge_from_start:palm.hydrangea.v1.JobReportRequest)
   ABSL_DCHECK_NE(&from, _this);
   ::uint32_t cached_has_bits = 0;
   (void)cached_has_bits;
 
   cached_has_bits = from._impl_._has_bits_[0];
-  if (BatchCheckHasBit(cached_has_bits, 0x00000003U)) {
-    if (CheckHasBitForRepeated(cached_has_bits, 0x00000001U)) {
-      _this->_internal_mutable_args()->InternalMergeFromWithArena(
-          ::google::protobuf::MessageLite::internal_visibility(), arena,
-          from._internal_args());
+  if (BatchCheckHasBit(cached_has_bits, 0x0000003fU)) {
+    if (CheckHasBit(cached_has_bits, 0x00000001U)) {
+      if (!from._internal_sn().empty()) {
+        _this->_internal_set_sn(from._internal_sn());
+      } else {
+        if (_this->_impl_.sn_.IsDefault()) {
+          _this->_internal_set_sn("");
+        }
+      }
     }
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
-      if (!from._internal_name().empty()) {
-        _this->_internal_set_name(from._internal_name());
+      if (!from._internal_stdout().empty()) {
+        _this->_internal_set_stdout(from._internal_stdout());
       } else {
-        if (_this->_impl_.name_.IsDefault()) {
-          _this->_internal_set_name("");
+        if (_this->_impl_.stdout_.IsDefault()) {
+          _this->_internal_set_stdout("");
         }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000004U)) {
+      if (!from._internal_stderr().empty()) {
+        _this->_internal_set_stderr(from._internal_stderr());
+      } else {
+        if (_this->_impl_.stderr_.IsDefault()) {
+          _this->_internal_set_stderr("");
+        }
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000008U)) {
+      ABSL_DCHECK(from._impl_.launched_at_ != nullptr);
+      if (_this->_impl_.launched_at_ == nullptr) {
+        _this->_impl_.launched_at_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.launched_at_);
+      } else {
+        _this->_impl_.launched_at_->MergeFrom(*from._impl_.launched_at_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000010U)) {
+      ABSL_DCHECK(from._impl_.elapsed_ != nullptr);
+      if (_this->_impl_.elapsed_ == nullptr) {
+        _this->_impl_.elapsed_ = ::google::protobuf::Message::CopyConstruct(arena, *from._impl_.elapsed_);
+      } else {
+        _this->_impl_.elapsed_->MergeFrom(*from._impl_.elapsed_);
+      }
+    }
+    if (CheckHasBit(cached_has_bits, 0x00000020U)) {
+      if (from._internal_status_code() != 0) {
+        _this->_impl_.status_code_ = from._impl_.status_code_;
       }
     }
   }
@@ -967,25 +1138,32 @@ void JobPushRequest::MergeImpl(::google::protobuf::MessageLite& to_msg,
       from._internal_metadata_);
 }
 
-void JobPushRequest::CopyFrom(const JobPushRequest& from) {
-  // @@protoc_insertion_point(class_specific_copy_from_start:palm.hydrangea.v1.JobPushRequest)
+void JobReportRequest::CopyFrom(const JobReportRequest& from) {
+  // @@protoc_insertion_point(class_specific_copy_from_start:palm.hydrangea.v1.JobReportRequest)
   if (&from == this) return;
   Clear();
   MergeFrom(from);
 }
 
 
-void JobPushRequest::InternalSwap(JobPushRequest* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
+void JobReportRequest::InternalSwap(JobReportRequest* PROTOBUF_RESTRICT PROTOBUF_NONNULL other) {
   using ::std::swap;
   auto* arena = GetArena();
   ABSL_DCHECK_EQ(arena, other->GetArena());
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
-  _impl_.args_.InternalSwap(&other->_impl_.args_);
-  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.name_, &other->_impl_.name_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.sn_, &other->_impl_.sn_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.stdout_, &other->_impl_.stdout_, arena);
+  ::_pbi::ArenaStringPtr::InternalSwap(&_impl_.stderr_, &other->_impl_.stderr_, arena);
+  ::google::protobuf::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.status_code_)
+      + sizeof(JobReportRequest::_impl_.status_code_)
+      - PROTOBUF_FIELD_OFFSET(JobReportRequest, _impl_.launched_at_)>(
+          reinterpret_cast<char*>(&_impl_.launched_at_),
+          reinterpret_cast<char*>(&other->_impl_.launched_at_));
 }
 
-::google::protobuf::Metadata JobPushRequest::GetMetadata() const {
+::google::protobuf::Metadata JobReportRequest::GetMetadata() const {
   return ::google::protobuf::Message::GetMetadataImpl(GetClassData()->full());
 }
 // @@protoc_insertion_point(namespace_scope)

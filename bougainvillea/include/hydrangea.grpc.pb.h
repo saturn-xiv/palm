@@ -88,41 +88,41 @@ class JobService final {
   class StubInterface {
    public:
     virtual ~StubInterface() {}
-    virtual ::grpc::Status Push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::google::protobuf::Empty* response) = 0;
-    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>> AsyncPush(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>>(AsyncPushRaw(context, request, cq));
+    virtual ::grpc::Status Report(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::google::protobuf::Empty* response) = 0;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>> AsyncReport(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>>(AsyncReportRaw(context, request, cq));
     }
-    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>> PrepareAsyncPush(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>>(PrepareAsyncPushRaw(context, request, cq));
+    std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>> PrepareAsyncReport(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>>(PrepareAsyncReportRaw(context, request, cq));
     }
     class async_interface {
      public:
       virtual ~async_interface() {}
-      virtual void Push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response, std::function<void(::grpc::Status)>) = 0;
-      virtual void Push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response, ::grpc::ClientUnaryReactor* reactor) = 0;
+      virtual void Report(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest* request, ::google::protobuf::Empty* response, std::function<void(::grpc::Status)>) = 0;
+      virtual void Report(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest* request, ::google::protobuf::Empty* response, ::grpc::ClientUnaryReactor* reactor) = 0;
     };
     typedef class async_interface experimental_async_interface;
     virtual class async_interface* async() { return nullptr; }
     class async_interface* experimental_async() { return async(); }
    private:
-    virtual ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>* AsyncPushRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) = 0;
-    virtual ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>* PrepareAsyncPushRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>* AsyncReportRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::grpc::CompletionQueue* cq) = 0;
+    virtual ::grpc::ClientAsyncResponseReaderInterface< ::google::protobuf::Empty>* PrepareAsyncReportRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::grpc::CompletionQueue* cq) = 0;
   };
   class Stub final : public StubInterface {
    public:
     Stub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
-    ::grpc::Status Push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::google::protobuf::Empty* response) override;
-    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>> AsyncPush(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>>(AsyncPushRaw(context, request, cq));
+    ::grpc::Status Report(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::google::protobuf::Empty* response) override;
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>> AsyncReport(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>>(AsyncReportRaw(context, request, cq));
     }
-    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>> PrepareAsyncPush(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) {
-      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>>(PrepareAsyncPushRaw(context, request, cq));
+    std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>> PrepareAsyncReport(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::grpc::CompletionQueue* cq) {
+      return std::unique_ptr< ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>>(PrepareAsyncReportRaw(context, request, cq));
     }
     class async final :
       public StubInterface::async_interface {
      public:
-      void Push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response, std::function<void(::grpc::Status)>) override;
-      void Push(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response, ::grpc::ClientUnaryReactor* reactor) override;
+      void Report(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest* request, ::google::protobuf::Empty* response, std::function<void(::grpc::Status)>) override;
+      void Report(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest* request, ::google::protobuf::Empty* response, ::grpc::ClientUnaryReactor* reactor) override;
      private:
       friend class Stub;
       explicit async(Stub* stub): stub_(stub) { }
@@ -134,9 +134,9 @@ class JobService final {
    private:
     std::shared_ptr< ::grpc::ChannelInterface> channel_;
     class async async_stub_{this};
-    ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>* AsyncPushRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) override;
-    ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>* PrepareAsyncPushRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobPushRequest& request, ::grpc::CompletionQueue* cq) override;
-    const ::grpc::internal::RpcMethod rpcmethod_Push_;
+    ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>* AsyncReportRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::grpc::CompletionQueue* cq) override;
+    ::grpc::ClientAsyncResponseReader< ::google::protobuf::Empty>* PrepareAsyncReportRaw(::grpc::ClientContext* context, const ::palm::hydrangea::v1::JobReportRequest& request, ::grpc::CompletionQueue* cq) override;
+    const ::grpc::internal::RpcMethod rpcmethod_Report_;
   };
   static std::unique_ptr<Stub> NewStub(const std::shared_ptr< ::grpc::ChannelInterface>& channel, const ::grpc::StubOptions& options = ::grpc::StubOptions());
 
@@ -144,147 +144,147 @@ class JobService final {
    public:
     Service();
     virtual ~Service();
-    virtual ::grpc::Status Push(::grpc::ServerContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response);
+    virtual ::grpc::Status Report(::grpc::ServerContext* context, const ::palm::hydrangea::v1::JobReportRequest* request, ::google::protobuf::Empty* response);
   };
   template <class BaseClass>
-  class WithAsyncMethod_Push : public BaseClass {
+  class WithAsyncMethod_Report : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
-    WithAsyncMethod_Push() {
+    WithAsyncMethod_Report() {
       ::grpc::Service::MarkMethodAsync(0);
     }
-    ~WithAsyncMethod_Push() override {
+    ~WithAsyncMethod_Report() override {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status Push(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobPushRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
+    ::grpc::Status Report(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobReportRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    void RequestPush(::grpc::ServerContext* context, ::palm::hydrangea::v1::JobPushRequest* request, ::grpc::ServerAsyncResponseWriter< ::google::protobuf::Empty>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+    void RequestReport(::grpc::ServerContext* context, ::palm::hydrangea::v1::JobReportRequest* request, ::grpc::ServerAsyncResponseWriter< ::google::protobuf::Empty>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
       ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
-  typedef WithAsyncMethod_Push<Service > AsyncService;
+  typedef WithAsyncMethod_Report<Service > AsyncService;
   template <class BaseClass>
-  class WithCallbackMethod_Push : public BaseClass {
+  class WithCallbackMethod_Report : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
-    WithCallbackMethod_Push() {
+    WithCallbackMethod_Report() {
       ::grpc::Service::MarkMethodCallback(0,
-          new ::grpc::internal::CallbackUnaryHandler< ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty>(
+          new ::grpc::internal::CallbackUnaryHandler< ::palm::hydrangea::v1::JobReportRequest, ::google::protobuf::Empty>(
             [this](
-                   ::grpc::CallbackServerContext* context, const ::palm::hydrangea::v1::JobPushRequest* request, ::google::protobuf::Empty* response) { return this->Push(context, request, response); }));}
-    void SetMessageAllocatorFor_Push(
-        ::grpc::MessageAllocator< ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty>* allocator) {
+                   ::grpc::CallbackServerContext* context, const ::palm::hydrangea::v1::JobReportRequest* request, ::google::protobuf::Empty* response) { return this->Report(context, request, response); }));}
+    void SetMessageAllocatorFor_Report(
+        ::grpc::MessageAllocator< ::palm::hydrangea::v1::JobReportRequest, ::google::protobuf::Empty>* allocator) {
       ::grpc::internal::MethodHandler* const handler = ::grpc::Service::GetHandler(0);
-      static_cast<::grpc::internal::CallbackUnaryHandler< ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty>*>(handler)
+      static_cast<::grpc::internal::CallbackUnaryHandler< ::palm::hydrangea::v1::JobReportRequest, ::google::protobuf::Empty>*>(handler)
               ->SetMessageAllocator(allocator);
     }
-    ~WithCallbackMethod_Push() override {
+    ~WithCallbackMethod_Report() override {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status Push(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobPushRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
+    ::grpc::Status Report(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobReportRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    virtual ::grpc::ServerUnaryReactor* Push(
-      ::grpc::CallbackServerContext* /*context*/, const ::palm::hydrangea::v1::JobPushRequest* /*request*/, ::google::protobuf::Empty* /*response*/)  { return nullptr; }
+    virtual ::grpc::ServerUnaryReactor* Report(
+      ::grpc::CallbackServerContext* /*context*/, const ::palm::hydrangea::v1::JobReportRequest* /*request*/, ::google::protobuf::Empty* /*response*/)  { return nullptr; }
   };
-  typedef WithCallbackMethod_Push<Service > CallbackService;
+  typedef WithCallbackMethod_Report<Service > CallbackService;
   typedef CallbackService ExperimentalCallbackService;
   template <class BaseClass>
-  class WithGenericMethod_Push : public BaseClass {
+  class WithGenericMethod_Report : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
-    WithGenericMethod_Push() {
+    WithGenericMethod_Report() {
       ::grpc::Service::MarkMethodGeneric(0);
     }
-    ~WithGenericMethod_Push() override {
+    ~WithGenericMethod_Report() override {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status Push(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobPushRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
+    ::grpc::Status Report(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobReportRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
   };
   template <class BaseClass>
-  class WithRawMethod_Push : public BaseClass {
+  class WithRawMethod_Report : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
-    WithRawMethod_Push() {
+    WithRawMethod_Report() {
       ::grpc::Service::MarkMethodRaw(0);
     }
-    ~WithRawMethod_Push() override {
+    ~WithRawMethod_Report() override {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status Push(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobPushRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
+    ::grpc::Status Report(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobReportRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    void RequestPush(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
+    void RequestReport(::grpc::ServerContext* context, ::grpc::ByteBuffer* request, ::grpc::ServerAsyncResponseWriter< ::grpc::ByteBuffer>* response, ::grpc::CompletionQueue* new_call_cq, ::grpc::ServerCompletionQueue* notification_cq, void *tag) {
       ::grpc::Service::RequestAsyncUnary(0, context, request, response, new_call_cq, notification_cq, tag);
     }
   };
   template <class BaseClass>
-  class WithRawCallbackMethod_Push : public BaseClass {
+  class WithRawCallbackMethod_Report : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
-    WithRawCallbackMethod_Push() {
+    WithRawCallbackMethod_Report() {
       ::grpc::Service::MarkMethodRawCallback(0,
           new ::grpc::internal::CallbackUnaryHandler< ::grpc::ByteBuffer, ::grpc::ByteBuffer>(
             [this](
-                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->Push(context, request, response); }));
+                   ::grpc::CallbackServerContext* context, const ::grpc::ByteBuffer* request, ::grpc::ByteBuffer* response) { return this->Report(context, request, response); }));
     }
-    ~WithRawCallbackMethod_Push() override {
+    ~WithRawCallbackMethod_Report() override {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable synchronous version of this method
-    ::grpc::Status Push(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobPushRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
+    ::grpc::Status Report(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobReportRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
-    virtual ::grpc::ServerUnaryReactor* Push(
+    virtual ::grpc::ServerUnaryReactor* Report(
       ::grpc::CallbackServerContext* /*context*/, const ::grpc::ByteBuffer* /*request*/, ::grpc::ByteBuffer* /*response*/)  { return nullptr; }
   };
   template <class BaseClass>
-  class WithStreamedUnaryMethod_Push : public BaseClass {
+  class WithStreamedUnaryMethod_Report : public BaseClass {
    private:
     void BaseClassMustBeDerivedFromService(const Service* /*service*/) {}
    public:
-    WithStreamedUnaryMethod_Push() {
+    WithStreamedUnaryMethod_Report() {
       ::grpc::Service::MarkMethodStreamed(0,
         new ::grpc::internal::StreamedUnaryHandler<
-          ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty>(
+          ::palm::hydrangea::v1::JobReportRequest, ::google::protobuf::Empty>(
             [this](::grpc::ServerContext* context,
                    ::grpc::ServerUnaryStreamer<
-                     ::palm::hydrangea::v1::JobPushRequest, ::google::protobuf::Empty>* streamer) {
-                       return this->StreamedPush(context,
+                     ::palm::hydrangea::v1::JobReportRequest, ::google::protobuf::Empty>* streamer) {
+                       return this->StreamedReport(context,
                          streamer);
                   }));
     }
-    ~WithStreamedUnaryMethod_Push() override {
+    ~WithStreamedUnaryMethod_Report() override {
       BaseClassMustBeDerivedFromService(this);
     }
     // disable regular version of this method
-    ::grpc::Status Push(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobPushRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
+    ::grpc::Status Report(::grpc::ServerContext* /*context*/, const ::palm::hydrangea::v1::JobReportRequest* /*request*/, ::google::protobuf::Empty* /*response*/) override {
       abort();
       return ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED, "");
     }
     // replace default version of method with streamed unary
-    virtual ::grpc::Status StreamedPush(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::palm::hydrangea::v1::JobPushRequest,::google::protobuf::Empty>* server_unary_streamer) = 0;
+    virtual ::grpc::Status StreamedReport(::grpc::ServerContext* context, ::grpc::ServerUnaryStreamer< ::palm::hydrangea::v1::JobReportRequest,::google::protobuf::Empty>* server_unary_streamer) = 0;
   };
-  typedef WithStreamedUnaryMethod_Push<Service > StreamedUnaryService;
+  typedef WithStreamedUnaryMethod_Report<Service > StreamedUnaryService;
   typedef Service SplitStreamedService;
-  typedef WithStreamedUnaryMethod_Push<Service > StreamedService;
+  typedef WithStreamedUnaryMethod_Report<Service > StreamedService;
 };
 
 }  // namespace v1

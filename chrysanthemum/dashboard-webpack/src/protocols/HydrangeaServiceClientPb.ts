@@ -61,47 +61,47 @@ export class JobServiceClient {
     this.options_ = options;
   }
 
-  methodDescriptorPush = new grpcWeb.MethodDescriptor(
-    '/palm.hydrangea.v1.JobService/Push',
+  methodDescriptorReport = new grpcWeb.MethodDescriptor(
+    '/palm.hydrangea.v1.JobService/Report',
     grpcWeb.MethodType.UNARY,
-    hydrangea_pb.JobPushRequest,
+    hydrangea_pb.JobReportRequest,
     google_protobuf_empty_pb.Empty,
-    (request: hydrangea_pb.JobPushRequest) => {
+    (request: hydrangea_pb.JobReportRequest) => {
       return request.serializeBinary();
     },
     google_protobuf_empty_pb.Empty.deserializeBinary
   );
 
-  push(
-    request: hydrangea_pb.JobPushRequest,
+  report(
+    request: hydrangea_pb.JobReportRequest,
     metadata?: grpcWeb.Metadata | null): Promise<google_protobuf_empty_pb.Empty>;
 
-  push(
-    request: hydrangea_pb.JobPushRequest,
+  report(
+    request: hydrangea_pb.JobReportRequest,
     metadata: grpcWeb.Metadata | null,
     callback: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void): grpcWeb.ClientReadableStream<google_protobuf_empty_pb.Empty>;
 
-  push(
-    request: hydrangea_pb.JobPushRequest,
+  report(
+    request: hydrangea_pb.JobReportRequest,
     metadata?: grpcWeb.Metadata | null,
     callback?: (err: grpcWeb.RpcError,
                response: google_protobuf_empty_pb.Empty) => void) {
     if (callback !== undefined) {
       return this.client_.rpcCall(
         this.hostname_ +
-          '/palm.hydrangea.v1.JobService/Push',
+          '/palm.hydrangea.v1.JobService/Report',
         request,
         metadata || {},
-        this.methodDescriptorPush,
+        this.methodDescriptorReport,
         callback);
     }
     return this.client_.unaryCall(
     this.hostname_ +
-      '/palm.hydrangea.v1.JobService/Push',
+      '/palm.hydrangea.v1.JobService/Report',
     request,
     metadata || {},
-    this.methodDescriptorPush);
+    this.methodDescriptorReport);
   }
 
 }

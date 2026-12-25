@@ -1,6 +1,8 @@
 import * as jspb from 'google-protobuf'
 
 import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty_pb'; // proto import: "google/protobuf/empty.proto"
+import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/timestamp_pb'; // proto import: "google/protobuf/timestamp.proto"
+import * as google_protobuf_duration_pb from 'google-protobuf/google/protobuf/duration_pb'; // proto import: "google/protobuf/duration.proto"
 
 
 export class Task extends jspb.Message {
@@ -45,29 +47,47 @@ export namespace Task {
   };
 }
 
-export class JobPushRequest extends jspb.Message {
+export class JobReportRequest extends jspb.Message {
   constructor();
-  constructor(opt_data?: JobPushRequest.AsObject);
-  getName(): string;
-  setName(value: string): JobPushRequest;
+  constructor(opt_data?: JobReportRequest.AsObject);
+  getSn(): string;
+  setSn(value: string): JobReportRequest;
 
-  getArgsList(): Array<string>;
-  setArgsList(value: Array<string>): JobPushRequest;
-  clearArgsList(): JobPushRequest;
-  addArgs(value: string, index?: number): JobPushRequest;
+  getLaunchedAt(): google_protobuf_timestamp_pb.Timestamp | undefined;
+  setLaunchedAt(value?: google_protobuf_timestamp_pb.Timestamp): JobReportRequest;
+  hasLaunchedAt(): boolean;
+  clearLaunchedAt(): JobReportRequest;
+
+  getElapsed(): google_protobuf_duration_pb.Duration | undefined;
+  setElapsed(value?: google_protobuf_duration_pb.Duration): JobReportRequest;
+  hasElapsed(): boolean;
+  clearElapsed(): JobReportRequest;
+
+  getStatusCode(): number;
+  setStatusCode(value: number): JobReportRequest;
+
+  getStdout(): string;
+  setStdout(value: string): JobReportRequest;
+
+  getStderr(): string;
+  setStderr(value: string): JobReportRequest;
 
   serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): JobPushRequest.AsObject;
-  static toObject(includeInstance: boolean, msg: JobPushRequest): JobPushRequest.AsObject;
-  static serializeBinaryToWriter(message: JobPushRequest, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): JobPushRequest;
-  static deserializeBinaryFromReader(message: JobPushRequest, reader: jspb.BinaryReader): JobPushRequest;
+  toObject(includeInstance?: boolean): JobReportRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: JobReportRequest): JobReportRequest.AsObject;
+  static serializeBinaryToWriter(message: JobReportRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): JobReportRequest;
+  static deserializeBinaryFromReader(message: JobReportRequest, reader: jspb.BinaryReader): JobReportRequest;
 }
 
-export namespace JobPushRequest {
+export namespace JobReportRequest {
   export type AsObject = {
-    name: string;
-    argsList: Array<string>;
+    sn: string;
+    launchedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject;
+    elapsed?: google_protobuf_duration_pb.Duration.AsObject;
+    statusCode: number;
+    stdout: string;
+    stderr: string;
   };
 }
 
