@@ -21,8 +21,8 @@ configure_file(
   include/palm/version.h.in ${PROJECT_SOURCE_DIR}/include/palm/version.hpp
 )
 # --------------------------------------------------------
-# add_subdirectory(loquat)
 add_subdirectory(bougainvillea)
-add_subdirectory(camellia)
-add_subdirectory(chrysanthemum)
-add_subdirectory(tests)
+add_subdirectory(loquat)
+# add_subdirectory(camellia)
+# add_subdirectory(chrysanthemum)
+# add_subdirectory(tests)

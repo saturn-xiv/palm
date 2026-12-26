@@ -1,74 +1,51 @@
-cmake_minimum_required(VERSION 3.28)
-include(FetchContent)
-
-project(
-    loquat
-    VERSION 2025.2.26
-    DESCRIPTION "A cryptographic rpc service(by google tink)."
-    LANGUAGES C CXX)
-# --------------------------------------------------------
-
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
-
-# --------------------------------------------------------
-
-execute_process(COMMAND git describe --tags --always --dirty
-    OUTPUT_VARIABLE GIT_REV
-    ERROR_QUIET
+file(GLOB HEADER_LIST
+  CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/include/*.hpp"
 )
-string(STRIP "${GIT_REV}" GIT_REV)
-string(TIMESTAMP BUILD_TIME UTC)
-configure_file(include/loquat/version.h.in
-  ${PROJECT_SOURCE_DIR}/include/loquat/version.hpp
+file(GLOB SOURCE_LIST CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
+
+add_executable(loquat ${SOURCE_LIST})
+set_target_properties(loquat PROPERTIES LINK_FLAGS_RELEASE -s)
+target_link_options(loquat PRIVATE -static-libgcc -static-libstdc++)
+
+find_package(Boost CONFIG REQUIRED COMPONENTS
+  exception algorithm uuid hash2
 )
-
-# --------------------------------------------------------
-
-find_package(OpenSSL REQUIRED)
-find_package(argparse CONFIG REQUIRED)
+find_package(unofficial-sodium CONFIG REQUIRED)
+find_package(unofficial-argon2 CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
-find_package(nlohmann_json CONFIG REQUIRED)
-find_package(inja CONFIG REQUIRED)
-find_package(Thrift CONFIG REQUIRED)
+find_package(argparse CONFIG REQUIRED)
 
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(thriftnb REQUIRED IMPORTED_TARGET thrift-nb)
-pkg_check_modules(thriftz REQUIRED IMPORTED_TARGET thrift-z)
 
 # --------------------------------------------------------
-
-# https://developers.google.com/tink/setup/cc
 # https://github.com/tink-crypto/tink-cc
+# https://developers.google.com/tink/setup/cc
+
+set(_saved_cxx_standard ${CMAKE_CXX_STANDARD})
+set(CMAKE_CXX_STANDARD 17)
 FetchContent_Declare(tink
   GIT_REPOSITORY  "https://github.com/tink-crypto/tink-cc.git"
   GIT_TAG         "v3.0.0"
 )
-
 FetchContent_MakeAvailable(tink)
+set(CMAKE_CXX_STANDARD ${_saved_cxx_standard})
 
 # --------------------------------------------------------
-
-add_subdirectory(gourd)
-
-# --------------------------------------------------------
-
-file(GLOB SOURCE_LIST CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/src/*.cpp")
-
-add_executable(loquat ${SOURCE_LIST})
-set_target_properties(loquat PROPERTIES LINK_FLAGS_RELEASE -s)
-
-target_link_libraries(loquat gourd
-  OpenSSL::SSL OpenSSL::Crypto
+target_link_libraries(loquat PRIVATE bougainvillea
   argparse::argparse
+  Boost::exception Boost::algorithm Boost::hash2 Boost::uuid
   spdlog::spdlog_header_only
-  pantor::inja nlohmann_json::nlohmann_json
-
+  unofficial-sodium::sodium
+  unofficial::argon2::libargon2
   tink::tink
-  thrift::thrift PkgConfig::thriftz PkgConfig::thriftnb
 )
 
 target_include_directories(loquat PUBLIC
   ${PROJECT_SOURCE_DIR}/include
+  ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+source_group(
+  TREE "${CMAKE_CURRENT_SOURCE_DIR}/include"
+  PREFIX "Header Files"
+  FILES ${HEADER_LIST}
 )

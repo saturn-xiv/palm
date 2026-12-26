@@ -38,8 +38,6 @@ FetchContent_MakeAvailable(tink)
 set(CMAKE_CXX_STANDARD ${_saved_cxx_standard})
 
 # --------------------------------------------------------
-# set_target_properties(camellia PROPERTIES CXX_VISIBILITY_PRESET hidden)
-# target_compile_features(camellia PRIVATE cxx_std_23)
 target_link_libraries(camellia PUBLIC bougainvillea
   Boost::exception Boost::property_tree
   Boost::algorithm Boost::json Boost::hash2

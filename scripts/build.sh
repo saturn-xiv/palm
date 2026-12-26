@@ -150,7 +150,7 @@ case "$ID" in
   arch)
     export CC=/usr/bin/clang
     export CXX=/usr/bin/clang++
-    build_cpp x86_64
+    build_cpp $(uname -m)
     ;;
   *)
     echo "Unsupported: $PRETTY_NAME"
