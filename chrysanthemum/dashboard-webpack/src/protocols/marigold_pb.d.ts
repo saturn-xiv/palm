@@ -3,8 +3,6 @@ import * as jspb from 'google-protobuf'
 
 
 export class WechatPayBillPullRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: WechatPayBillPullRequest.AsObject);
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): WechatPayBillPullRequest.AsObject;
   static toObject(includeInstance: boolean, msg: WechatPayBillPullRequest): WechatPayBillPullRequest.AsObject;
@@ -19,8 +17,6 @@ export namespace WechatPayBillPullRequest {
 }
 
 export class WechatPayBillPullResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: WechatPayBillPullResponse.AsObject);
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): WechatPayBillPullResponse.AsObject;
   static toObject(includeInstance: boolean, msg: WechatPayBillPullResponse): WechatPayBillPullResponse.AsObject;
@@ -35,8 +31,6 @@ export namespace WechatPayBillPullResponse {
 }
 
 export class GoogleSignInUrlRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: GoogleSignInUrlRequest.AsObject);
   getRedirectUri(): string;
   setRedirectUri(value: string): GoogleSignInUrlRequest;
 
@@ -61,8 +55,6 @@ export namespace GoogleSignInUrlRequest {
 }
 
 export class GoogleSignInUrlResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: GoogleSignInUrlResponse.AsObject);
   getAuthorizationUrl(): string;
   setAuthorizationUrl(value: string): GoogleSignInUrlResponse;
 
@@ -89,8 +81,6 @@ export namespace GoogleSignInUrlResponse {
 }
 
 export class GoogleFetchTokenRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: GoogleFetchTokenRequest.AsObject);
   getAuthorizationResponse(): string;
   setAuthorizationResponse(value: string): GoogleFetchTokenRequest;
 
@@ -119,8 +109,6 @@ export namespace GoogleFetchTokenRequest {
 }
 
 export class GoogleFetchTokenResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: GoogleFetchTokenResponse.AsObject);
   getCredentials(): GoogleFetchTokenResponse.Credentials | undefined;
   setCredentials(value?: GoogleFetchTokenResponse.Credentials): GoogleFetchTokenResponse;
   hasCredentials(): boolean;
@@ -144,8 +132,6 @@ export namespace GoogleFetchTokenResponse {
   };
 
   export class Credentials extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Credentials.AsObject);
     getToken(): string;
     setToken(value: string): Credentials;
 
@@ -176,8 +162,6 @@ export namespace GoogleFetchTokenResponse {
 }
 
 export class GoogleRevokeResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: GoogleRevokeResponse.AsObject);
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): GoogleRevokeResponse.AsObject;
   static toObject(includeInstance: boolean, msg: GoogleRevokeResponse): GoogleRevokeResponse.AsObject;
@@ -192,8 +176,6 @@ export namespace GoogleRevokeResponse {
 }
 
 export class GoogleUserInfoResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: GoogleUserInfoResponse.AsObject);
   getSub(): string;
   setSub(value: string): GoogleUserInfoResponse;
 

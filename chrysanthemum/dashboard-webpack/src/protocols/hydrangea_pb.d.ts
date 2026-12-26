@@ -6,8 +6,6 @@ import * as google_protobuf_duration_pb from 'google-protobuf/google/protobuf/du
 
 
 export class Task extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Task.AsObject);
   getSn(): string;
   setSn(value: string): Task;
 
@@ -48,8 +46,6 @@ export namespace Task {
 }
 
 export class JobReportRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: JobReportRequest.AsObject);
   getSn(): string;
   setSn(value: string): JobReportRequest;
 

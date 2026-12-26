@@ -4,8 +4,6 @@ import * as google_protobuf_empty_pb from 'google-protobuf/google/protobuf/empty
 
 
 export class Object extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Object.AsObject);
   getType(): string;
   setType(value: string): Object;
 
@@ -51,8 +49,6 @@ export namespace Object {
 }
 
 export class Subject extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Subject.AsObject);
   getUser(): Subject.User | undefined;
   setUser(value?: Subject.User): Subject;
   hasUser(): boolean;
@@ -80,8 +76,6 @@ export namespace Subject {
   };
 
   export class Role extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Role.AsObject);
     getRoot(): Subject.Role.Root | undefined;
     setRoot(value?: Subject.Role.Root): Role;
     hasRoot(): boolean;
@@ -121,8 +115,6 @@ export namespace Subject {
     };
 
     export class Root extends jspb.Message {
-      constructor();
-      constructor(opt_data?: Root.AsObject);
       serializeBinary(): Uint8Array;
       toObject(includeInstance?: boolean): Root.AsObject;
       static toObject(includeInstance: boolean, msg: Root): Root.AsObject;
@@ -138,8 +130,6 @@ export namespace Subject {
 
 
     export class Administrator extends jspb.Message {
-      constructor();
-      constructor(opt_data?: Administrator.AsObject);
       serializeBinary(): Uint8Array;
       toObject(includeInstance?: boolean): Administrator.AsObject;
       static toObject(includeInstance: boolean, msg: Administrator): Administrator.AsObject;
@@ -165,8 +155,6 @@ export namespace Subject {
 
 
   export class User extends jspb.Message {
-    constructor();
-    constructor(opt_data?: User.AsObject);
     getId(): number;
     setId(value: number): User;
     hasId(): boolean;
@@ -209,8 +197,6 @@ export namespace Subject {
 }
 
 export class Action extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Action.AsObject);
   getRead(): Action.Read | undefined;
   setRead(value?: Action.Read): Action;
   hasRead(): boolean;
@@ -274,8 +260,6 @@ export namespace Action {
   };
 
   export class Read extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Read.AsObject);
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Read.AsObject;
     static toObject(includeInstance: boolean, msg: Read): Read.AsObject;
@@ -291,8 +275,6 @@ export namespace Action {
 
 
   export class Write extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Write.AsObject);
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Write.AsObject;
     static toObject(includeInstance: boolean, msg: Write): Write.AsObject;
@@ -308,8 +290,6 @@ export namespace Action {
 
 
   export class Append extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Append.AsObject);
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Append.AsObject;
     static toObject(includeInstance: boolean, msg: Append): Append.AsObject;
@@ -325,8 +305,6 @@ export namespace Action {
 
 
   export class Execute extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Execute.AsObject);
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Execute.AsObject;
     static toObject(includeInstance: boolean, msg: Execute): Execute.AsObject;
@@ -342,8 +320,6 @@ export namespace Action {
 
 
   export class Credit extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Credit.AsObject);
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Credit.AsObject;
     static toObject(includeInstance: boolean, msg: Credit): Credit.AsObject;
@@ -359,8 +335,6 @@ export namespace Action {
 
 
   export class Debit extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Debit.AsObject);
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Debit.AsObject;
     static toObject(includeInstance: boolean, msg: Debit): Debit.AsObject;
@@ -376,8 +350,6 @@ export namespace Action {
 
 
   export class Inquiry extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Inquiry.AsObject);
     serializeBinary(): Uint8Array;
     toObject(includeInstance?: boolean): Inquiry.AsObject;
     static toObject(includeInstance: boolean, msg: Inquiry): Inquiry.AsObject;
@@ -406,8 +378,6 @@ export namespace Action {
 }
 
 export class Permission extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Permission.AsObject);
   getSubject(): Subject | undefined;
   setSubject(value?: Subject): Permission;
   hasSubject(): boolean;
@@ -440,8 +410,6 @@ export namespace Permission {
 }
 
 export class UserRoleRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserRoleRequest.AsObject);
   getUser(): Subject.User | undefined;
   setUser(value?: Subject.User): UserRoleRequest;
   hasUser(): boolean;
@@ -468,8 +436,6 @@ export namespace UserRoleRequest {
 }
 
 export class RolesResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: RolesResponse.AsObject);
   getItemsList(): Array<Subject.Role>;
   setItemsList(value: Array<Subject.Role>): RolesResponse;
   clearItemsList(): RolesResponse;
@@ -490,8 +456,6 @@ export namespace RolesResponse {
 }
 
 export class UsersResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UsersResponse.AsObject);
   getItemsList(): Array<Subject.User>;
   setItemsList(value: Array<Subject.User>): UsersResponse;
   clearItemsList(): UsersResponse;
@@ -512,8 +476,6 @@ export namespace UsersResponse {
 }
 
 export class SubjectsResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: SubjectsResponse.AsObject);
   getItemsList(): Array<Subject>;
   setItemsList(value: Array<Subject>): SubjectsResponse;
   clearItemsList(): SubjectsResponse;
@@ -534,8 +496,6 @@ export namespace SubjectsResponse {
 }
 
 export class ObjectsResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: ObjectsResponse.AsObject);
   getItemsList(): Array<Object>;
   setItemsList(value: Array<Object>): ObjectsResponse;
   clearItemsList(): ObjectsResponse;
@@ -556,8 +516,6 @@ export namespace ObjectsResponse {
 }
 
 export class ActionsResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: ActionsResponse.AsObject);
   getItemsList(): Array<Action>;
   setItemsList(value: Array<Action>): ActionsResponse;
   clearItemsList(): ActionsResponse;
@@ -578,8 +536,6 @@ export namespace ActionsResponse {
 }
 
 export class PermissionsResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: PermissionsResponse.AsObject);
   getItemsList(): Array<Permission>;
   setItemsList(value: Array<Permission>): PermissionsResponse;
   clearItemsList(): PermissionsResponse;

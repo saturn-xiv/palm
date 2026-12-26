@@ -26,14 +26,20 @@ find_package(yaml-cpp CONFIG REQUIRED)
 find_path(CPPCODEC_INCLUDE_DIRS "cppcodec/base32_crockford.hpp")
 
 # --------------------------------------------------------
+
+set(_saved_cxx_standard ${CMAKE_CXX_STANDARD})
+set(CMAKE_CXX_STANDARD 17)
 # https://github.com/tink-crypto/tink-cc
 FetchContent_Declare(tink
   GIT_REPOSITORY  "https://github.com/tink-crypto/tink-cc.git"
-  GIT_TAG         "v2.8.0"
+  GIT_TAG         "v3.0.0"
 )
 FetchContent_MakeAvailable(tink)
-# --------------------------------------------------------
+set(CMAKE_CXX_STANDARD ${_saved_cxx_standard})
 
+# --------------------------------------------------------
+# set_target_properties(camellia PROPERTIES CXX_VISIBILITY_PRESET hidden)
+# target_compile_features(camellia PRIVATE cxx_std_23)
 target_link_libraries(camellia PUBLIC bougainvillea
   Boost::exception Boost::property_tree
   Boost::algorithm Boost::json Boost::hash2
@@ -46,8 +52,7 @@ target_link_libraries(camellia PUBLIC bougainvillea
   OpenSSL::SSL OpenSSL::Crypto
   unofficial-sodium::sodium
   unofficial::argon2::libargon2
-  tink::static tink::jwt::jwt_key_templates
-  tink::jwt::jwt_mac tink::jwt::jwt_mac_config
+  tink::tink
 )
 
 target_include_directories(camellia PUBLIC

@@ -13,7 +13,13 @@
 
 var jspb = require('google-protobuf');
 var goog = jspb;
-var global = globalThis;
+var global =
+    (typeof globalThis !== 'undefined' && globalThis) ||
+    (typeof window !== 'undefined' && window) ||
+    (typeof global !== 'undefined' && global) ||
+    (typeof self !== 'undefined' && self) ||
+    (function () { return this; }).call(null) ||
+    Function('return this')();
 
 var google_protobuf_empty_pb = require('google-protobuf/google/protobuf/empty_pb.js');
 goog.object.extend(proto, google_protobuf_empty_pb);
@@ -912,7 +918,7 @@ name: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.Author}
  */
 proto.palm.portal.v1.Author.deserializeBinary = function(bytes) {
@@ -937,11 +943,11 @@ proto.palm.portal.v1.Author.deserializeBinaryFromReader = function(msg, reader) 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSn(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     default:
@@ -1072,7 +1078,7 @@ body: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.Content}
  */
 proto.palm.portal.v1.Content.deserializeBinary = function(bytes) {
@@ -1101,7 +1107,7 @@ proto.palm.portal.v1.Content.deserializeBinaryFromReader = function(msg, reader)
       msg.setEditor(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setBody(value);
       break;
     default:
@@ -1239,7 +1245,7 @@ salt: jspb.Message.getFloatingPointFieldWithDefault(msg, 2, 0.0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.PasswordBox}
  */
 proto.palm.portal.v1.PasswordBox.deserializeBinary = function(bytes) {
@@ -1264,7 +1270,7 @@ proto.palm.portal.v1.PasswordBox.deserializeBinaryFromReader = function(msg, rea
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPayload(value);
       break;
     case 2:
@@ -1399,7 +1405,7 @@ size: jspb.Message.getFieldWithDefault(msg, 2, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.Page}
  */
 proto.palm.portal.v1.Page.deserializeBinary = function(bytes) {
@@ -1563,7 +1569,7 @@ previous: jspb.Message.getBooleanFieldWithDefault(msg, 6, false)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.Pagination}
  */
 proto.palm.portal.v1.Pagination.deserializeBinary = function(bytes) {
@@ -1838,7 +1844,7 @@ id: jspb.Message.getFieldWithDefault(msg, 1, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.IdRequest}
  */
 proto.palm.portal.v1.IdRequest.deserializeBinary = function(bytes) {
@@ -1977,7 +1983,7 @@ pagination: (f = msg.getPagination()) && proto.palm.portal.v1.Pagination.toObjec
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserLogsResponse}
  */
 proto.palm.portal.v1.UserLogsResponse.deserializeBinary = function(bytes) {
@@ -2108,7 +2114,7 @@ createdAt: (f = msg.getCreatedAt()) && google_protobuf_timestamp_pb.Timestamp.to
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserLogsResponse.Item}
  */
 proto.palm.portal.v1.UserLogsResponse.Item.deserializeBinary = function(bytes) {
@@ -2137,15 +2143,15 @@ proto.palm.portal.v1.UserLogsResponse.Item.deserializeBinaryFromReader = functio
       msg.setId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPlugin(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setIp(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setMessage(value);
       break;
     case 9:
@@ -2470,7 +2476,7 @@ pagination: (f = msg.getPagination()) && proto.palm.portal.v1.Pagination.toObjec
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserIndexResponse}
  */
 proto.palm.portal.v1.UserIndexResponse.deserializeBinary = function(bytes) {
@@ -2610,7 +2616,7 @@ updatedAt: (f = msg.getUpdatedAt()) && google_protobuf_timestamp_pb.Timestamp.to
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserIndexResponse.Item}
  */
 proto.palm.portal.v1.UserIndexResponse.Item.deserializeBinary = function(bytes) {
@@ -2639,23 +2645,23 @@ proto.palm.portal.v1.UserIndexResponse.Item.deserializeBinaryFromReader = functi
       msg.setId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSn(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAvatar(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLang(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTimezone(value);
       break;
     case 11:
@@ -2663,7 +2669,7 @@ proto.palm.portal.v1.UserIndexResponse.Item.deserializeBinaryFromReader = functi
       msg.setSignInCount(value);
       break;
     case 12:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCurrentSignInIp(value);
       break;
     case 13:
@@ -2672,7 +2678,7 @@ proto.palm.portal.v1.UserIndexResponse.Item.deserializeBinaryFromReader = functi
       msg.setCurrentSignInAt(value);
       break;
     case 14:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLastSignInIp(value);
       break;
     case 15:
@@ -2887,7 +2893,7 @@ type: jspb.Message.getFieldWithDefault(msg, 1, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserIndexResponse.Item.TokenPayload}
  */
 proto.palm.portal.v1.UserIndexResponse.Item.TokenPayload.deserializeBinary = function(bytes) {
@@ -3018,7 +3024,7 @@ sn: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserIndexResponse.Item.Oauth2State}
  */
 proto.palm.portal.v1.UserIndexResponse.Item.Oauth2State.deserializeBinary = function(bytes) {
@@ -3047,7 +3053,7 @@ proto.palm.portal.v1.UserIndexResponse.Item.Oauth2State.deserializeBinaryFromRea
       msg.setType(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSn(value);
       break;
     default:
@@ -3684,7 +3690,7 @@ timezone: jspb.Message.getFieldWithDefault(msg, 99, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserSetProfileRequest}
  */
 proto.palm.portal.v1.UserSetProfileRequest.deserializeBinary = function(bytes) {
@@ -3713,19 +3719,19 @@ proto.palm.portal.v1.UserSetProfileRequest.deserializeBinaryFromReader = functio
       msg.setId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAvatar(value);
       break;
     case 98:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLang(value);
       break;
     case 99:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTimezone(value);
       break;
     default:
@@ -3931,7 +3937,7 @@ password: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailSetPasswordRequest}
  */
 proto.palm.portal.v1.UserByEmailSetPasswordRequest.deserializeBinary = function(bytes) {
@@ -3960,7 +3966,7 @@ proto.palm.portal.v1.UserByEmailSetPasswordRequest.deserializeBinaryFromReader =
       msg.setId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPassword(value);
       break;
     default:
@@ -4099,7 +4105,7 @@ pagination: (f = msg.getPagination()) && proto.palm.portal.v1.Pagination.toObjec
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailIndexResponse}
  */
 proto.palm.portal.v1.UserByEmailIndexResponse.deserializeBinary = function(bytes) {
@@ -4235,7 +4241,7 @@ updatedAt: (f = msg.getUpdatedAt()) && google_protobuf_timestamp_pb.Timestamp.to
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailIndexResponse.Item}
  */
 proto.palm.portal.v1.UserByEmailIndexResponse.Item.deserializeBinary = function(bytes) {
@@ -4264,19 +4270,19 @@ proto.palm.portal.v1.UserByEmailIndexResponse.Item.deserializeBinaryFromReader =
       msg.setId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSn(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setAvatar(value);
       break;
     case 10:
@@ -4811,7 +4817,7 @@ home: jspb.Message.getFieldWithDefault(msg, 13, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailSignUpRequest}
  */
 proto.palm.portal.v1.UserByEmailSignUpRequest.deserializeBinary = function(bytes) {
@@ -4836,27 +4842,27 @@ proto.palm.portal.v1.UserByEmailSignUpRequest.deserializeBinaryFromReader = func
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPassword(value);
       break;
     case 11:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLang(value);
       break;
     case 12:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setTimezone(value);
       break;
     case 13:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setHome(value);
       break;
     default:
@@ -5087,7 +5093,7 @@ newpassword: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailChangePasswordRequest}
  */
 proto.palm.portal.v1.UserByEmailChangePasswordRequest.deserializeBinary = function(bytes) {
@@ -5112,11 +5118,11 @@ proto.palm.portal.v1.UserByEmailChangePasswordRequest.deserializeBinaryFromReade
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCurrentpassword(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setNewpassword(value);
       break;
     default:
@@ -5247,7 +5253,7 @@ password: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailSignInRequest}
  */
 proto.palm.portal.v1.UserByEmailSignInRequest.deserializeBinary = function(bytes) {
@@ -5272,11 +5278,11 @@ proto.palm.portal.v1.UserByEmailSignInRequest.deserializeBinaryFromReader = func
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setPassword(value);
       break;
     default:
@@ -5407,7 +5413,7 @@ sn: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserSignInResponse}
  */
 proto.palm.portal.v1.UserSignInResponse.deserializeBinary = function(bytes) {
@@ -5432,11 +5438,11 @@ proto.palm.portal.v1.UserSignInResponse.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setToken(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSn(value);
       break;
     default:
@@ -5567,7 +5573,7 @@ home: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailRequest}
  */
 proto.palm.portal.v1.UserByEmailRequest.deserializeBinary = function(bytes) {
@@ -5592,11 +5598,11 @@ proto.palm.portal.v1.UserByEmailRequest.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setHome(value);
       break;
     default:
@@ -5727,7 +5733,7 @@ home: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailTokenRequest}
  */
 proto.palm.portal.v1.UserByEmailTokenRequest.deserializeBinary = function(bytes) {
@@ -5752,11 +5758,11 @@ proto.palm.portal.v1.UserByEmailTokenRequest.deserializeBinaryFromReader = funct
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setToken(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setHome(value);
       break;
     default:
@@ -5887,7 +5893,7 @@ home: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.UserByEmailResetPasswordRequest}
  */
 proto.palm.portal.v1.UserByEmailResetPasswordRequest.deserializeBinary = function(bytes) {
@@ -5912,11 +5918,11 @@ proto.palm.portal.v1.UserByEmailResetPasswordRequest.deserializeBinaryFromReader
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setToken(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setHome(value);
       break;
     default:
@@ -6055,7 +6061,7 @@ pagination: (f = msg.getPagination()) && proto.palm.portal.v1.Pagination.toObjec
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.CommentIndexResponse}
  */
 proto.palm.portal.v1.CommentIndexResponse.deserializeBinary = function(bytes) {
@@ -6185,7 +6191,7 @@ updatedAt: (f = msg.getUpdatedAt()) && google_protobuf_timestamp_pb.Timestamp.to
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.CommentIndexResponse.Item}
  */
 proto.palm.portal.v1.CommentIndexResponse.Item.deserializeBinary = function(bytes) {
@@ -6542,7 +6548,7 @@ message: jspb.Message.getFieldWithDefault(msg, 3, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.LocaleSetRequest}
  */
 proto.palm.portal.v1.LocaleSetRequest.deserializeBinary = function(bytes) {
@@ -6567,15 +6573,15 @@ proto.palm.portal.v1.LocaleSetRequest.deserializeBinaryFromReader = function(msg
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLang(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setCode(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setMessage(value);
       break;
     default:
@@ -6739,7 +6745,7 @@ pagination: (f = msg.getPagination()) && proto.palm.portal.v1.Pagination.toObjec
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.LocaleIndexResponse}
  */
 proto.palm.portal.v1.LocaleIndexResponse.deserializeBinary = function(bytes) {
@@ -6866,7 +6872,7 @@ id: jspb.Message.getFieldWithDefault(msg, 1, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.LocaleIndexResponse.Item}
  */
 proto.palm.portal.v1.LocaleIndexResponse.Item.deserializeBinary = function(bytes) {
@@ -7071,7 +7077,7 @@ lang: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.LocaleByLangRequest}
  */
 proto.palm.portal.v1.LocaleByLangRequest.deserializeBinary = function(bytes) {
@@ -7096,7 +7102,7 @@ proto.palm.portal.v1.LocaleByLangRequest.deserializeBinaryFromReader = function(
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setLang(value);
       break;
     default:
@@ -7209,7 +7215,7 @@ itemsList: jspb.Message.toObjectList(msg.getItemsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.LocaleByLangResponse}
  */
 proto.palm.portal.v1.LocaleByLangResponse.deserializeBinary = function(bytes) {
@@ -7363,7 +7369,7 @@ createdAt: (f = msg.getCreatedAt()) && google_protobuf_timestamp_pb.Timestamp.to
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.SiteHeartbeatResponse}
  */
 proto.palm.portal.v1.SiteHeartbeatResponse.deserializeBinary = function(bytes) {
@@ -7388,11 +7394,11 @@ proto.palm.portal.v1.SiteHeartbeatResponse.deserializeBinaryFromReader = functio
     var field = reader.getFieldNumber();
     switch (field) {
     case 97:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setVersion(value);
       break;
     case 98:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setBuildTime(value);
       break;
     case 99:
@@ -7575,7 +7581,7 @@ output: jspb.Message.getFieldWithDefault(msg, 4, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.TexLiveTask}
  */
 proto.palm.portal.v1.TexLiveTask.deserializeBinary = function(bytes) {
@@ -7600,7 +7606,7 @@ proto.palm.portal.v1.TexLiveTask.deserializeBinaryFromReader = function(msg, rea
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEntry(value);
       break;
     case 2:
@@ -7610,11 +7616,11 @@ proto.palm.portal.v1.TexLiveTask.deserializeBinaryFromReader = function(msg, rea
     case 3:
       var value = msg.getFilesMap();
       reader.readMessage(value, function(message, reader) {
-        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readStringRequireUtf8, jspb.BinaryReader.prototype.readBytes, null, "", "");
+        jspb.Map.deserializeBinary(message, reader, jspb.BinaryReader.prototype.readString, jspb.BinaryReader.prototype.readBytes, null, "", "");
          });
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setOutput(value);
       break;
     default:
@@ -7662,12 +7668,7 @@ proto.palm.portal.v1.TexLiveTask.serializeBinaryToWriter = function(message, wri
   }
   f = message.getFilesMap(true);
   if (f && f.getLength() > 0) {
-jspb.internal.public_for_gencode.serializeMapToBinary(
-    message.getFilesMap(true),
-    3,
-    writer,
-    jspb.BinaryWriter.prototype.writeString,
-    jspb.BinaryWriter.prototype.writeBytes);
+    f.serializeBinary(3, writer, jspb.BinaryWriter.prototype.writeString, jspb.BinaryWriter.prototype.writeBytes);
   }
   f = message.getOutput();
   if (f.length > 0) {
@@ -7822,7 +7823,7 @@ statusCallback: (f = jspb.Message.getField(msg, 8)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.SmsTask}
  */
 proto.palm.portal.v1.SmsTask.deserializeBinary = function(bytes) {
@@ -7847,19 +7848,19 @@ proto.palm.portal.v1.SmsTask.deserializeBinaryFromReader = function(msg, reader)
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setFrom(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.addTo(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setBody(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setStatusCallback(value);
       break;
     default:
@@ -8093,7 +8094,7 @@ attachmentsList: jspb.Message.toObjectList(msg.getAttachmentsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.EmailTask}
  */
 proto.palm.portal.v1.EmailTask.deserializeBinary = function(bytes) {
@@ -8138,7 +8139,7 @@ proto.palm.portal.v1.EmailTask.deserializeBinaryFromReader = function(msg, reade
       msg.addBcc(value);
       break;
     case 11:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setSubject(value);
       break;
     case 12:
@@ -8292,7 +8293,7 @@ email: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.EmailTask.Address}
  */
 proto.palm.portal.v1.EmailTask.Address.deserializeBinary = function(bytes) {
@@ -8317,11 +8318,11 @@ proto.palm.portal.v1.EmailTask.Address.deserializeBinaryFromReader = function(ms
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setEmail(value);
       break;
     default:
@@ -8470,7 +8471,7 @@ content: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.EmailTask.Body}
  */
 proto.palm.portal.v1.EmailTask.Body.deserializeBinary = function(bytes) {
@@ -8499,7 +8500,7 @@ proto.palm.portal.v1.EmailTask.Body.deserializeBinaryFromReader = function(msg, 
       msg.setHtml(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContent(value);
       break;
     default:
@@ -8650,7 +8651,7 @@ content: msg.getContent_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.EmailTask.Attachment}
  */
 proto.palm.portal.v1.EmailTask.Attachment.deserializeBinary = function(bytes) {
@@ -8675,15 +8676,15 @@ proto.palm.portal.v1.EmailTask.Attachment.deserializeBinaryFromReader = function
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setInlineId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setContentType(value);
       break;
     case 9:
@@ -9161,7 +9162,7 @@ sides: jspb.Message.getFieldWithDefault(msg, 15, 0)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.portal.v1.CupsTask}
  */
 proto.palm.portal.v1.CupsTask.deserializeBinary = function(bytes) {
@@ -9186,7 +9187,7 @@ proto.palm.portal.v1.CupsTask.deserializeBinaryFromReader = function(msg, reader
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readStringRequireUtf8());
+      var value = /** @type {string} */ (reader.readString());
       msg.setName(value);
       break;
     case 2:

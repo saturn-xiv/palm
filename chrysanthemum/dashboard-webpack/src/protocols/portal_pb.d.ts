@@ -5,8 +5,6 @@ import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/t
 
 
 export class Author extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Author.AsObject);
   getSn(): string;
   setSn(value: string): Author;
 
@@ -29,8 +27,6 @@ export namespace Author {
 }
 
 export class Content extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Content.AsObject);
   getEditor(): Content.Editor;
   setEditor(value: Content.Editor): Content;
 
@@ -57,8 +53,6 @@ export namespace Content {
 }
 
 export class PasswordBox extends jspb.Message {
-  constructor();
-  constructor(opt_data?: PasswordBox.AsObject);
   getPayload(): string;
   setPayload(value: string): PasswordBox;
 
@@ -81,8 +75,6 @@ export namespace PasswordBox {
 }
 
 export class Page extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Page.AsObject);
   getIndex(): number;
   setIndex(value: number): Page;
 
@@ -105,8 +97,6 @@ export namespace Page {
 }
 
 export class Pagination extends jspb.Message {
-  constructor();
-  constructor(opt_data?: Pagination.AsObject);
   getTotal(): number;
   setTotal(value: number): Pagination;
 
@@ -145,8 +135,6 @@ export namespace Pagination {
 }
 
 export class IdRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: IdRequest.AsObject);
   getId(): number;
   setId(value: number): IdRequest;
 
@@ -165,8 +153,6 @@ export namespace IdRequest {
 }
 
 export class UserLogsResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserLogsResponse.AsObject);
   getItemsList(): Array<UserLogsResponse.Item>;
   setItemsList(value: Array<UserLogsResponse.Item>): UserLogsResponse;
   clearItemsList(): UserLogsResponse;
@@ -192,8 +178,6 @@ export namespace UserLogsResponse {
   };
 
   export class Item extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Item.AsObject);
     getId(): number;
     setId(value: number): Item;
 
@@ -240,8 +224,6 @@ export namespace UserLogsResponse {
 }
 
 export class UserIndexResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserIndexResponse.AsObject);
   getItemsList(): Array<UserIndexResponse.Item>;
   setItemsList(value: Array<UserIndexResponse.Item>): UserIndexResponse;
   clearItemsList(): UserIndexResponse;
@@ -267,8 +249,6 @@ export namespace UserIndexResponse {
   };
 
   export class Item extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Item.AsObject);
     getId(): number;
     setId(value: number): Item;
 
@@ -354,8 +334,6 @@ export namespace UserIndexResponse {
     };
 
     export class TokenPayload extends jspb.Message {
-      constructor();
-      constructor(opt_data?: TokenPayload.AsObject);
       getType(): UserIndexResponse.Item.Type;
       setType(value: UserIndexResponse.Item.Type): TokenPayload;
 
@@ -375,8 +353,6 @@ export namespace UserIndexResponse {
 
 
     export class Oauth2State extends jspb.Message {
-      constructor();
-      constructor(opt_data?: Oauth2State.AsObject);
       getType(): UserIndexResponse.Item.Oauth2State.Type;
       setType(value: UserIndexResponse.Item.Oauth2State.Type): Oauth2State;
 
@@ -460,8 +436,6 @@ export namespace UserIndexResponse {
 }
 
 export class UserSetProfileRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserSetProfileRequest.AsObject);
   getId(): number;
   setId(value: number): UserSetProfileRequest;
 
@@ -496,8 +470,6 @@ export namespace UserSetProfileRequest {
 }
 
 export class UserByEmailSetPasswordRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserByEmailSetPasswordRequest.AsObject);
   getId(): number;
   setId(value: number): UserByEmailSetPasswordRequest;
 
@@ -520,8 +492,6 @@ export namespace UserByEmailSetPasswordRequest {
 }
 
 export class UserByEmailIndexResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserByEmailIndexResponse.AsObject);
   getItemsList(): Array<UserByEmailIndexResponse.Item>;
   setItemsList(value: Array<UserByEmailIndexResponse.Item>): UserByEmailIndexResponse;
   clearItemsList(): UserByEmailIndexResponse;
@@ -547,8 +517,6 @@ export namespace UserByEmailIndexResponse {
   };
 
   export class Item extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Item.AsObject);
     getId(): number;
     setId(value: number): Item;
 
@@ -630,8 +598,6 @@ export namespace UserByEmailIndexResponse {
 }
 
 export class UserByEmailSignUpRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserByEmailSignUpRequest.AsObject);
   getEmail(): string;
   setEmail(value: string): UserByEmailSignUpRequest;
 
@@ -670,8 +636,6 @@ export namespace UserByEmailSignUpRequest {
 }
 
 export class UserByEmailChangePasswordRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserByEmailChangePasswordRequest.AsObject);
   getCurrentpassword(): string;
   setCurrentpassword(value: string): UserByEmailChangePasswordRequest;
 
@@ -694,8 +658,6 @@ export namespace UserByEmailChangePasswordRequest {
 }
 
 export class UserByEmailSignInRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserByEmailSignInRequest.AsObject);
   getEmail(): string;
   setEmail(value: string): UserByEmailSignInRequest;
 
@@ -718,8 +680,6 @@ export namespace UserByEmailSignInRequest {
 }
 
 export class UserSignInResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserSignInResponse.AsObject);
   getToken(): string;
   setToken(value: string): UserSignInResponse;
 
@@ -742,8 +702,6 @@ export namespace UserSignInResponse {
 }
 
 export class UserByEmailRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserByEmailRequest.AsObject);
   getEmail(): string;
   setEmail(value: string): UserByEmailRequest;
 
@@ -766,8 +724,6 @@ export namespace UserByEmailRequest {
 }
 
 export class UserByEmailTokenRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserByEmailTokenRequest.AsObject);
   getToken(): string;
   setToken(value: string): UserByEmailTokenRequest;
 
@@ -790,8 +746,6 @@ export namespace UserByEmailTokenRequest {
 }
 
 export class UserByEmailResetPasswordRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: UserByEmailResetPasswordRequest.AsObject);
   getToken(): string;
   setToken(value: string): UserByEmailResetPasswordRequest;
 
@@ -814,8 +768,6 @@ export namespace UserByEmailResetPasswordRequest {
 }
 
 export class CommentIndexResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: CommentIndexResponse.AsObject);
   getItemsList(): Array<CommentIndexResponse.Item>;
   setItemsList(value: Array<CommentIndexResponse.Item>): CommentIndexResponse;
   clearItemsList(): CommentIndexResponse;
@@ -841,8 +793,6 @@ export namespace CommentIndexResponse {
   };
 
   export class Item extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Item.AsObject);
     getId(): number;
     setId(value: number): Item;
 
@@ -881,8 +831,6 @@ export namespace CommentIndexResponse {
 }
 
 export class LocaleSetRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: LocaleSetRequest.AsObject);
   getLang(): string;
   setLang(value: string): LocaleSetRequest;
 
@@ -909,8 +857,6 @@ export namespace LocaleSetRequest {
 }
 
 export class LocaleIndexResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: LocaleIndexResponse.AsObject);
   getItemsList(): Array<LocaleIndexResponse.Item>;
   setItemsList(value: Array<LocaleIndexResponse.Item>): LocaleIndexResponse;
   clearItemsList(): LocaleIndexResponse;
@@ -936,8 +882,6 @@ export namespace LocaleIndexResponse {
   };
 
   export class Item extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Item.AsObject);
     getId(): number;
     setId(value: number): Item;
 
@@ -958,8 +902,6 @@ export namespace LocaleIndexResponse {
 }
 
 export class LocaleByLangRequest extends jspb.Message {
-  constructor();
-  constructor(opt_data?: LocaleByLangRequest.AsObject);
   getLang(): string;
   setLang(value: string): LocaleByLangRequest;
 
@@ -978,8 +920,6 @@ export namespace LocaleByLangRequest {
 }
 
 export class LocaleByLangResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: LocaleByLangResponse.AsObject);
   getItemsList(): Array<LocaleIndexResponse.Item>;
   setItemsList(value: Array<LocaleIndexResponse.Item>): LocaleByLangResponse;
   clearItemsList(): LocaleByLangResponse;
@@ -1000,8 +940,6 @@ export namespace LocaleByLangResponse {
 }
 
 export class SiteHeartbeatResponse extends jspb.Message {
-  constructor();
-  constructor(opt_data?: SiteHeartbeatResponse.AsObject);
   getVersion(): string;
   setVersion(value: string): SiteHeartbeatResponse;
 
@@ -1030,8 +968,6 @@ export namespace SiteHeartbeatResponse {
 }
 
 export class TexLiveTask extends jspb.Message {
-  constructor();
-  constructor(opt_data?: TexLiveTask.AsObject);
   getEntry(): string;
   setEntry(value: string): TexLiveTask;
 
@@ -1070,8 +1006,6 @@ export namespace TexLiveTask {
 }
 
 export class SmsTask extends jspb.Message {
-  constructor();
-  constructor(opt_data?: SmsTask.AsObject);
   getFrom(): string;
   setFrom(value: string): SmsTask;
 
@@ -1111,8 +1045,6 @@ export namespace SmsTask {
 }
 
 export class EmailTask extends jspb.Message {
-  constructor();
-  constructor(opt_data?: EmailTask.AsObject);
   getToList(): Array<EmailTask.Address>;
   setToList(value: Array<EmailTask.Address>): EmailTask;
   clearToList(): EmailTask;
@@ -1166,8 +1098,6 @@ export namespace EmailTask {
   };
 
   export class Address extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Address.AsObject);
     getName(): string;
     setName(value: string): Address;
     hasName(): boolean;
@@ -1198,8 +1128,6 @@ export namespace EmailTask {
 
 
   export class Body extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Body.AsObject);
     getHtml(): EmailTask.Html;
     setHtml(value: EmailTask.Html): Body;
     hasHtml(): boolean;
@@ -1230,8 +1158,6 @@ export namespace EmailTask {
 
 
   export class Attachment extends jspb.Message {
-    constructor();
-    constructor(opt_data?: Attachment.AsObject);
     getInlineId(): string;
     setInlineId(value: string): Attachment;
     hasInlineId(): boolean;
@@ -1283,8 +1209,6 @@ export namespace EmailTask {
 }
 
 export class CupsTask extends jspb.Message {
-  constructor();
-  constructor(opt_data?: CupsTask.AsObject);
   getName(): string;
   setName(value: string): CupsTask;
 
