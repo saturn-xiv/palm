@@ -9,8 +9,7 @@
 int main(int argc, char** argv) {
   const loquat::Application app;
   try {
-    app.launch(argc, argv);
-    return EXIT_SUCCESS;
+    return app.launch(argc, argv);
   } catch (const std::exception& ex) {
     spdlog::error("{}", ex.what());
   } catch (...) {

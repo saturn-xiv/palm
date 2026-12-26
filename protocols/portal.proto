@@ -1,14 +1,14 @@
 syntax = "proto3";
 package palm.portal.v1;
 
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
 option csharp_namespace = "Palm.Plugins.Portal.Grpc";
 option go_package = "./;v2";
 option java_multiple_files = true;
 option java_outer_classname = "PortalProto";
 option java_package = "com.github.saturn_xiv.palm.plugins.portal.v1";
-
-import "google/protobuf/empty.proto";
-import "google/protobuf/timestamp.proto";
 
 // ----------------------------------------------------------------------------
 message Author {
@@ -58,7 +58,7 @@ service UserService {
 }
 message UserLogsResponse {
   message Item {
-    enum Level{
+    enum Level {
       DEBUG = 0;
       INFO = 1;
       WARN = 2;
@@ -79,7 +79,7 @@ message UserIndexResponse {
     enum Type {
       EMAIL = 0;
       SMS = 1;
-      GOOGLE_OAUTH2 = 11;      
+      GOOGLE_OAUTH2 = 11;
       WECHAT_OAUTH2 = 12;
       WECHAT_MINI_PROGRAM = 13;
       FACEBOOK_OAUTH2 = 14;
@@ -104,9 +104,9 @@ message UserIndexResponse {
     string lang = 5;
     string timezone = 6;
     uint32 sign_in_count = 11;
-    optional string current_sign_in_ip =12;
+    optional string current_sign_in_ip = 12;
     optional google.protobuf.Timestamp current_sign_in_at = 13;
-    optional string last_sign_in_ip =14;
+    optional string last_sign_in_ip = 14;
     optional google.protobuf.Timestamp last_sign_in_at = 15;
     optional google.protobuf.Timestamp locked_at = 97;
     optional google.protobuf.Timestamp deleted_at = 98;
@@ -140,7 +140,7 @@ service UserByEmailService {
   rpc UnlockByToken(UserByEmailTokenRequest) returns (google.protobuf.Empty) {}
   rpc ForgotPassword(UserByEmailRequest) returns (google.protobuf.Empty) {}
   rpc ResetPassword(UserByEmailResetPasswordRequest) returns (google.protobuf.Empty) {}
-  rpc ChangePassword(UserByEmailChangePasswordRequest) returns (google.protobuf.Empty) {}  
+  rpc ChangePassword(UserByEmailChangePasswordRequest) returns (google.protobuf.Empty) {}
   rpc SetPassword(UserByEmailSetPasswordRequest) returns (google.protobuf.Empty) {}
   rpc Confirm(IdRequest) returns (google.protobuf.Empty) {}
   rpc Lock(IdRequest) returns (google.protobuf.Empty) {}
@@ -149,12 +149,12 @@ service UserByEmailService {
   rpc Enable(IdRequest) returns (google.protobuf.Empty) {}
   rpc Index(Page) returns (UserByEmailIndexResponse) {}
 }
-message UserByEmailSetPasswordRequest{
+message UserByEmailSetPasswordRequest {
   uint32 id = 1;
   string password = 2;
 }
 message UserByEmailIndexResponse {
-  message Item{
+  message Item {
     uint32 id = 1;
     string sn = 2;
     string email = 3;
@@ -167,7 +167,7 @@ message UserByEmailIndexResponse {
     google.protobuf.Timestamp updated_at = 19;
   }
   repeated Item items = 1;
-  Pagination pagination = 9;  
+  Pagination pagination = 9;
 }
 message UserByEmailSignUpRequest {
   string email = 1;
@@ -187,9 +187,9 @@ message UserByEmailSignInRequest {
   string password = 2;
 }
 
-message  UserSignInResponse {
- string token = 1;
- string sn = 2; 
+message UserSignInResponse {
+  string token = 1;
+  string sn = 2;
 }
 
 message UserByEmailRequest {
@@ -223,12 +223,12 @@ service CommentService {
 message CommentIndexResponse {
   message Item {
     uint32 id = 1;
-    Author author = 2;    
+    Author author = 2;
     Content content = 3;
-    google.protobuf.Timestamp updated_at = 9;    
+    google.protobuf.Timestamp updated_at = 9;
   }
   repeated Item items = 1;
-  Pagination pagination = 9;  
+  Pagination pagination = 9;
 }
 // ----------------------------------------------------------------------------
 service LocaleService {
@@ -282,7 +282,7 @@ message TexLiveTask {
   string output = 4;
 }
 // ----------------------------------------------------------------------------
-message SmsTask {  
+message SmsTask {
   string from = 1;
   repeated string to = 2;
   string body = 3;

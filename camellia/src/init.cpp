@@ -10,11 +10,7 @@
 #include <libpq-fe.h>
 #include <openssl/opensslv.h>
 #include <rabbitmq-c/amqp.h>
-#include <sodium.h>
 #include <spdlog/spdlog.h>
-#include <tink/config/tink_config.h>
-#include <tink/jwt/jwt_mac_config.h>
-#include <tink/version.h>
 
 // #include <graphqlservice/internal/Version.h>
 
@@ -28,8 +24,7 @@ bool camellia::init(bool debug) {
     spdlog::debug("Boost v{}.{}.{}", (BOOST_VERSION / 100000),
                   (BOOST_VERSION / 100 % 1000), (BOOST_VERSION % 100));
     spdlog::debug("{}", OPENSSL_VERSION_TEXT);
-    spdlog::debug("Tink v{}", crypto::tink::Version::kTinkVersion);
-    spdlog::debug("Libsodium v{}", SODIUM_VERSION_STRING);
+
     {
       const auto v = PQlibVersion();
       spdlog::debug("Libpq v{}.{}.{}", v / 10000, (v / 100) % 100, v % 100);
@@ -38,31 +33,9 @@ bool camellia::init(bool debug) {
                   HIREDIS_PATCH);
     spdlog::debug("Librabbitmq v{}", AMQP_VERSION_STRING);
     spdlog::debug("{}", flatbuffers::flatbuffers_version_string());
-    spdlog::debug(
-        "Protocol Buffers v{}",
-        google::protobuf::internal::VersionString(GOOGLE_PROTOBUF_VERSION));
-    spdlog::debug("gRPC v{}", grpc::Version());
   }
   // spdlog::debug("GraphQL v{}", graphql::internal::FullVersion);
-  if (sodium_init() < 0) {
-    spdlog::error(
-        "the libsodium couldn't be initialized; it is not safe to use");
-    return false;
-  }
-  {
-    const auto status = crypto::tink::TinkConfig::Register();
-    if (!status.ok()) {
-      spdlog::error("failed to register tink");
-      return false;
-    }
-  }
-  {
-    const auto status = crypto::tink::JwtMacRegister();
-    if (!status.ok()) {
-      spdlog::error("failed to register tink-jwt");
-      return false;
-    }
-  }
+
   return true;
 }
 

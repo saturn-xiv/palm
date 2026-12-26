@@ -3,6 +3,7 @@
 namespace loquat {
 class Application {
  public:
-  void launch(int argc, char** argv) const;
+  Application() {}
+  int launch(int argc, char** argv) const;
 };
 }  // namespace loquat

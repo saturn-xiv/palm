@@ -1,0 +1,77 @@
+syntax = "proto3";
+package palm.loquat.v1;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+
+option csharp_namespace = "Palm.Plugins.Loquat.Grpc";
+option go_package = "./;v2";
+option java_multiple_files = true;
+option java_outer_classname = "LoquatProto";
+option java_package = "com.github.saturn_xiv.palm.plugins.loquat.v1";
+
+service JwtService {
+  rpc Compute(JwtComputeRequest) returns (JwtComputeResponse) {}
+  rpc Verify(JwtVerifyRequest) returns (JwtVerifyResponse) {}
+}
+
+message JwtComputeRequest {
+  optional string jwt_id = 1;
+  optional string key_id = 2;
+  string issuer = 3;
+  string subject = 4;
+  repeated string audiences = 5;
+  google.protobuf.Timestamp issued_at = 6;
+  google.protobuf.Timestamp not_before = 7;
+  google.protobuf.Timestamp expired_at = 8;
+  optional string payload = 9;
+}
+
+message JwtComputeResponse {
+  string token = 1;
+}
+
+message JwtVerifyRequest {
+  string token = 1;
+  string issuer = 2;
+  string audience = 3;
+}
+
+message JwtVerifyResponse {
+  string subject = 1;
+  optional string payload = 2;
+}
+
+service MacService {
+  rpc Compute(MacComputeRequest) returns (MacComputeResponse) {}
+  rpc Verify(MacVerifyRequest) returns (google.protobuf.Empty) {}
+}
+
+message MacComputeRequest {
+  string plain = 1;
+}
+message MacComputeResponse {
+  string code = 2;
+}
+
+message MacVerifyRequest {
+  string plain = 1;
+  string code = 2;
+}
+
+service Argon2idService {
+  rpc Compute(Argon2idComputeRequest) returns (Argon2idComputeResponse) {}
+  rpc Verify(Argon2idVerifyRequest) returns (google.protobuf.Empty) {}
+}
+
+message Argon2idComputeRequest {
+  string password = 1;
+}
+message Argon2idComputeResponse {
+  string hashed = 2;
+}
+
+message Argon2idVerifyRequest {
+  string plain = 1;
+  string hashed = 2;
+}

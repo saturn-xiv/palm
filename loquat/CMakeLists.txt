@@ -7,9 +7,7 @@ add_executable(loquat ${SOURCE_LIST})
 set_target_properties(loquat PROPERTIES LINK_FLAGS_RELEASE -s)
 target_link_options(loquat PRIVATE -static-libgcc -static-libstdc++)
 
-find_package(Boost CONFIG REQUIRED COMPONENTS
-  exception algorithm uuid hash2
-)
+find_package(Boost CONFIG REQUIRED COMPONENTS exception)
 find_package(unofficial-sodium CONFIG REQUIRED)
 find_package(unofficial-argon2 CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
@@ -32,8 +30,8 @@ set(CMAKE_CXX_STANDARD ${_saved_cxx_standard})
 # --------------------------------------------------------
 target_link_libraries(loquat PRIVATE bougainvillea
   argparse::argparse
-  Boost::exception Boost::algorithm Boost::hash2 Boost::uuid
   spdlog::spdlog_header_only
+  Boost::exception
   unofficial-sodium::sodium
   unofficial::argon2::libargon2
   tink::tink
