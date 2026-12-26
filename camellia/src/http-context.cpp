@@ -1,12 +1,12 @@
 #include "camellia/http.hpp"
-#include "camellia/keyset.hpp"
+#include "loquat/jwt.hpp"
 
 #include <boost/algorithm/string.hpp>
 
 static inline std::optional<std::string> detect_token(const std::string& auth) {
-  if (auth.starts_with(camellia::Jwt::BEARER)) {
+  if (auth.starts_with(loquat::Jwt::BEARER)) {
     const std::string it =
-        boost::algorithm::erase_head_copy(auth, camellia::Jwt::BEARER.size());
+        boost::algorithm::erase_head_copy(auth, loquat::Jwt::BEARER.size());
     return {it};
   }
   return std::nullopt;

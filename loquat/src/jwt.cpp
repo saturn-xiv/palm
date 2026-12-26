@@ -109,21 +109,11 @@ loquat::Jwt::verify(const std::string& token, const std::string& issuer,
   return std::make_pair(subject, payload_);
 }
 
-inline absl::Time to_time(
-    const std::chrono::time_point<std::chrono::system_clock>& tp) {
-  const auto it =
-      std::chrono::duration_cast<std::chrono::seconds>(tp.time_since_epoch())
-          .count();
-  return absl::FromUnixSeconds(it);
-}
-
 std::optional<std::string> loquat::Jwt::compute(
     const std::optional<std::string> jwt_id,
     const std::optional<std::string> key_id, const std::string& issuer,
     const std::string& subject, const std::set<std::string> audiences,
-    const std::chrono::time_point<std::chrono::system_clock>& issued_at,
-    const std::chrono::time_point<std::chrono::system_clock>& not_before,
-    const std::chrono::time_point<std::chrono::system_clock>& expired_at,
+    const int64_t issued_at, const int64_t not_before, const int64_t expired_at,
     const std::optional<std::string> payload) const {
   spdlog::debug(
       "sign token for jwt-id({}) key-id({}) issuer({}) subject({}) "
@@ -134,9 +124,9 @@ std::optional<std::string> loquat::Jwt::compute(
   auto raw_rb = crypto::tink::RawJwtBuilder()
                     .SetIssuer(issuer)
                     .SetSubject(subject)
-                    .SetNotBefore(to_time(not_before))
-                    .SetIssuedAt(to_time(issued_at))
-                    .SetExpiration(to_time(expired_at));
+                    .SetNotBefore(absl::FromUnixSeconds(not_before))
+                    .SetIssuedAt(absl::FromUnixSeconds(issued_at))
+                    .SetExpiration(absl::FromUnixSeconds(expired_at));
   if (jwt_id) {
     raw_rb = raw_rb.SetJwtId(jwt_id.value());
   }

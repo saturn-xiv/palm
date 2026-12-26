@@ -7,7 +7,6 @@
 #include "camellia/http.hpp"
 #include "camellia/i18n.hpp"
 #include "camellia/iso4217.hpp"
-#include "camellia/keyset.hpp"
 #include "camellia/queue.hpp"
 #include "camellia/random.hpp"
 #include "camellia/sha.hpp"

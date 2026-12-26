@@ -23,6 +23,6 @@ configure_file(
 # --------------------------------------------------------
 add_subdirectory(bougainvillea)
 add_subdirectory(loquat)
-# add_subdirectory(camellia)
-# add_subdirectory(chrysanthemum)
-# add_subdirectory(tests)
+add_subdirectory(camellia)
+add_subdirectory(chrysanthemum)
+add_subdirectory(tests)
