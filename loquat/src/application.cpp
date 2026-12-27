@@ -11,9 +11,8 @@
 #include <tink/jwt/jwt_mac_config.h>
 #include <tink/version.h>
 
-int loquat::Application::launch(int argc, char** argv) const {
+static bool init(bool debug) {
   absl::InitializeLog();
-  bool debug = true;
   spdlog::set_level(debug ? spdlog::level::debug : spdlog::level::info);
   {
     spdlog::debug("{}", OPENSSL_VERSION_TEXT);
@@ -27,21 +26,29 @@ int loquat::Application::launch(int argc, char** argv) const {
   if (sodium_init() < 0) {
     spdlog::error(
         "the libsodium couldn't be initialized; it is not safe to use");
-    return EXIT_FAILURE;
+    return false;
   }
   {
     const auto status = crypto::tink::TinkConfig::Register();
     if (!status.ok()) {
       spdlog::error("failed to register tink");
-      return EXIT_FAILURE;
+      return false;
     }
   }
   {
     const auto status = crypto::tink::JwtMacRegister();
     if (!status.ok()) {
       spdlog::error("failed to register tink-jwt");
-      return EXIT_FAILURE;
+      return false;
     }
   }
+  return true;
+}
+
+int loquat::Application::launch(int argc, char** argv) const {
+  if (!init(true)) {
+    return EXIT_FAILURE;
+  }
+
   return EXIT_SUCCESS;
 }

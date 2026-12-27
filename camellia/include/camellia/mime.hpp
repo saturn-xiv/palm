@@ -13,9 +13,7 @@ inline static const std::string APPLICATION_XML_UTF8 =
     "application/xml; charset=utf-8";
 inline static const std::string APPLICATION_PROTOBUF = "application/protobuf";
 }  // namespace content_type
-namespace header {
-inline static const std::string AUTHORIZATION = "Authorization";
-}
+namespace header {}
 inline static const std::string XML_HEADER =
     R"(<?xml version="1.0" encoding="utf-8"?>)";
 }  // namespace http

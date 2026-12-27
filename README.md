@@ -25,6 +25,7 @@
 git clone https://github.com/saturn-xiv/palm.git ~/workspace/palm
 cd ~/workspace/palm
 git submodule update --init --recursive
+pip install cmake==4.4.5
 ./scripts/build.sh
 ```
 

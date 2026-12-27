@@ -114,7 +114,6 @@ void chrysanthemum::Application::http(const toml::table& config,
       });
 
   server.set_pre_routing_handler([](const auto& req, auto& res) {
-    auto token = req.get_header_value(camellia::http::header::AUTHORIZATION);
     camellia::Session ss(req);
     res.user_data.set(camellia::Session::KEY, ss);
     return httplib::Server::HandlerResponse::Unhandled;
