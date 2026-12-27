@@ -115,6 +115,12 @@ EOF
   rm -r $package
 }
 
+function build_maven() {
+  cd $WORK_DIR/$1/
+  mvn clean
+  mvn package -Dmaven.test.skip=true
+}
+
 # -----------------------------------------------------------------------------
 
 cd $WORK_DIR/chrysanthemum/
@@ -123,6 +129,7 @@ then
     npm install --silent
 fi
 
+build_maven marigold
 build_python3 hyacinth
 build_dashboard chrysanthemum
 
