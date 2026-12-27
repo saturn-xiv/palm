@@ -8,7 +8,7 @@ namespace camellia {
 namespace loquat {
 class Aead {
  public:
-  Aead(std::shared_ptr<grpc::Channel> channel)
+  Aead(std::shared_ptr<::grpc::Channel> channel)
       : _stub(palm::loquat::v1::AeadService::NewStub(channel)) {}
 
  private:
@@ -16,7 +16,7 @@ class Aead {
 };
 class Mac {
  public:
-  Mac(std::shared_ptr<grpc::Channel> channel)
+  Mac(std::shared_ptr<::grpc::Channel> channel)
       : _stub(palm::loquat::v1::MacService::NewStub(channel)) {}
 
  private:
@@ -24,7 +24,7 @@ class Mac {
 };
 class Jwt {
  public:
-  Jwt(std::shared_ptr<grpc::Channel> channel)
+  Jwt(std::shared_ptr<::grpc::Channel> channel)
       : _stub(palm::loquat::v1::JwtService::NewStub(channel)) {}
 
   std::optional<std::pair<std::string, std::optional<std::string>>> verify(
@@ -42,7 +42,7 @@ class Jwt {
 };
 class Argon2id {
  public:
-  Argon2id(std::shared_ptr<grpc::Channel> channel)
+  Argon2id(std::shared_ptr<::grpc::Channel> channel)
       : _stub(palm::loquat::v1::Argon2idService::NewStub(channel)) {}
 
  private:

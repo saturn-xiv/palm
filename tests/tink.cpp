@@ -4,6 +4,8 @@
 #include <catch2/reporters/catch_reporter_event_listener.hpp>
 #include <catch2/reporters/catch_reporter_registrars.hpp>
 
+#include "camellia/env.hpp"
+#include "camellia/loquat.hpp"
 #include "camellia/random.hpp"
 
 #include <chrono>
@@ -13,7 +15,10 @@
 #include <cppcodec/base64_url_unpadded.hpp>
 
 #define PALM_CAMELLIA_HI "Hello, Palm!"
+#define PALM_LOQUAT_HOST "127.0.0.1"
+#define PALM_LOQUAT_PORT 60001
 
+/*
 class GlobalSetupListener : public Catch::EventListenerBase {
  public:
   using Catch::EventListenerBase::EventListenerBase;
@@ -34,8 +39,12 @@ class GlobalSetupListener : public Catch::EventListenerBase {
 
 CATCH_REGISTER_LISTENER(GlobalSetupListener)
 
+*/
+
 TEST_CASE("Google tink", "[aead]") {
-  // camellia::Aead aead;
+  camellia::grpc::Client client(PALM_LOQUAT_HOST, PALM_LOQUAT_PORT);
+  auto channel = client.open();
+  // camellia::loquat::Aead aead(channel);
   // for (auto i = 1; i < 10; i++) {
   //   std::vector<uint8_t> salt = camellia::random::bytes(16);
   //   std::string associated(salt.begin(), salt.end());
@@ -67,56 +76,41 @@ TEST_CASE("Google tink", "[mac]") {
 }
 
 TEST_CASE("Google tink", "[jwt]") {
-  //   camellia::Jwt jwt;
-  //   const std::string issuer = "iii";
-  //   const std::string subject = "sss";
-  //   const std::string audience = "a9";
-  //   const std::string payload = "ppp";
-  //   const std::set<std::string> audiences{"a1", "a2", "a3", audience};
-  //
-  //   const auto now = std::chrono::system_clock::now();
-  //   const auto expired_at = now + std::chrono::weeks{1};
-  //   const auto not_before = now - std::chrono::minutes{5};
-  //
-  //   const auto now_s = std::chrono::floor<std::chrono::seconds>(now);
-  //   const auto expired_at_s =
-  //       std::chrono::floor<std::chrono::seconds>(expired_at);
-  //   const auto not_before_s =
-  //       std::chrono::floor<std::chrono::seconds>(not_before);
-  //   {
-  //     const auto token = jwt.compute(
-  //         std::nullopt, std::nullopt, issuer, subject, audiences,
-  //         absl::FromUnixSeconds(now_s.time_since_epoch().count()),
-  //         absl::FromUnixSeconds(not_before_s.time_since_epoch().count()),
-  //         absl::FromUnixSeconds(expired_at_s.time_since_epoch().count()),
-  //         std::nullopt);
-  //     REQUIRE(token.has_value());
-  //     std::println("jwt token without payload: {}", token.value());
-  //     {
-  //       const auto reply = jwt.verify(token.value(), issuer, audience);
-  //       REQUIRE(reply.has_value());
-  //       REQUIRE(reply->first == subject);
-  //       REQUIRE_FALSE(reply->second.has_value());
-  //     }
-  //   }
-  //
-  //   {
-  //     const auto token = jwt.compute(
-  //         std::nullopt, std::nullopt, issuer, subject, audiences,
-  //         absl::FromUnixSeconds(now_s.time_since_epoch().count()),
-  //         absl::FromUnixSeconds(not_before_s.time_since_epoch().count()),
-  //         absl::FromUnixSeconds(expired_at_s.time_since_epoch().count()),
-  //         {payload});
-  //     REQUIRE(token.has_value());
-  //     std::println("jwt token with payload: {}", token.value());
-  //     {
-  //       const auto reply = jwt.verify(token.value(), issuer, audience);
-  //       REQUIRE(reply.has_value());
-  //       REQUIRE(reply->first == subject);
-  //       REQUIRE(reply->second.has_value());
-  //       REQUIRE(reply->second.value() == payload);
-  //     }
-  //   }
+  camellia::grpc::Client client(PALM_LOQUAT_HOST, PALM_LOQUAT_PORT);
+  auto channel = client.open();
+  camellia::loquat::Jwt jwt(channel);
+  const std::string issuer = "iii";
+  const std::string subject = "sss";
+  const std::string audience = "a9";
+  const std::string payload = "ppp";
+  const std::set<std::string> audiences{"a1", "a2", "a3", audience};
+
+  {
+    const auto token = jwt.compute(issuer, subject, audiences, std::nullopt,
+                                   std::chrono::weeks{1});
+    REQUIRE(token.has_value());
+    std::println("jwt token without payload: {}", token.value());
+    {
+      const auto reply = jwt.verify(token.value(), issuer, audience);
+      REQUIRE(reply.has_value());
+      REQUIRE(reply->first == subject);
+      REQUIRE_FALSE(reply->second.has_value());
+    }
+  }
+
+  {
+    const auto token = jwt.compute(issuer, subject, audiences, {payload},
+                                   std::chrono::weeks{2});
+    REQUIRE(token.has_value());
+    std::println("jwt token with payload: {}", token.value());
+    {
+      const auto reply = jwt.verify(token.value(), issuer, audience);
+      REQUIRE(reply.has_value());
+      REQUIRE(reply->first == subject);
+      REQUIRE(reply->second.has_value());
+      REQUIRE(reply->second.value() == payload);
+    }
+  }
 }
 
 TEST_CASE("Libsodium", "[argon2id]") {
