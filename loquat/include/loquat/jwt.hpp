@@ -61,11 +61,6 @@ class Jwt {
     }
     return std::nullopt;
   }
-
-  inline static const std::string BEARER = "Bearer ";
-  inline static const std::string AUTHORIZATION = "Authorization";
-
- private:
   static inline int64_t epoch(
       const std::chrono::time_point<std::chrono::system_clock>& tp) {
     return std::chrono::duration_cast<std::chrono::seconds>(
@@ -73,6 +68,10 @@ class Jwt {
         .count();
   }
 
+  inline static const std::string BEARER = "Bearer ";
+  inline static const std::string AUTHORIZATION = "Authorization";
+
+ private:
   std::string _name;
   inline static const std::string PAYLOAD_KEY = "ext";
 };

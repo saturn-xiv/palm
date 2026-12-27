@@ -1,8 +1,8 @@
 #pragma once
 
-#include "dahlia.grpc.pb.h"
-
 #include <boost/type_index.hpp>
+
+#include <dahlia.grpc.pb.h>
 
 namespace palm {
 namespace dahlia {
@@ -38,9 +38,18 @@ palm::dahlia::v1::Object* object(google::protobuf::Arena* arena,
   return it;
 }
 
-class Client {
- public:
-  Client(const std::string& host, uint16_t port);
-};
 }  // namespace dahlia
 }  // namespace palm
+
+namespace camellia {
+namespace dahlia {
+class Client {
+ public:
+  Client(std::shared_ptr<grpc::Channel> channel)
+      : _stub(palm::dahlia::v1::EnforcerService::NewStub(channel)) {}
+
+ private:
+  std::unique_ptr<palm::dahlia::v1::EnforcerService::Stub> _stub;
+};
+}  // namespace dahlia
+}  // namespace camellia

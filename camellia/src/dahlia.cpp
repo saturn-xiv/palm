@@ -35,7 +35,3 @@ palm::dahlia::v1::Subject* palm::dahlia::user(google::protobuf::Arena* arena,
   usr->set_code(code);
   return it;
 }
-
-palm::dahlia::Client::Client(const std::string& host, uint16_t port) {
-  // TODO
-}

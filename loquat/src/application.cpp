@@ -78,6 +78,7 @@ int loquat::Application::launch(int argc, char** argv) const {
       .scan<'i', int>()
       .required();
 
+  program.parse_args(argc, argv);
   if (program.get<bool>(VERSION_LONG) == true) {
     std::cout << version << std::endl;
     return EXIT_SUCCESS;
@@ -129,7 +130,7 @@ int loquat::Application::rpc(uint16_t port) const {
     }
   });
 
-  spdlog::info("server listening on http://{}", address);
+  spdlog::info("server({}) listening on http://{}", palm::version(), address);
   server->Wait();
   shutdown_watcher.request_stop();
 
