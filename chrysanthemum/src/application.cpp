@@ -15,7 +15,7 @@ static inline std::optional<toml::table> open_configuration(
 }
 
 void chrysanthemum::Application::launch(int argc, char** argv) const {
-  const std::string version = chrysanthemum::version();
+  const std::string version = palm::version();
 
   const std::string VERSION_LONG = "--version";
   const std::string DEBUG_LONG = "--debug";

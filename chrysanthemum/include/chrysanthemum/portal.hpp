@@ -4,7 +4,6 @@
 #include "portal.grpc.pb.h"
 
 namespace chrysanthemum {
-std::string version();
 
 namespace portal {
 class Session {
