@@ -10,6 +10,26 @@ option java_multiple_files = true;
 option java_outer_classname = "LoquatProto";
 option java_package = "com.github.saturn_xiv.palm.plugins.loquat.v1";
 
+service AeadService {
+  rpc Encrypt(AeadEncryptRequest) returns (AeadEncryptResponse) {}
+  rpc Decrypt(AeadDecryptRequest) returns (AeadDecryptResponse) {}
+}
+
+message AeadEncryptRequest {
+  string plain = 1;
+  string associated_data = 2;
+}
+message AeadEncryptResponse {
+  string cipher = 1;
+}
+message AeadDecryptRequest {
+  string cipher = 1;
+  string associated_data = 2;
+}
+message AeadDecryptResponse {
+  string plain = 1;
+}
+
 service JwtService {
   rpc Compute(JwtComputeRequest) returns (JwtComputeResponse) {}
   rpc Verify(JwtVerifyRequest) returns (JwtVerifyResponse) {}
@@ -68,10 +88,10 @@ message Argon2idComputeRequest {
   string password = 1;
 }
 message Argon2idComputeResponse {
-  string hashed = 2;
+  string hashed = 1;
 }
 
 message Argon2idVerifyRequest {
-  string plain = 1;
+  string password = 1;
   string hashed = 2;
 }

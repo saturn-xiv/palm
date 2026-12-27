@@ -407,10 +407,10 @@ static const ::_pbi::MessageGlobalsBase* PROTOBUF_NONNULL const
 };
 const char descriptor_table_protodef_hydrangea_2eproto[] ABSL_ATTRIBUTE_SECTION_VARIABLE(
     protodesc_cold) = {
-    "\n\017hydrangea.proto\022\021palm.hydrangea.v1\032\033go"
-    "ogle/protobuf/empty.proto\032\037google/protob"
-    "uf/timestamp.proto\032\036google/protobuf/dura"
-    "tion.proto\"`\n\004Task\022\n\n\002sn\030\001 \001(\t\022\014\n\004name\030\002"
+    "\n\017hydrangea.proto\022\021palm.hydrangea.v1\032\036go"
+    "ogle/protobuf/duration.proto\032\033google/pro"
+    "tobuf/empty.proto\032\037google/protobuf/times"
+    "tamp.proto\"`\n\004Task\022\n\n\002sn\030\001 \001(\t\022\014\n\004name\030\002"
     " \001(\t\022\017\n\007summary\030\003 \001(\t\022\017\n\007version\030\004 \001(\t\022\016"
     "\n\006script\030\013 \001(\t\022\014\n\004args\030\014 \003(\t\"\260\001\n\020JobRepo"
     "rtRequest\022\n\n\002sn\030\001 \001(\t\022/\n\013launched_at\030\010 \001"
