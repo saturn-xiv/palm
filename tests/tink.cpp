@@ -44,35 +44,37 @@ CATCH_REGISTER_LISTENER(GlobalSetupListener)
 TEST_CASE("Google tink", "[aead]") {
   camellia::grpc::Client client(PALM_LOQUAT_HOST, PALM_LOQUAT_PORT);
   auto channel = client.open();
-  // camellia::loquat::Aead aead(channel);
-  // for (auto i = 1; i < 10; i++) {
-  //   std::vector<uint8_t> salt = camellia::random::bytes(16);
-  //   std::string associated(salt.begin(), salt.end());
-  //   const auto cipher = aead.encrypt(PALM_CAMELLIA_HI, associated);
-  //   REQUIRE(cipher.has_value());
-  //   {
-  //     std::vector<uint8_t> buf(cipher->begin(), cipher->end());
-  //     std::println("encrypt '{}'({}): {}", PALM_CAMELLIA_HI, i,
-  //                  cppcodec::base64_url_unpadded::encode(buf));
-  //   }
-  //   {
-  //     const auto tmp = aead.decrypt(cipher.value(), associated);
-  //     REQUIRE(tmp.has_value());
-  //     REQUIRE(tmp.value() == PALM_CAMELLIA_HI);
-  //   }
-  // }
+  camellia::loquat::Aead aead(channel);
+  for (auto i = 1; i < 10; i++) {
+    std::vector<uint8_t> salt = camellia::random::bytes(16);
+    std::string associated(salt.begin(), salt.end());
+    const auto cipher = aead.encrypt(PALM_CAMELLIA_HI, associated);
+    REQUIRE(cipher.has_value());
+    {
+      std::vector<uint8_t> buf(cipher->begin(), cipher->end());
+      std::println("encrypt '{}'({}): {}", PALM_CAMELLIA_HI, i,
+                   cppcodec::base64_url_unpadded::encode(buf));
+    }
+    {
+      const auto tmp = aead.decrypt(cipher.value(), associated);
+      REQUIRE(tmp.has_value());
+      REQUIRE(tmp.value() == PALM_CAMELLIA_HI);
+    }
+  }
 }
 
 TEST_CASE("Google tink", "[mac]") {
-  // camellia::Mac mac;
-  // const auto hashed = mac.compute(PALM_CAMELLIA_HI);
-  // REQUIRE(hashed.has_value());
-  // {
-  //   std::vector<uint8_t> buf(hashed->begin(), hashed->end());
-  //   std::println("hmac '{}': {}", PALM_CAMELLIA_HI,
-  //                cppcodec::base64_url_unpadded::encode(buf));
-  // }
-  // REQUIRE(mac.verify(hashed.value(), PALM_CAMELLIA_HI));
+  camellia::grpc::Client client(PALM_LOQUAT_HOST, PALM_LOQUAT_PORT);
+  auto channel = client.open();
+  camellia::loquat::Mac mac(channel);
+  const auto hashed = mac.compute(PALM_CAMELLIA_HI);
+  REQUIRE(hashed.has_value());
+  {
+    std::vector<uint8_t> buf(hashed->begin(), hashed->end());
+    std::println("hmac '{}': {}", PALM_CAMELLIA_HI,
+                 cppcodec::base64_url_unpadded::encode(buf));
+  }
+  REQUIRE(mac.verify(hashed.value(), PALM_CAMELLIA_HI));
 }
 
 TEST_CASE("Google tink", "[jwt]") {
@@ -114,10 +116,13 @@ TEST_CASE("Google tink", "[jwt]") {
 }
 
 TEST_CASE("Libsodium", "[argon2id]") {
-  for (auto i = 1; i < 10; i++) {
-    // const auto it = camellia::argon2id::compute(PALM_CAMELLIA_HI);
-    // REQUIRE(it.has_value());
-    // std::println("argon2id '{}'({}): {}", PALM_CAMELLIA_HI, i, it.value());
-    // REQUIRE(camellia::argon2id::verify(it.value(), PALM_CAMELLIA_HI));
+  camellia::grpc::Client client(PALM_LOQUAT_HOST, PALM_LOQUAT_PORT);
+  auto channel = client.open();
+  camellia::loquat::Argon2id argon2id(channel);
+  for (auto i = 1; i < 3; i++) {
+    const auto it = argon2id.compute(PALM_CAMELLIA_HI);
+    REQUIRE(it.has_value());
+    std::println("argon2id '{}'({}): {}", PALM_CAMELLIA_HI, i, it.value());
+    REQUIRE(argon2id.verify(it.value(), PALM_CAMELLIA_HI));
   }
 }

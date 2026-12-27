@@ -16,18 +16,18 @@ service AeadService {
 }
 
 message AeadEncryptRequest {
-  string plain = 1;
-  string associated_data = 2;
+  bytes plain = 1;
+  bytes associated_data = 2;
 }
 message AeadEncryptResponse {
-  string cipher = 1;
+  bytes cipher = 1;
 }
 message AeadDecryptRequest {
-  string cipher = 1;
-  string associated_data = 2;
+  bytes cipher = 1;
+  bytes associated_data = 2;
 }
 message AeadDecryptResponse {
-  string plain = 1;
+  bytes plain = 1;
 }
 
 service JwtService {
@@ -68,15 +68,15 @@ service MacService {
 }
 
 message MacComputeRequest {
-  string plain = 1;
+  bytes plain = 1;
 }
 message MacComputeResponse {
-  string code = 2;
+  bytes code = 2;
 }
 
 message MacVerifyRequest {
-  string plain = 1;
-  string code = 2;
+  bytes plain = 1;
+  bytes code = 2;
 }
 
 service Argon2idService {

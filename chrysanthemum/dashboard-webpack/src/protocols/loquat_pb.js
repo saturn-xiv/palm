@@ -365,8 +365,8 @@ proto.palm.loquat.v1.AeadEncryptRequest.prototype.toObject = function(opt_includ
  */
 proto.palm.loquat.v1.AeadEncryptRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-plain: jspb.Message.getFieldWithDefault(msg, 1, ""),
-associatedData: jspb.Message.getFieldWithDefault(msg, 2, "")
+plain: msg.getPlain_asB64(),
+associatedData: msg.getAssociatedData_asB64()
   };
 
   if (includeInstance) {
@@ -404,11 +404,11 @@ proto.palm.loquat.v1.AeadEncryptRequest.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setPlain(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setAssociatedData(value);
       break;
     default:
@@ -440,16 +440,16 @@ proto.palm.loquat.v1.AeadEncryptRequest.prototype.serializeBinary = function() {
  */
 proto.palm.loquat.v1.AeadEncryptRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
-  f = message.getPlain();
+  f = message.getPlain_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       1,
       f
     );
   }
-  f = message.getAssociatedData();
+  f = message.getAssociatedData_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       2,
       f
     );
@@ -458,38 +458,86 @@ proto.palm.loquat.v1.AeadEncryptRequest.serializeBinaryToWriter = function(messa
 
 
 /**
- * optional string plain = 1;
- * @return {string}
+ * optional bytes plain = 1;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.AeadEncryptRequest.prototype.getPlain = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes plain = 1;
+ * This is a type-conversion wrapper around `getPlain()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.AeadEncryptRequest.prototype.getPlain_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getPlain()));
+};
+
+
+/**
+ * optional bytes plain = 1;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getPlain()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.AeadEncryptRequest.prototype.getPlain_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getPlain()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.AeadEncryptRequest} returns this
  */
 proto.palm.loquat.v1.AeadEncryptRequest.prototype.setPlain = function(value) {
-  return jspb.Message.setProto3StringField(this, 1, value);
+  return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
 
 /**
- * optional string associated_data = 2;
- * @return {string}
+ * optional bytes associated_data = 2;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.AeadEncryptRequest.prototype.getAssociatedData = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes associated_data = 2;
+ * This is a type-conversion wrapper around `getAssociatedData()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.AeadEncryptRequest.prototype.getAssociatedData_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getAssociatedData()));
+};
+
+
+/**
+ * optional bytes associated_data = 2;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getAssociatedData()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.AeadEncryptRequest.prototype.getAssociatedData_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getAssociatedData()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.AeadEncryptRequest} returns this
  */
 proto.palm.loquat.v1.AeadEncryptRequest.prototype.setAssociatedData = function(value) {
-  return jspb.Message.setProto3StringField(this, 2, value);
+  return jspb.Message.setProto3BytesField(this, 2, value);
 };
 
 
@@ -525,7 +573,7 @@ proto.palm.loquat.v1.AeadEncryptResponse.prototype.toObject = function(opt_inclu
  */
 proto.palm.loquat.v1.AeadEncryptResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-cipher: jspb.Message.getFieldWithDefault(msg, 1, "")
+cipher: msg.getCipher_asB64()
   };
 
   if (includeInstance) {
@@ -563,7 +611,7 @@ proto.palm.loquat.v1.AeadEncryptResponse.deserializeBinaryFromReader = function(
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setCipher(value);
       break;
     default:
@@ -595,9 +643,9 @@ proto.palm.loquat.v1.AeadEncryptResponse.prototype.serializeBinary = function() 
  */
 proto.palm.loquat.v1.AeadEncryptResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
-  f = message.getCipher();
+  f = message.getCipher_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       1,
       f
     );
@@ -606,20 +654,44 @@ proto.palm.loquat.v1.AeadEncryptResponse.serializeBinaryToWriter = function(mess
 
 
 /**
- * optional string cipher = 1;
- * @return {string}
+ * optional bytes cipher = 1;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.AeadEncryptResponse.prototype.getCipher = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes cipher = 1;
+ * This is a type-conversion wrapper around `getCipher()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.AeadEncryptResponse.prototype.getCipher_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getCipher()));
+};
+
+
+/**
+ * optional bytes cipher = 1;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getCipher()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.AeadEncryptResponse.prototype.getCipher_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getCipher()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.AeadEncryptResponse} returns this
  */
 proto.palm.loquat.v1.AeadEncryptResponse.prototype.setCipher = function(value) {
-  return jspb.Message.setProto3StringField(this, 1, value);
+  return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
 
@@ -655,8 +727,8 @@ proto.palm.loquat.v1.AeadDecryptRequest.prototype.toObject = function(opt_includ
  */
 proto.palm.loquat.v1.AeadDecryptRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-cipher: jspb.Message.getFieldWithDefault(msg, 1, ""),
-associatedData: jspb.Message.getFieldWithDefault(msg, 2, "")
+cipher: msg.getCipher_asB64(),
+associatedData: msg.getAssociatedData_asB64()
   };
 
   if (includeInstance) {
@@ -694,11 +766,11 @@ proto.palm.loquat.v1.AeadDecryptRequest.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setCipher(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setAssociatedData(value);
       break;
     default:
@@ -730,16 +802,16 @@ proto.palm.loquat.v1.AeadDecryptRequest.prototype.serializeBinary = function() {
  */
 proto.palm.loquat.v1.AeadDecryptRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
-  f = message.getCipher();
+  f = message.getCipher_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       1,
       f
     );
   }
-  f = message.getAssociatedData();
+  f = message.getAssociatedData_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       2,
       f
     );
@@ -748,38 +820,86 @@ proto.palm.loquat.v1.AeadDecryptRequest.serializeBinaryToWriter = function(messa
 
 
 /**
- * optional string cipher = 1;
- * @return {string}
+ * optional bytes cipher = 1;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.AeadDecryptRequest.prototype.getCipher = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes cipher = 1;
+ * This is a type-conversion wrapper around `getCipher()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.AeadDecryptRequest.prototype.getCipher_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getCipher()));
+};
+
+
+/**
+ * optional bytes cipher = 1;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getCipher()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.AeadDecryptRequest.prototype.getCipher_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getCipher()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.AeadDecryptRequest} returns this
  */
 proto.palm.loquat.v1.AeadDecryptRequest.prototype.setCipher = function(value) {
-  return jspb.Message.setProto3StringField(this, 1, value);
+  return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
 
 /**
- * optional string associated_data = 2;
- * @return {string}
+ * optional bytes associated_data = 2;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.AeadDecryptRequest.prototype.getAssociatedData = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes associated_data = 2;
+ * This is a type-conversion wrapper around `getAssociatedData()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.AeadDecryptRequest.prototype.getAssociatedData_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getAssociatedData()));
+};
+
+
+/**
+ * optional bytes associated_data = 2;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getAssociatedData()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.AeadDecryptRequest.prototype.getAssociatedData_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getAssociatedData()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.AeadDecryptRequest} returns this
  */
 proto.palm.loquat.v1.AeadDecryptRequest.prototype.setAssociatedData = function(value) {
-  return jspb.Message.setProto3StringField(this, 2, value);
+  return jspb.Message.setProto3BytesField(this, 2, value);
 };
 
 
@@ -815,7 +935,7 @@ proto.palm.loquat.v1.AeadDecryptResponse.prototype.toObject = function(opt_inclu
  */
 proto.palm.loquat.v1.AeadDecryptResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-plain: jspb.Message.getFieldWithDefault(msg, 1, "")
+plain: msg.getPlain_asB64()
   };
 
   if (includeInstance) {
@@ -853,7 +973,7 @@ proto.palm.loquat.v1.AeadDecryptResponse.deserializeBinaryFromReader = function(
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setPlain(value);
       break;
     default:
@@ -885,9 +1005,9 @@ proto.palm.loquat.v1.AeadDecryptResponse.prototype.serializeBinary = function() 
  */
 proto.palm.loquat.v1.AeadDecryptResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
-  f = message.getPlain();
+  f = message.getPlain_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       1,
       f
     );
@@ -896,20 +1016,44 @@ proto.palm.loquat.v1.AeadDecryptResponse.serializeBinaryToWriter = function(mess
 
 
 /**
- * optional string plain = 1;
- * @return {string}
+ * optional bytes plain = 1;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.AeadDecryptResponse.prototype.getPlain = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes plain = 1;
+ * This is a type-conversion wrapper around `getPlain()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.AeadDecryptResponse.prototype.getPlain_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getPlain()));
+};
+
+
+/**
+ * optional bytes plain = 1;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getPlain()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.AeadDecryptResponse.prototype.getPlain_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getPlain()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.AeadDecryptResponse} returns this
  */
 proto.palm.loquat.v1.AeadDecryptResponse.prototype.setPlain = function(value) {
-  return jspb.Message.setProto3StringField(this, 1, value);
+  return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
 
@@ -1956,7 +2100,7 @@ proto.palm.loquat.v1.MacComputeRequest.prototype.toObject = function(opt_include
  */
 proto.palm.loquat.v1.MacComputeRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-plain: jspb.Message.getFieldWithDefault(msg, 1, "")
+plain: msg.getPlain_asB64()
   };
 
   if (includeInstance) {
@@ -1994,7 +2138,7 @@ proto.palm.loquat.v1.MacComputeRequest.deserializeBinaryFromReader = function(ms
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setPlain(value);
       break;
     default:
@@ -2026,9 +2170,9 @@ proto.palm.loquat.v1.MacComputeRequest.prototype.serializeBinary = function() {
  */
 proto.palm.loquat.v1.MacComputeRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
-  f = message.getPlain();
+  f = message.getPlain_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       1,
       f
     );
@@ -2037,20 +2181,44 @@ proto.palm.loquat.v1.MacComputeRequest.serializeBinaryToWriter = function(messag
 
 
 /**
- * optional string plain = 1;
- * @return {string}
+ * optional bytes plain = 1;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.MacComputeRequest.prototype.getPlain = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes plain = 1;
+ * This is a type-conversion wrapper around `getPlain()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.MacComputeRequest.prototype.getPlain_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getPlain()));
+};
+
+
+/**
+ * optional bytes plain = 1;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getPlain()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.MacComputeRequest.prototype.getPlain_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getPlain()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.MacComputeRequest} returns this
  */
 proto.palm.loquat.v1.MacComputeRequest.prototype.setPlain = function(value) {
-  return jspb.Message.setProto3StringField(this, 1, value);
+  return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
 
@@ -2086,7 +2254,7 @@ proto.palm.loquat.v1.MacComputeResponse.prototype.toObject = function(opt_includ
  */
 proto.palm.loquat.v1.MacComputeResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-code: jspb.Message.getFieldWithDefault(msg, 2, "")
+code: msg.getCode_asB64()
   };
 
   if (includeInstance) {
@@ -2124,7 +2292,7 @@ proto.palm.loquat.v1.MacComputeResponse.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setCode(value);
       break;
     default:
@@ -2156,9 +2324,9 @@ proto.palm.loquat.v1.MacComputeResponse.prototype.serializeBinary = function() {
  */
 proto.palm.loquat.v1.MacComputeResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
-  f = message.getCode();
+  f = message.getCode_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       2,
       f
     );
@@ -2167,20 +2335,44 @@ proto.palm.loquat.v1.MacComputeResponse.serializeBinaryToWriter = function(messa
 
 
 /**
- * optional string code = 2;
- * @return {string}
+ * optional bytes code = 2;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.MacComputeResponse.prototype.getCode = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes code = 2;
+ * This is a type-conversion wrapper around `getCode()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.MacComputeResponse.prototype.getCode_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getCode()));
+};
+
+
+/**
+ * optional bytes code = 2;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getCode()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.MacComputeResponse.prototype.getCode_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getCode()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.MacComputeResponse} returns this
  */
 proto.palm.loquat.v1.MacComputeResponse.prototype.setCode = function(value) {
-  return jspb.Message.setProto3StringField(this, 2, value);
+  return jspb.Message.setProto3BytesField(this, 2, value);
 };
 
 
@@ -2216,8 +2408,8 @@ proto.palm.loquat.v1.MacVerifyRequest.prototype.toObject = function(opt_includeI
  */
 proto.palm.loquat.v1.MacVerifyRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-plain: jspb.Message.getFieldWithDefault(msg, 1, ""),
-code: jspb.Message.getFieldWithDefault(msg, 2, "")
+plain: msg.getPlain_asB64(),
+code: msg.getCode_asB64()
   };
 
   if (includeInstance) {
@@ -2255,11 +2447,11 @@ proto.palm.loquat.v1.MacVerifyRequest.deserializeBinaryFromReader = function(msg
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setPlain(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {!Uint8Array} */ (reader.readBytes());
       msg.setCode(value);
       break;
     default:
@@ -2291,16 +2483,16 @@ proto.palm.loquat.v1.MacVerifyRequest.prototype.serializeBinary = function() {
  */
 proto.palm.loquat.v1.MacVerifyRequest.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
-  f = message.getPlain();
+  f = message.getPlain_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       1,
       f
     );
   }
-  f = message.getCode();
+  f = message.getCode_asU8();
   if (f.length > 0) {
-    writer.writeString(
+    writer.writeBytes(
       2,
       f
     );
@@ -2309,38 +2501,86 @@ proto.palm.loquat.v1.MacVerifyRequest.serializeBinaryToWriter = function(message
 
 
 /**
- * optional string plain = 1;
- * @return {string}
+ * optional bytes plain = 1;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.MacVerifyRequest.prototype.getPlain = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 1, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes plain = 1;
+ * This is a type-conversion wrapper around `getPlain()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.MacVerifyRequest.prototype.getPlain_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getPlain()));
+};
+
+
+/**
+ * optional bytes plain = 1;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getPlain()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.MacVerifyRequest.prototype.getPlain_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getPlain()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.MacVerifyRequest} returns this
  */
 proto.palm.loquat.v1.MacVerifyRequest.prototype.setPlain = function(value) {
-  return jspb.Message.setProto3StringField(this, 1, value);
+  return jspb.Message.setProto3BytesField(this, 1, value);
 };
 
 
 /**
- * optional string code = 2;
- * @return {string}
+ * optional bytes code = 2;
+ * @return {!(string|Uint8Array)}
  */
 proto.palm.loquat.v1.MacVerifyRequest.prototype.getCode = function() {
-  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
+  return /** @type {!(string|Uint8Array)} */ (jspb.Message.getFieldWithDefault(this, 2, ""));
 };
 
 
 /**
- * @param {string} value
+ * optional bytes code = 2;
+ * This is a type-conversion wrapper around `getCode()`
+ * @return {string}
+ */
+proto.palm.loquat.v1.MacVerifyRequest.prototype.getCode_asB64 = function() {
+  return /** @type {string} */ (jspb.Message.bytesAsB64(
+      this.getCode()));
+};
+
+
+/**
+ * optional bytes code = 2;
+ * Note that Uint8Array is not supported on all browsers.
+ * @see http://caniuse.com/Uint8Array
+ * This is a type-conversion wrapper around `getCode()`
+ * @return {!Uint8Array}
+ */
+proto.palm.loquat.v1.MacVerifyRequest.prototype.getCode_asU8 = function() {
+  return /** @type {!Uint8Array} */ (jspb.Message.bytesAsU8(
+      this.getCode()));
+};
+
+
+/**
+ * @param {!(string|Uint8Array)} value
  * @return {!proto.palm.loquat.v1.MacVerifyRequest} returns this
  */
 proto.palm.loquat.v1.MacVerifyRequest.prototype.setCode = function(value) {
-  return jspb.Message.setProto3StringField(this, 2, value);
+  return jspb.Message.setProto3BytesField(this, 2, value);
 };
 
 

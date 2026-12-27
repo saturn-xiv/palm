@@ -5,11 +5,15 @@ import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/t
 
 
 export class AeadEncryptRequest extends jspb.Message {
-  getPlain(): string;
-  setPlain(value: string): AeadEncryptRequest;
+  getPlain(): Uint8Array | string;
+  getPlain_asU8(): Uint8Array;
+  getPlain_asB64(): string;
+  setPlain(value: Uint8Array | string): AeadEncryptRequest;
 
-  getAssociatedData(): string;
-  setAssociatedData(value: string): AeadEncryptRequest;
+  getAssociatedData(): Uint8Array | string;
+  getAssociatedData_asU8(): Uint8Array;
+  getAssociatedData_asB64(): string;
+  setAssociatedData(value: Uint8Array | string): AeadEncryptRequest;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AeadEncryptRequest.AsObject;
@@ -21,14 +25,16 @@ export class AeadEncryptRequest extends jspb.Message {
 
 export namespace AeadEncryptRequest {
   export type AsObject = {
-    plain: string;
-    associatedData: string;
+    plain: Uint8Array | string;
+    associatedData: Uint8Array | string;
   };
 }
 
 export class AeadEncryptResponse extends jspb.Message {
-  getCipher(): string;
-  setCipher(value: string): AeadEncryptResponse;
+  getCipher(): Uint8Array | string;
+  getCipher_asU8(): Uint8Array;
+  getCipher_asB64(): string;
+  setCipher(value: Uint8Array | string): AeadEncryptResponse;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AeadEncryptResponse.AsObject;
@@ -40,16 +46,20 @@ export class AeadEncryptResponse extends jspb.Message {
 
 export namespace AeadEncryptResponse {
   export type AsObject = {
-    cipher: string;
+    cipher: Uint8Array | string;
   };
 }
 
 export class AeadDecryptRequest extends jspb.Message {
-  getCipher(): string;
-  setCipher(value: string): AeadDecryptRequest;
+  getCipher(): Uint8Array | string;
+  getCipher_asU8(): Uint8Array;
+  getCipher_asB64(): string;
+  setCipher(value: Uint8Array | string): AeadDecryptRequest;
 
-  getAssociatedData(): string;
-  setAssociatedData(value: string): AeadDecryptRequest;
+  getAssociatedData(): Uint8Array | string;
+  getAssociatedData_asU8(): Uint8Array;
+  getAssociatedData_asB64(): string;
+  setAssociatedData(value: Uint8Array | string): AeadDecryptRequest;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AeadDecryptRequest.AsObject;
@@ -61,14 +71,16 @@ export class AeadDecryptRequest extends jspb.Message {
 
 export namespace AeadDecryptRequest {
   export type AsObject = {
-    cipher: string;
-    associatedData: string;
+    cipher: Uint8Array | string;
+    associatedData: Uint8Array | string;
   };
 }
 
 export class AeadDecryptResponse extends jspb.Message {
-  getPlain(): string;
-  setPlain(value: string): AeadDecryptResponse;
+  getPlain(): Uint8Array | string;
+  getPlain_asU8(): Uint8Array;
+  getPlain_asB64(): string;
+  setPlain(value: Uint8Array | string): AeadDecryptResponse;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): AeadDecryptResponse.AsObject;
@@ -80,7 +92,7 @@ export class AeadDecryptResponse extends jspb.Message {
 
 export namespace AeadDecryptResponse {
   export type AsObject = {
-    plain: string;
+    plain: Uint8Array | string;
   };
 }
 
@@ -237,8 +249,10 @@ export namespace JwtVerifyResponse {
 }
 
 export class MacComputeRequest extends jspb.Message {
-  getPlain(): string;
-  setPlain(value: string): MacComputeRequest;
+  getPlain(): Uint8Array | string;
+  getPlain_asU8(): Uint8Array;
+  getPlain_asB64(): string;
+  setPlain(value: Uint8Array | string): MacComputeRequest;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MacComputeRequest.AsObject;
@@ -250,13 +264,15 @@ export class MacComputeRequest extends jspb.Message {
 
 export namespace MacComputeRequest {
   export type AsObject = {
-    plain: string;
+    plain: Uint8Array | string;
   };
 }
 
 export class MacComputeResponse extends jspb.Message {
-  getCode(): string;
-  setCode(value: string): MacComputeResponse;
+  getCode(): Uint8Array | string;
+  getCode_asU8(): Uint8Array;
+  getCode_asB64(): string;
+  setCode(value: Uint8Array | string): MacComputeResponse;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MacComputeResponse.AsObject;
@@ -268,16 +284,20 @@ export class MacComputeResponse extends jspb.Message {
 
 export namespace MacComputeResponse {
   export type AsObject = {
-    code: string;
+    code: Uint8Array | string;
   };
 }
 
 export class MacVerifyRequest extends jspb.Message {
-  getPlain(): string;
-  setPlain(value: string): MacVerifyRequest;
+  getPlain(): Uint8Array | string;
+  getPlain_asU8(): Uint8Array;
+  getPlain_asB64(): string;
+  setPlain(value: Uint8Array | string): MacVerifyRequest;
 
-  getCode(): string;
-  setCode(value: string): MacVerifyRequest;
+  getCode(): Uint8Array | string;
+  getCode_asU8(): Uint8Array;
+  getCode_asB64(): string;
+  setCode(value: Uint8Array | string): MacVerifyRequest;
 
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): MacVerifyRequest.AsObject;
@@ -289,8 +309,8 @@ export class MacVerifyRequest extends jspb.Message {
 
 export namespace MacVerifyRequest {
   export type AsObject = {
-    plain: string;
-    code: string;
+    plain: Uint8Array | string;
+    code: Uint8Array | string;
   };
 }
 

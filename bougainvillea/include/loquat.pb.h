@@ -260,7 +260,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacVerifyRequest final : public ::g
     kPlainFieldNumber = 1,
     kCodeFieldNumber = 2,
   };
-  // string plain = 1;
+  // bytes plain = 1;
   void clear_plain() ;
   [[nodiscard]] const ::std::string& plain() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -268,7 +268,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacVerifyRequest final : public ::g
   ::std::string* PROTOBUF_NONNULL mutable_plain();
   [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_plain();
   void set_allocated_plain(::std::string* PROTOBUF_NULLABLE value);
-  // string code = 2;
+  // bytes code = 2;
   void clear_code() ;
   [[nodiscard]] const ::std::string& code() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -281,7 +281,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacVerifyRequest final : public ::g
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<1, 2,
-                          0, 49,
+                          0, 0,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -292,11 +292,11 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacVerifyRequest final : public ::g
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // string plain = 1;
+  // bytes plain = 1;
   const ::std::string& _internal_plain() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_plain(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_plain();
-  // string code = 2;
+  // bytes code = 2;
   const ::std::string& _internal_code() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_code(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_code();
@@ -473,7 +473,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacComputeResponse final : public :
   enum : int {
     kCodeFieldNumber = 2,
   };
-  // string code = 2;
+  // bytes code = 2;
   void clear_code() ;
   [[nodiscard]] const ::std::string& code() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -486,7 +486,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacComputeResponse final : public :
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<0, 1,
-                          0, 46,
+                          0, 0,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -497,7 +497,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacComputeResponse final : public :
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // string code = 2;
+  // bytes code = 2;
   const ::std::string& _internal_code() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_code(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_code();
@@ -673,7 +673,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacComputeRequest final : public ::
   enum : int {
     kPlainFieldNumber = 1,
   };
-  // string plain = 1;
+  // bytes plain = 1;
   void clear_plain() ;
   [[nodiscard]] const ::std::string& plain() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -686,7 +686,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacComputeRequest final : public ::
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<0, 1,
-                          0, 46,
+                          0, 0,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -697,7 +697,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MacComputeRequest final : public ::
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // string plain = 1;
+  // bytes plain = 1;
   const ::std::string& _internal_plain() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_plain(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_plain();
@@ -2130,7 +2130,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadEncryptResponse final : public 
   enum : int {
     kCipherFieldNumber = 1,
   };
-  // string cipher = 1;
+  // bytes cipher = 1;
   void clear_cipher() ;
   [[nodiscard]] const ::std::string& cipher() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2143,7 +2143,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadEncryptResponse final : public 
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<0, 1,
-                          0, 49,
+                          0, 0,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -2154,7 +2154,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadEncryptResponse final : public 
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // string cipher = 1;
+  // bytes cipher = 1;
   const ::std::string& _internal_cipher() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_cipher(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_cipher();
@@ -2331,7 +2331,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadEncryptRequest final : public :
     kPlainFieldNumber = 1,
     kAssociatedDataFieldNumber = 2,
   };
-  // string plain = 1;
+  // bytes plain = 1;
   void clear_plain() ;
   [[nodiscard]] const ::std::string& plain() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2339,7 +2339,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadEncryptRequest final : public :
   ::std::string* PROTOBUF_NONNULL mutable_plain();
   [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_plain();
   void set_allocated_plain(::std::string* PROTOBUF_NULLABLE value);
-  // string associated_data = 2;
+  // bytes associated_data = 2;
   void clear_associated_data() ;
   [[nodiscard]] const ::std::string& associated_data() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2352,7 +2352,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadEncryptRequest final : public :
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<1, 2,
-                          0, 62,
+                          0, 0,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -2363,11 +2363,11 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadEncryptRequest final : public :
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // string plain = 1;
+  // bytes plain = 1;
   const ::std::string& _internal_plain() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_plain(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_plain();
-  // string associated_data = 2;
+  // bytes associated_data = 2;
   const ::std::string& _internal_associated_data() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_associated_data(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_associated_data();
@@ -2544,7 +2544,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadDecryptResponse final : public 
   enum : int {
     kPlainFieldNumber = 1,
   };
-  // string plain = 1;
+  // bytes plain = 1;
   void clear_plain() ;
   [[nodiscard]] const ::std::string& plain() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2557,7 +2557,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadDecryptResponse final : public 
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<0, 1,
-                          0, 48,
+                          0, 0,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -2568,7 +2568,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadDecryptResponse final : public 
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // string plain = 1;
+  // bytes plain = 1;
   const ::std::string& _internal_plain() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_plain(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_plain();
@@ -2745,7 +2745,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadDecryptRequest final : public :
     kCipherFieldNumber = 1,
     kAssociatedDataFieldNumber = 2,
   };
-  // string cipher = 1;
+  // bytes cipher = 1;
   void clear_cipher() ;
   [[nodiscard]] const ::std::string& cipher() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2753,7 +2753,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadDecryptRequest final : public :
   ::std::string* PROTOBUF_NONNULL mutable_cipher();
   [[nodiscard]] ::std::string* PROTOBUF_NULLABLE release_cipher();
   void set_allocated_cipher(::std::string* PROTOBUF_NULLABLE value);
-  // string associated_data = 2;
+  // bytes associated_data = 2;
   void clear_associated_data() ;
   [[nodiscard]] const ::std::string& associated_data() const;
   template <typename Arg_ = const ::std::string&, typename... Args_>
@@ -2766,7 +2766,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadDecryptRequest final : public :
   class _Internal;
   using ParseTableT_ =
       ::google::protobuf::internal::TcParseTable<1, 2,
-                          0, 63,
+                          0, 0,
                           2>;
 
   friend class ::google::protobuf::MessageLite;
@@ -2777,11 +2777,11 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED AeadDecryptRequest final : public :
   using InternalArenaConstructable_ = void;
   using DestructorSkippable_ = void;
 
-  // string cipher = 1;
+  // bytes cipher = 1;
   const ::std::string& _internal_cipher() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_cipher(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_cipher();
-  // string associated_data = 2;
+  // bytes associated_data = 2;
   const ::std::string& _internal_associated_data() const;
   PROTOBUF_ALWAYS_INLINE void _internal_set_associated_data(const ::std::string& value);
   ::std::string* PROTOBUF_NONNULL _internal_mutable_associated_data();
@@ -3145,7 +3145,7 @@ class  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED JwtComputeRequest final : public ::
 
 // AeadEncryptRequest
 
-// string plain = 1;
+// bytes plain = 1;
 inline void AeadEncryptRequest::clear_plain() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.plain_.ClearToEmpty();
@@ -3160,7 +3160,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void AeadEncryptRequest::set_plain(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.plain_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.plain_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.AeadEncryptRequest.plain)
 }
 inline ::std::string* PROTOBUF_NONNULL AeadEncryptRequest::mutable_plain()
@@ -3209,7 +3209,7 @@ inline void AeadEncryptRequest::set_allocated_plain(::std::string* PROTOBUF_NULL
   // @@protoc_insertion_point(field_set_allocated:palm.loquat.v1.AeadEncryptRequest.plain)
 }
 
-// string associated_data = 2;
+// bytes associated_data = 2;
 inline void AeadEncryptRequest::clear_associated_data() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.associated_data_.ClearToEmpty();
@@ -3224,7 +3224,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void AeadEncryptRequest::set_associated_data(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.associated_data_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.associated_data_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.AeadEncryptRequest.associated_data)
 }
 inline ::std::string* PROTOBUF_NONNULL AeadEncryptRequest::mutable_associated_data()
@@ -3277,7 +3277,7 @@ inline void AeadEncryptRequest::set_allocated_associated_data(::std::string* PRO
 
 // AeadEncryptResponse
 
-// string cipher = 1;
+// bytes cipher = 1;
 inline void AeadEncryptResponse::clear_cipher() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.cipher_.ClearToEmpty();
@@ -3292,7 +3292,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void AeadEncryptResponse::set_cipher(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.cipher_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.cipher_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.AeadEncryptResponse.cipher)
 }
 inline ::std::string* PROTOBUF_NONNULL AeadEncryptResponse::mutable_cipher()
@@ -3345,7 +3345,7 @@ inline void AeadEncryptResponse::set_allocated_cipher(::std::string* PROTOBUF_NU
 
 // AeadDecryptRequest
 
-// string cipher = 1;
+// bytes cipher = 1;
 inline void AeadDecryptRequest::clear_cipher() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.cipher_.ClearToEmpty();
@@ -3360,7 +3360,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void AeadDecryptRequest::set_cipher(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.cipher_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.cipher_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.AeadDecryptRequest.cipher)
 }
 inline ::std::string* PROTOBUF_NONNULL AeadDecryptRequest::mutable_cipher()
@@ -3409,7 +3409,7 @@ inline void AeadDecryptRequest::set_allocated_cipher(::std::string* PROTOBUF_NUL
   // @@protoc_insertion_point(field_set_allocated:palm.loquat.v1.AeadDecryptRequest.cipher)
 }
 
-// string associated_data = 2;
+// bytes associated_data = 2;
 inline void AeadDecryptRequest::clear_associated_data() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.associated_data_.ClearToEmpty();
@@ -3424,7 +3424,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void AeadDecryptRequest::set_associated_data(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.associated_data_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.associated_data_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.AeadDecryptRequest.associated_data)
 }
 inline ::std::string* PROTOBUF_NONNULL AeadDecryptRequest::mutable_associated_data()
@@ -3477,7 +3477,7 @@ inline void AeadDecryptRequest::set_allocated_associated_data(::std::string* PRO
 
 // AeadDecryptResponse
 
-// string plain = 1;
+// bytes plain = 1;
 inline void AeadDecryptResponse::clear_plain() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.plain_.ClearToEmpty();
@@ -3492,7 +3492,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void AeadDecryptResponse::set_plain(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.plain_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.plain_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.AeadDecryptResponse.plain)
 }
 inline ::std::string* PROTOBUF_NONNULL AeadDecryptResponse::mutable_plain()
@@ -4632,7 +4632,7 @@ inline void JwtVerifyResponse::set_allocated_payload(::std::string* PROTOBUF_NUL
 
 // MacComputeRequest
 
-// string plain = 1;
+// bytes plain = 1;
 inline void MacComputeRequest::clear_plain() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.plain_.ClearToEmpty();
@@ -4647,7 +4647,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void MacComputeRequest::set_plain(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.plain_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.plain_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.MacComputeRequest.plain)
 }
 inline ::std::string* PROTOBUF_NONNULL MacComputeRequest::mutable_plain()
@@ -4700,7 +4700,7 @@ inline void MacComputeRequest::set_allocated_plain(::std::string* PROTOBUF_NULLA
 
 // MacComputeResponse
 
-// string code = 2;
+// bytes code = 2;
 inline void MacComputeResponse::clear_code() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.code_.ClearToEmpty();
@@ -4715,7 +4715,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void MacComputeResponse::set_code(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.code_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.code_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.MacComputeResponse.code)
 }
 inline ::std::string* PROTOBUF_NONNULL MacComputeResponse::mutable_code()
@@ -4768,7 +4768,7 @@ inline void MacComputeResponse::set_allocated_code(::std::string* PROTOBUF_NULLA
 
 // MacVerifyRequest
 
-// string plain = 1;
+// bytes plain = 1;
 inline void MacVerifyRequest::clear_plain() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.plain_.ClearToEmpty();
@@ -4783,7 +4783,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void MacVerifyRequest::set_plain(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000001U);
-  _impl_.plain_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.plain_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.MacVerifyRequest.plain)
 }
 inline ::std::string* PROTOBUF_NONNULL MacVerifyRequest::mutable_plain()
@@ -4832,7 +4832,7 @@ inline void MacVerifyRequest::set_allocated_plain(::std::string* PROTOBUF_NULLAB
   // @@protoc_insertion_point(field_set_allocated:palm.loquat.v1.MacVerifyRequest.plain)
 }
 
-// string code = 2;
+// bytes code = 2;
 inline void MacVerifyRequest::clear_code() {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   _impl_.code_.ClearToEmpty();
@@ -4847,7 +4847,7 @@ template <typename Arg_, typename... Args_>
 PROTOBUF_ALWAYS_INLINE void MacVerifyRequest::set_code(Arg_&& arg, Args_... args) {
   ::google::protobuf::internal::TSanWrite(&_impl_);
   SetHasBit(_impl_._has_bits_[0], 0x00000002U);
-  _impl_.code_.Set(static_cast<Arg_&&>(arg), args..., *this);
+  _impl_.code_.SetBytes(static_cast<Arg_&&>(arg), args..., *this);
   // @@protoc_insertion_point(field_set:palm.loquat.v1.MacVerifyRequest.code)
 }
 inline ::std::string* PROTOBUF_NONNULL MacVerifyRequest::mutable_code()

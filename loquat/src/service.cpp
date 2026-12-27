@@ -28,13 +28,27 @@ grpc::Status loquat::MacService::Verify(
 grpc::Status loquat::AeadService::Encrypt(
     grpc::ServerContext* context,
     const palm::loquat::v1::AeadEncryptRequest* request,
-    palm::loquat::v1::AeadEncryptResponse* reply) {}
+    palm::loquat::v1::AeadEncryptResponse* reply) {
+  spdlog::info("call {}", __PRETTY_FUNCTION__);
+  const auto res =
+      this->_aead.encrypt(request->plain(), request->associated_data());
+  if (!res) {
+    return grpc::Status(grpc::StatusCode::INVALID_ARGUMENT, "");
+  }
+  reply->set_cipher(res.value());
+  return grpc::Status::OK;
+}
 grpc::Status loquat::AeadService::Decrypt(
     grpc::ServerContext* context,
     const palm::loquat::v1::AeadDecryptRequest* request,
     palm::loquat::v1::AeadDecryptResponse* reply) {
   spdlog::info("call {}", __PRETTY_FUNCTION__);
-  // TODO
+  const auto res =
+      this->_aead.decrypt(request->cipher(), request->associated_data());
+  if (!res) {
+    return grpc::Status(grpc::StatusCode::INVALID_ARGUMENT, "");
+  }
+  reply->set_plain(res.value());
   return grpc::Status::OK;
 }
 grpc::Status loquat::JwtService::Compute(

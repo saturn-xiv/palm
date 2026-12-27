@@ -100,28 +100,24 @@ constexpr MacVerifyRequest::ParseTableT_ MacVerifyRequest::_Internal::GeneratePa
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // string code = 2;
-      {::_pbi::TcParser::FastUS1,
+      // bytes code = 2;
+      {::_pbi::TcParser::FastBS1,
        {18, 1, 0,
         PROTOBUF_FIELD_OFFSET(MacVerifyRequest, _impl_.code_)}},
-      // string plain = 1;
-      {::_pbi::TcParser::FastUS1,
+      // bytes plain = 1;
+      {::_pbi::TcParser::FastBS1,
        {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(MacVerifyRequest, _impl_.plain_)}},
     }}, {{
       65535, 65535
     }}, {{
-      // string plain = 1;
-      {PROTOBUF_FIELD_OFFSET(MacVerifyRequest, _impl_.plain_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string code = 2;
-      {PROTOBUF_FIELD_OFFSET(MacVerifyRequest, _impl_.code_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // bytes plain = 1;
+      {PROTOBUF_FIELD_OFFSET(MacVerifyRequest, _impl_.plain_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
+      // bytes code = 2;
+      {PROTOBUF_FIELD_OFFSET(MacVerifyRequest, _impl_.code_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
     }},
     // no aux_entries
     {{
-      "\37\5\4\0\0\0\0\0"
-      "palm.loquat.v1.MacVerifyRequest"
-      "plain"
-      "code"
     }},
   };
 }
@@ -221,21 +217,18 @@ constexpr MacComputeResponse::ParseTableT_ MacComputeResponse::_Internal::Genera
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // string code = 2;
-      {::_pbi::TcParser::FastUS1,
+      // bytes code = 2;
+      {::_pbi::TcParser::FastBS1,
        {18, 0, 0,
         PROTOBUF_FIELD_OFFSET(MacComputeResponse, _impl_.code_)}},
     }}, {{
       65535, 65535
     }}, {{
-      // string code = 2;
-      {PROTOBUF_FIELD_OFFSET(MacComputeResponse, _impl_.code_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // bytes code = 2;
+      {PROTOBUF_FIELD_OFFSET(MacComputeResponse, _impl_.code_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
     }},
     // no aux_entries
     {{
-      "\41\4\0\0\0\0\0\0"
-      "palm.loquat.v1.MacComputeResponse"
-      "code"
     }},
   };
 }
@@ -332,21 +325,18 @@ constexpr MacComputeRequest::ParseTableT_ MacComputeRequest::_Internal::Generate
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // string plain = 1;
-      {::_pbi::TcParser::FastUS1,
+      // bytes plain = 1;
+      {::_pbi::TcParser::FastBS1,
        {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(MacComputeRequest, _impl_.plain_)}},
     }}, {{
       65535, 65535
     }}, {{
-      // string plain = 1;
-      {PROTOBUF_FIELD_OFFSET(MacComputeRequest, _impl_.plain_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // bytes plain = 1;
+      {PROTOBUF_FIELD_OFFSET(MacComputeRequest, _impl_.plain_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
     }},
     // no aux_entries
     {{
-      "\40\5\0\0\0\0\0\0"
-      "palm.loquat.v1.MacComputeRequest"
-      "plain"
     }},
   };
 }
@@ -1150,21 +1140,18 @@ constexpr AeadEncryptResponse::ParseTableT_ AeadEncryptResponse::_Internal::Gene
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // string cipher = 1;
-      {::_pbi::TcParser::FastUS1,
+      // bytes cipher = 1;
+      {::_pbi::TcParser::FastBS1,
        {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(AeadEncryptResponse, _impl_.cipher_)}},
     }}, {{
       65535, 65535
     }}, {{
-      // string cipher = 1;
-      {PROTOBUF_FIELD_OFFSET(AeadEncryptResponse, _impl_.cipher_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // bytes cipher = 1;
+      {PROTOBUF_FIELD_OFFSET(AeadEncryptResponse, _impl_.cipher_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
     }},
     // no aux_entries
     {{
-      "\42\6\0\0\0\0\0\0"
-      "palm.loquat.v1.AeadEncryptResponse"
-      "cipher"
     }},
   };
 }
@@ -1261,28 +1248,24 @@ constexpr AeadEncryptRequest::ParseTableT_ AeadEncryptRequest::_Internal::Genera
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // string associated_data = 2;
-      {::_pbi::TcParser::FastUS1,
+      // bytes associated_data = 2;
+      {::_pbi::TcParser::FastBS1,
        {18, 1, 0,
         PROTOBUF_FIELD_OFFSET(AeadEncryptRequest, _impl_.associated_data_)}},
-      // string plain = 1;
-      {::_pbi::TcParser::FastUS1,
+      // bytes plain = 1;
+      {::_pbi::TcParser::FastBS1,
        {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(AeadEncryptRequest, _impl_.plain_)}},
     }}, {{
       65535, 65535
     }}, {{
-      // string plain = 1;
-      {PROTOBUF_FIELD_OFFSET(AeadEncryptRequest, _impl_.plain_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string associated_data = 2;
-      {PROTOBUF_FIELD_OFFSET(AeadEncryptRequest, _impl_.associated_data_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // bytes plain = 1;
+      {PROTOBUF_FIELD_OFFSET(AeadEncryptRequest, _impl_.plain_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
+      // bytes associated_data = 2;
+      {PROTOBUF_FIELD_OFFSET(AeadEncryptRequest, _impl_.associated_data_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
     }},
     // no aux_entries
     {{
-      "\41\5\17\0\0\0\0\0"
-      "palm.loquat.v1.AeadEncryptRequest"
-      "plain"
-      "associated_data"
     }},
   };
 }
@@ -1382,21 +1365,18 @@ constexpr AeadDecryptResponse::ParseTableT_ AeadDecryptResponse::_Internal::Gene
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // string plain = 1;
-      {::_pbi::TcParser::FastUS1,
+      // bytes plain = 1;
+      {::_pbi::TcParser::FastBS1,
        {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(AeadDecryptResponse, _impl_.plain_)}},
     }}, {{
       65535, 65535
     }}, {{
-      // string plain = 1;
-      {PROTOBUF_FIELD_OFFSET(AeadDecryptResponse, _impl_.plain_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // bytes plain = 1;
+      {PROTOBUF_FIELD_OFFSET(AeadDecryptResponse, _impl_.plain_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
     }},
     // no aux_entries
     {{
-      "\42\5\0\0\0\0\0\0"
-      "palm.loquat.v1.AeadDecryptResponse"
-      "plain"
     }},
   };
 }
@@ -1493,28 +1473,24 @@ constexpr AeadDecryptRequest::ParseTableT_ AeadDecryptRequest::_Internal::Genera
       nullptr,  // post_loop_handler
       ::_pbi::TcParser::MpUnknownFields,  // fallback
     }, {{
-      // string associated_data = 2;
-      {::_pbi::TcParser::FastUS1,
+      // bytes associated_data = 2;
+      {::_pbi::TcParser::FastBS1,
        {18, 1, 0,
         PROTOBUF_FIELD_OFFSET(AeadDecryptRequest, _impl_.associated_data_)}},
-      // string cipher = 1;
-      {::_pbi::TcParser::FastUS1,
+      // bytes cipher = 1;
+      {::_pbi::TcParser::FastBS1,
        {10, 0, 0,
         PROTOBUF_FIELD_OFFSET(AeadDecryptRequest, _impl_.cipher_)}},
     }}, {{
       65535, 65535
     }}, {{
-      // string cipher = 1;
-      {PROTOBUF_FIELD_OFFSET(AeadDecryptRequest, _impl_.cipher_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
-      // string associated_data = 2;
-      {PROTOBUF_FIELD_OFFSET(AeadDecryptRequest, _impl_.associated_data_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kUtf8String | ::_fl::kRepAString)},
+      // bytes cipher = 1;
+      {PROTOBUF_FIELD_OFFSET(AeadDecryptRequest, _impl_.cipher_), _Internal::kHasBitsOffset + 0, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
+      // bytes associated_data = 2;
+      {PROTOBUF_FIELD_OFFSET(AeadDecryptRequest, _impl_.associated_data_), _Internal::kHasBitsOffset + 1, 0, (0 | ::_fl::kFcOptional | ::_fl::kBytes | ::_fl::kRepAString)},
     }},
     // no aux_entries
     {{
-      "\41\6\17\0\0\0\0\0"
-      "palm.loquat.v1.AeadDecryptRequest"
-      "cipher"
-      "associated_data"
     }},
   };
 }
@@ -1928,11 +1904,11 @@ const char descriptor_table_protodef_loquat_2eproto[] ABSL_ATTRIBUTE_SECTION_VAR
     "\n\014loquat.proto\022\016palm.loquat.v1\032\033google/p"
     "rotobuf/empty.proto\032\037google/protobuf/tim"
     "estamp.proto\"<\n\022AeadEncryptRequest\022\r\n\005pl"
-    "ain\030\001 \001(\t\022\027\n\017associated_data\030\002 \001(\t\"%\n\023Ae"
-    "adEncryptResponse\022\016\n\006cipher\030\001 \001(\t\"=\n\022Aea"
-    "dDecryptRequest\022\016\n\006cipher\030\001 \001(\t\022\027\n\017assoc"
-    "iated_data\030\002 \001(\t\"$\n\023AeadDecryptResponse\022"
-    "\r\n\005plain\030\001 \001(\t\"\270\002\n\021JwtComputeRequest\022\023\n\006"
+    "ain\030\001 \001(\014\022\027\n\017associated_data\030\002 \001(\014\"%\n\023Ae"
+    "adEncryptResponse\022\016\n\006cipher\030\001 \001(\014\"=\n\022Aea"
+    "dDecryptRequest\022\016\n\006cipher\030\001 \001(\014\022\027\n\017assoc"
+    "iated_data\030\002 \001(\014\"$\n\023AeadDecryptResponse\022"
+    "\r\n\005plain\030\001 \001(\014\"\270\002\n\021JwtComputeRequest\022\023\n\006"
     "jwt_id\030\001 \001(\tH\000\210\001\001\022\023\n\006key_id\030\002 \001(\tH\001\210\001\001\022\016"
     "\n\006issuer\030\003 \001(\t\022\017\n\007subject\030\004 \001(\t\022\021\n\taudie"
     "nces\030\005 \003(\t\022-\n\tissued_at\030\006 \001(\0132\032.google.p"
@@ -1945,9 +1921,9 @@ const char descriptor_table_protodef_loquat_2eproto[] ABSL_ATTRIBUTE_SECTION_VAR
     "\t\022\016\n\006issuer\030\002 \001(\t\022\020\n\010audience\030\003 \001(\t\"F\n\021J"
     "wtVerifyResponse\022\017\n\007subject\030\001 \001(\t\022\024\n\007pay"
     "load\030\002 \001(\tH\000\210\001\001B\n\n\010_payload\"\"\n\021MacComput"
-    "eRequest\022\r\n\005plain\030\001 \001(\t\"\"\n\022MacComputeRes"
-    "ponse\022\014\n\004code\030\002 \001(\t\"/\n\020MacVerifyRequest\022"
-    "\r\n\005plain\030\001 \001(\t\022\014\n\004code\030\002 \001(\t\"*\n\026Argon2id"
+    "eRequest\022\r\n\005plain\030\001 \001(\014\"\"\n\022MacComputeRes"
+    "ponse\022\014\n\004code\030\002 \001(\014\"/\n\020MacVerifyRequest\022"
+    "\r\n\005plain\030\001 \001(\014\022\014\n\004code\030\002 \001(\014\"*\n\026Argon2id"
     "ComputeRequest\022\020\n\010password\030\001 \001(\t\")\n\027Argo"
     "n2idComputeResponse\022\016\n\006hashed\030\001 \001(\t\"9\n\025A"
     "rgon2idVerifyRequest\022\020\n\010password\030\001 \001(\t\022\016"
@@ -2105,23 +2081,19 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
 
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string plain = 1;
+    // bytes plain = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_plain().empty()) {
         const ::std::string& _s = this_._internal_plain();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.AeadEncryptRequest.plain");
-        target = stream->WriteStringMaybeAliased(1, _s, target);
+        target = stream->WriteBytesMaybeAliased(1, _s, target);
       }
     }
 
-    // string associated_data = 2;
+    // bytes associated_data = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_associated_data().empty()) {
         const ::std::string& _s = this_._internal_associated_data();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.AeadEncryptRequest.associated_data");
-        target = stream->WriteStringMaybeAliased(2, _s, target);
+        target = stream->WriteBytesMaybeAliased(2, _s, target);
       }
     }
 
@@ -2153,17 +2125,17 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string plain = 1;
+    // bytes plain = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_plain().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_plain());
       }
     }
-    // string associated_data = 2;
+    // bytes associated_data = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_associated_data().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_associated_data());
       }
     }
@@ -2327,13 +2299,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string cipher = 1;
+  // bytes cipher = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_cipher().empty()) {
       const ::std::string& _s = this_._internal_cipher();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.AeadEncryptResponse.cipher");
-      target = stream->WriteStringMaybeAliased(1, _s, target);
+      target = stream->WriteBytesMaybeAliased(1, _s, target);
     }
   }
 
@@ -2362,11 +2332,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
    {
-    // string cipher = 1;
+    // bytes cipher = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_cipher().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_cipher());
       }
     }
@@ -2529,23 +2499,19 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
 
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string cipher = 1;
+    // bytes cipher = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_cipher().empty()) {
         const ::std::string& _s = this_._internal_cipher();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.AeadDecryptRequest.cipher");
-        target = stream->WriteStringMaybeAliased(1, _s, target);
+        target = stream->WriteBytesMaybeAliased(1, _s, target);
       }
     }
 
-    // string associated_data = 2;
+    // bytes associated_data = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_associated_data().empty()) {
         const ::std::string& _s = this_._internal_associated_data();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.AeadDecryptRequest.associated_data");
-        target = stream->WriteStringMaybeAliased(2, _s, target);
+        target = stream->WriteBytesMaybeAliased(2, _s, target);
       }
     }
 
@@ -2577,17 +2543,17 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string cipher = 1;
+    // bytes cipher = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_cipher().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_cipher());
       }
     }
-    // string associated_data = 2;
+    // bytes associated_data = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_associated_data().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_associated_data());
       }
     }
@@ -2751,13 +2717,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string plain = 1;
+  // bytes plain = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_plain().empty()) {
       const ::std::string& _s = this_._internal_plain();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.AeadDecryptResponse.plain");
-      target = stream->WriteStringMaybeAliased(1, _s, target);
+      target = stream->WriteBytesMaybeAliased(1, _s, target);
     }
   }
 
@@ -2786,11 +2750,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
    {
-    // string plain = 1;
+    // bytes plain = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_plain().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_plain());
       }
     }
@@ -4090,13 +4054,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string plain = 1;
+  // bytes plain = 1;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_plain().empty()) {
       const ::std::string& _s = this_._internal_plain();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.MacComputeRequest.plain");
-      target = stream->WriteStringMaybeAliased(1, _s, target);
+      target = stream->WriteBytesMaybeAliased(1, _s, target);
     }
   }
 
@@ -4125,11 +4087,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
    {
-    // string plain = 1;
+    // bytes plain = 1;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_plain().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_plain());
       }
     }
@@ -4283,13 +4245,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   (void)cached_has_bits;
 
   cached_has_bits = this_._impl_._has_bits_[0];
-  // string code = 2;
+  // bytes code = 2;
   if (CheckHasBit(cached_has_bits, 0x00000001U)) {
     if (!this_._internal_code().empty()) {
       const ::std::string& _s = this_._internal_code();
-      ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-          _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.MacComputeResponse.code");
-      target = stream->WriteStringMaybeAliased(2, _s, target);
+      target = stream->WriteBytesMaybeAliased(2, _s, target);
     }
   }
 
@@ -4318,11 +4278,11 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::uint32_t cached_has_bits [[maybe_unused]] = 0;
 
    {
-    // string code = 2;
+    // bytes code = 2;
     cached_has_bits = this_._impl_._has_bits_[0];
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_code().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_code());
       }
     }
@@ -4485,23 +4445,19 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
 
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string plain = 1;
+    // bytes plain = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_plain().empty()) {
         const ::std::string& _s = this_._internal_plain();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.MacVerifyRequest.plain");
-        target = stream->WriteStringMaybeAliased(1, _s, target);
+        target = stream->WriteBytesMaybeAliased(1, _s, target);
       }
     }
 
-    // string code = 2;
+    // bytes code = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_code().empty()) {
         const ::std::string& _s = this_._internal_code();
-        ::google::protobuf::internal::WireFormatLite::VerifyUtf8String(
-            _s.data(), static_cast<int>(_s.length()), ::google::protobuf::internal::WireFormatLite::SERIALIZE, "palm.loquat.v1.MacVerifyRequest.code");
-        target = stream->WriteStringMaybeAliased(2, _s, target);
+        target = stream->WriteBytesMaybeAliased(2, _s, target);
       }
     }
 
@@ -4533,17 +4489,17 @@ PROTOBUF_NO_CUSTOM_VTABLE_INLINE
   ::_pbi::Prefetch5LinesFrom7Lines(&this_);
   cached_has_bits = this_._impl_._has_bits_[0];
   if (BatchCheckHasBit(cached_has_bits, 0xffffffffU)) {
-    // string plain = 1;
+    // bytes plain = 1;
     if (CheckHasBit(cached_has_bits, 0x00000001U)) {
       if (!this_._internal_plain().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_plain());
       }
     }
-    // string code = 2;
+    // bytes code = 2;
     if (CheckHasBit(cached_has_bits, 0x00000002U)) {
       if (!this_._internal_code().empty()) {
-        total_size += 1 + ::google::protobuf::internal::WireFormatLite::StringSize(
+        total_size += 1 + ::google::protobuf::internal::WireFormatLite::BytesSize(
                                         this_._internal_code());
       }
     }
