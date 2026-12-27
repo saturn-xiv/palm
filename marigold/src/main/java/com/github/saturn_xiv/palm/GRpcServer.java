@@ -9,18 +9,18 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class GRpcServer {
-    public GRpcServer(DataSource dataSource) throws Exception {
-        Adapter adapter = new JDBCAdapter(dataSource);
-        this.enforcer = new Enforcer("", adapter);
-        // https://github.com/apache/casbin/tree/master/examples
-    }
+  public GRpcServer(DataSource dataSource) throws Exception {
+    Adapter adapter = new JDBCAdapter(dataSource);
+    this.enforcer = new Enforcer("", adapter);
+    // https://github.com/apache/casbin/tree/master/examples
+  }
 
-    public void startUp(int port) {
+  public void startUp(int port) {
 
-        logger.info("Listening gRPC server on http://0.0.0.0:{}", port);
-    }
+    logger.info("Listening gRPC server on http://0.0.0.0:{}", port);
+  }
 
-    private Enforcer enforcer;
+  private Enforcer enforcer;
 
-    private final static Logger logger = LoggerFactory.getLogger(Application.class);
+  private final static Logger logger = LoggerFactory.getLogger(Application.class);
 }

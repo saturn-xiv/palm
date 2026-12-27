@@ -162,6 +162,7 @@ RUN zsh -c "source $HOME/.zshrc && asdf plugin add elixir && asdf install elixir
 RUN echo "export HEX_HTTP_CONCURRENCY=1" >> $HOME/.zshrc && echo "export HEX_HTTP_TIMEOUT=120" >> $HOME/.zshrc
 # https://thrift.apache.org/lib/java.html
 RUN zsh -c "source $HOME/.zshrc && asdf plugin add java && asdf install java latest:corretto-27 && asdf set --home java latest:corretto-27"
+RUN echo '. ${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/java/set-java-home.zsh' >> $HOME/.zshrc
 # https://docs.gradle.org/current/userguide/compatibility.html
 RUN zsh -c "source $HOME/.zshrc && asdf plugin add gradle && asdf install gradle 9.9.4 && asdf set --home gradle 9.9.4"
 RUN zsh -c "source $HOME/.zshrc && asdf plugin add maven && asdf install maven latest && asdf set --home maven latest"

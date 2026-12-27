@@ -127,6 +127,7 @@ RUN bash -c "source $HOME/.profile && asdf plugin add elixir && asdf install eli
 RUN echo "export HEX_HTTP_CONCURRENCY=1" >> $HOME/.profile && echo "export HEX_HTTP_TIMEOUT=120" >> $HOME/.profile
 # https://thrift.apache.org/lib/java.html
 RUN bash -c "source $HOME/.profile && asdf plugin add java && asdf install java latest:corretto-27 && asdf set --home java latest:corretto-27"
+RUN echo '. ${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/java/set-java-home.bash' >> $HOME/.profile
 # https://docs.gradle.org/current/userguide/compatibility.html
 RUN bash -c "source $HOME/.profile && asdf plugin add gradle && asdf install gradle 9.9.4 && asdf set --home gradle 9.9.4"
 RUN bash -c "source $HOME/.profile && asdf plugin add maven && asdf install maven latest && asdf set --home maven latest"
