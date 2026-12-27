@@ -15,7 +15,7 @@ inline static const std::string PROJECT_NAME = "@CMAKE_PROJECT_NAME@";
 inline static const std::string PROJECT_DESCRIPTION = "@CMAKE_PROJECT_DESCRIPTION@";
 inline static const std::string PROJECT_HOME = "https://github.com/saturn-xiv/palm";
 
-std::string version() {
+inline std::string version() {
   const std::string it = std::format("{}({})", GIT_VERSION, BUILD_TIME);
   return it;
 }

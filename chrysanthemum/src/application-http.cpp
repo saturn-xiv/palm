@@ -4,7 +4,6 @@
 #include "chrysanthemum/curricula.hpp"
 #include "chrysanthemum/forum.hpp"
 #include "chrysanthemum/hydrangea.hpp"
-#include "palm/version.hpp"
 
 #include <boost/exception/diagnostic_information.hpp>
 

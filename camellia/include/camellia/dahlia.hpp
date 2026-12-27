@@ -4,7 +4,7 @@
 
 #include <boost/type_index.hpp>
 
-namespace loquat {
+namespace palm {
 namespace dahlia {
 palm::dahlia::v1::Subject* role(google::protobuf::Arena* arena, uint64_t id);
 palm::dahlia::v1::Subject* role(google::protobuf::Arena* arena,
@@ -43,4 +43,4 @@ class Client {
   Client(const std::string& host, uint16_t port);
 };
 }  // namespace dahlia
-}  // namespace loquat
+}  // namespace palm

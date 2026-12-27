@@ -9,6 +9,6 @@ class Application {
   int launch(int argc, char** argv) const;
 
  private:
-  void rpc(uint16_t port) const;
+  int rpc(uint16_t port) const;
 };
 }  // namespace loquat

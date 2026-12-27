@@ -1,4 +1,5 @@
 #include "loquat/application.hpp"
+#include "loquat/services.hpp"
 
 #include <csignal>
 #include <cstdlib>
@@ -13,8 +14,8 @@
 #include <tink/config/tink_config.h>
 #include <tink/jwt/jwt_mac_config.h>
 #include <tink/version.h>
+#include <argparse/argparse.hpp>
 #include <palm/version.hpp>
-#include "loquat/services.hpp"
 
 static std::atomic<bool> gl_shutdown_requested{false};
 static void signal_handler(int signum) {
@@ -57,14 +58,39 @@ static bool init(bool debug) {
 }
 
 int loquat::Application::launch(int argc, char** argv) const {
-  if (!init(true)) {
-    return EXIT_FAILURE;
+  const std::string version = palm::version();
+
+  const std::string VERSION_LONG = "--version";
+  const std::string DEBUG_LONG = "--debug";
+  const std::string PORT_LONG = "--port";
+
+  argparse::ArgumentParser program(palm::PROJECT_NAME, version,
+                                   argparse::default_arguments::help);
+
+  program.add_description("A collection of cryptographic services.");
+  program.add_epilog(palm::PROJECT_HOME);
+
+  program.add_argument("-v", VERSION_LONG).help("show version").flag();
+  program.add_argument("-d", DEBUG_LONG).help("run on debug mode").flag();
+  program.add_argument("-p", PORT_LONG)
+      .help("port to listen")
+      .default_value(8080)
+      .scan<'i', int>()
+      .required();
+
+  if (program.get<bool>(VERSION_LONG) == true) {
+    std::cout << version << std::endl;
+    return EXIT_SUCCESS;
   }
 
-  return EXIT_SUCCESS;
+  if (!init(program.get<bool>(DEBUG_LONG))) {
+    return EXIT_FAILURE;
+  }
+  const int port = program.get<int>(PORT_LONG);
+  return this->rpc(static_cast<uint16_t>(port));
 }
 
-void loquat::Application::rpc(uint16_t port) const {
+int loquat::Application::rpc(uint16_t port) const {
   std::signal(SIGINT, signal_handler);
   std::signal(SIGTERM, signal_handler);
 
@@ -87,7 +113,7 @@ void loquat::Application::rpc(uint16_t port) const {
   std::unique_ptr<grpc::Server> server(builder.BuildAndStart());
   if (!server) {
     spdlog::error("failed to start gRPC server");
-    return;
+    return EXIT_FAILURE;
   }
   std::jthread shutdown_watcher([&server](std::stop_token stoken) {
     while (!gl_shutdown_requested.load(std::memory_order_acquire) &&
@@ -106,4 +132,6 @@ void loquat::Application::rpc(uint16_t port) const {
   spdlog::info("server listening on http://{}", address);
   server->Wait();
   shutdown_watcher.request_stop();
+
+  return EXIT_SUCCESS;
 }
