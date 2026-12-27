@@ -4,6 +4,7 @@ file(GLOB HEADER_LIST
 file(GLOB SOURCE_LIST CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp")
 
 add_library(camellia STATIC ${SOURCE_LIST})
+target_compile_features(camellia PUBLIC cxx_std_23)
 
 find_package(Boost CONFIG REQUIRED COMPONENTS
   exception algorithm json property_tree url uuid hash2

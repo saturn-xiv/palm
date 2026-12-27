@@ -19,14 +19,14 @@ find_package(argparse CONFIG REQUIRED)
 # https://github.com/tink-crypto/tink-cc
 # https://developers.google.com/tink/setup/cc
 
-set(_saved_cxx_standard ${CMAKE_CXX_STANDARD})
-set(CMAKE_CXX_STANDARD 17)
+#set(_saved_cxx_standard ${CMAKE_CXX_STANDARD})
+#set(CMAKE_CXX_STANDARD 17)
 FetchContent_Declare(tink
   GIT_REPOSITORY  "https://github.com/tink-crypto/tink-cc.git"
   GIT_TAG         "v3.0.0"
 )
 FetchContent_MakeAvailable(tink)
-set(CMAKE_CXX_STANDARD ${_saved_cxx_standard})
+#set(CMAKE_CXX_STANDARD ${_saved_cxx_standard})
 
 # --------------------------------------------------------
 target_link_libraries(loquat PRIVATE bougainvillea

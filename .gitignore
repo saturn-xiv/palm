@@ -2,6 +2,7 @@
 /tmp/
 /build/
 /.cache/
+/.m2/
 /include/palm/version.hpp
 
 /*.bin

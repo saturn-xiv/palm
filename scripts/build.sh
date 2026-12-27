@@ -12,6 +12,8 @@ export VCPKG_DISABLE_METRICS=1
 export VCPKG_DEFAULT_BINARY_CACHE=$PWD/.cache
 mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
 
+export MAVEN_OPTS="-Dmaven.repo.local=$WORK_DIR/.m2"
+
 # -----------------------------------------------------------------------------
 
 function build_python3() {
@@ -32,11 +34,7 @@ function build_python3() {
   deactivate
 }
 
-# https://github.com/tink-crypto/tink-cc/blob/main/cmake/TinkWorkspace.cmake
 function build_cpp() {
-  local CC=/usr/bin/clang
-  local CXX=/usr/bin/clang++
-
   cmake --preset=$1
   cmake --build build/$1
 }
@@ -157,6 +155,8 @@ case "$ID" in
     build_deb riscv64
     ;;
   arch)
+    export CC=/usr/bin/clang
+    export CXX=/usr/bin/clang++
     build_cpp $(uname -m)
     ;;
   *)

@@ -6,8 +6,8 @@ foreach(sfn ${TEST_SOURCES})
   file(RELATIVE_PATH itn ${CMAKE_CURRENT_SOURCE_DIR} ${sfn})
   string(REPLACE ".cpp" "-test" it ${itn})
   add_executable(${it} ${itn})
+  target_compile_features(${it} PRIVATE cxx_std_23)
 
-  # target_compile_features(${it} PRIVATE cxx_std_23)
   target_link_libraries(${it} PRIVATE camellia
       Catch2::Catch2 Catch2::Catch2WithMain
     )
