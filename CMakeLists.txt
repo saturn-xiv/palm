@@ -1,9 +1,9 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.29)
 include(FetchContent)
 
 project(
     palm
-    VERSION 2026.12.27
+    VERSION 2026.12.29
     DESCRIPTION "An open-source online education solution."
     LANGUAGES C CXX)
 # --------------------------------------------------------
