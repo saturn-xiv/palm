@@ -7,5 +7,3 @@ set(CMAKE_C_COMPILER /usr/bin/clang)
 set(CMAKE_C_COMPILER_TARGET ${target})
 set(CMAKE_CXX_COMPILER /usr/bin/clang++)
 set(CMAKE_CXX_COMPILER_TARGET ${target})
-
-set(VCPKG_CXX_FLAGS "-std=c++17")
