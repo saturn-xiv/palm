@@ -53,8 +53,8 @@ std::unique_ptr<crypto::tink::KeysetHandle> loquat::Keyset::load(
     auto keyset_handler = std::move(keyset_handle_r.value());
     {
       auto out = std::make_unique<std::ofstream>();
-      out->open(file,
-                std::ios::out | std::ios::noreplace | std::ios_base::binary);
+      // std::ios::noreplace
+      out->open(file, std::ios::out | std::ios_base::binary);
       auto writer_r = crypto::tink::BinaryKeysetWriter::New(std::move(out));
       {
         const auto status = writer_r.status();

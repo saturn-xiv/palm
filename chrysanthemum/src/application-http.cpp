@@ -1,11 +1,11 @@
-#include "chrysanthemum/accounting.hpp"
+#include <atomic>
+#include <csignal>
+
 #include "chrysanthemum/application.hpp"
-#include "chrysanthemum/cms.hpp"
-#include "chrysanthemum/curricula.hpp"
-#include "chrysanthemum/forum.hpp"
 #include "chrysanthemum/hydrangea.hpp"
 
 #include <boost/exception/diagnostic_information.hpp>
+#include <cstdlib>
 
 static std::atomic<bool> gl_shutdown_requested{false};
 static void signal_handler(int signum) {
@@ -13,21 +13,18 @@ static void signal_handler(int signum) {
   gl_shutdown_requested.store(true, std::memory_order_release);
 }
 
-void chrysanthemum::Application::http(const toml::table& config,
-                                      uint16_t port) const {
-  std::signal(SIGINT, signal_handler);
-  std::signal(SIGTERM, signal_handler);
-
+int chrysanthemum::Application::http(const toml::table& config,
+                                     uint16_t port) const {
   auto hydrangea_config = config[HYDRANGEA].as_table();
 
   if (hydrangea_config == nullptr) {
     spdlog::error("couldn't found {} field", HYDRANGEA);
-    return;
+    return EXIT_FAILURE;
   }
   auto hydrangea_webhook_config = (*hydrangea_config)[WEBHOOK].as_table();
   if (hydrangea_webhook_config == nullptr) {
     spdlog::error("couldn't found {}.{} field", HYDRANGEA, WEBHOOK);
-    return;
+    return EXIT_FAILURE;
   }
   const chrysanthemum::hydrangea::Webhook hydrangea_webhook(
       *hydrangea_webhook_config);
@@ -39,7 +36,7 @@ void chrysanthemum::Application::http(const toml::table& config,
     auto client = camellia::rabbitmq::Client::open(*rabbitmq);
     if (!client) {
       spdlog::error("{}", client.error());
-      return;
+      return EXIT_FAILURE;
     }
     std::vector<std::string> queues{
         boost::typeindex::type_id_with_cvr<palm::hydrangea::v1::Task>()
@@ -50,7 +47,7 @@ void chrysanthemum::Application::http(const toml::table& config,
       const auto res = client->declare_queue(it);
       if (!res) {
         spdlog::error("{}", client.error());
-        return;
+        return EXIT_FAILURE;
       }
     }
   }
@@ -67,6 +64,7 @@ void chrysanthemum::Application::http(const toml::table& config,
       spdlog::debug("mount {} => {}", it.first, it.second);
       if (!server.set_mount_point(it.first, it.second)) {
         spdlog::error("couldn't found folder {}", it.second);
+        return EXIT_FAILURE;
       }
     }
   }
@@ -137,6 +135,9 @@ void chrysanthemum::Application::http(const toml::table& config,
     camellia::http::json(res, status, ok);
   });
 
+  std::signal(SIGINT, signal_handler);
+  std::signal(SIGTERM, signal_handler);
+
   std::jthread server_thread([&](std::stop_token stoken) {
     std::stop_callback stop_cb(stoken, [&server]() {
       spdlog::warn("draining active requests...");
@@ -154,4 +155,7 @@ void chrysanthemum::Application::http(const toml::table& config,
   }
   server_thread.request_stop();
   server_thread.join();
+
+  spdlog::info("server gracefully shut down.");
+  return EXIT_SUCCESS;
 }

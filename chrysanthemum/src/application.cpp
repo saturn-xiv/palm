@@ -1,8 +1,11 @@
+#include <cstdlib>
+#include <filesystem>
+
 #include "chrysanthemum/application.hpp"
-#include "chrysanthemum/portal.hpp"
-#include "palm/version.hpp"
 
 #include <argparse/argparse.hpp>
+#include <camellia/camellia.hpp>
+#include <palm/version.hpp>
 
 static inline std::optional<toml::table> open_configuration(
     const std::string& file) {
@@ -14,7 +17,7 @@ static inline std::optional<toml::table> open_configuration(
   return toml::parse_file(file);
 }
 
-void chrysanthemum::Application::launch(int argc, char** argv) const {
+int chrysanthemum::Application::launch(int argc, char** argv) const {
   const std::string version = palm::version();
 
   const std::string VERSION_LONG = "--version";
@@ -150,35 +153,32 @@ void chrysanthemum::Application::launch(int argc, char** argv) const {
 
   if (program.get<bool>(VERSION_LONG) == true) {
     std::cout << version << std::endl;
-    return;
+    return EXIT_SUCCESS;
   }
 
   if (!camellia::init(program.get<bool>(DEBUG_LONG))) {
-    return;
+    return EXIT_FAILURE;
   }
 
   if (program.is_subcommand_used(http_command)) {
     const std::string config_file = http_command.get<std::string>(CONFIG_LONG);
     auto config = open_configuration(config_file);
     const int port = http_command.get<int>(PORT_LONG);
-    this->http(config.value(), static_cast<uint16_t>(port));
-    return;
+    return this->http(config.value(), static_cast<uint16_t>(port));
   }
 
   if (program.is_subcommand_used(rpc_command)) {
     const std::string config_file = rpc_command.get<std::string>(CONFIG_LONG);
     auto config = open_configuration(config_file);
     const int port = rpc_command.get<int>(PORT_LONG);
-    this->rpc(config.value(), static_cast<uint16_t>(port));
-    return;
+    return this->rpc(config.value(), static_cast<uint16_t>(port));
   }
 
   if (program.is_subcommand_used(list_user_command)) {
     const std::string config_file =
         list_user_command.get<std::string>(CONFIG_LONG);
     auto config = open_configuration(config_file);
-    this->list_user(config.value());
-    return;
+    return this->list_user(config.value());
   }
 
   if (program.is_subcommand_used(create_user_by_email_command)) {
@@ -191,8 +191,7 @@ void chrysanthemum::Application::launch(int argc, char** argv) const {
     const std::string password =
         create_user_by_email_command.get<std::string>(PASSWORD_LONG);
     auto config = open_configuration(config_file);
-    this->create_user_by_email(config.value(), email, name, password);
-    return;
+    return this->create_user_by_email(config.value(), email, name, password);
   }
 
   if (program.is_subcommand_used(set_password_for_email_user_command)) {
@@ -203,8 +202,7 @@ void chrysanthemum::Application::launch(int argc, char** argv) const {
     const std::string password =
         set_password_for_email_user_command.get<std::string>(PASSWORD_LONG);
     auto config = open_configuration(config_file);
-    this->set_password_for_email_user(config.value(), email, password);
-    return;
+    return this->set_password_for_email_user(config.value(), email, password);
   }
 
   if (program.is_subcommand_used(add_role_for_user_command)) {
@@ -215,8 +213,7 @@ void chrysanthemum::Application::launch(int argc, char** argv) const {
     const std::string role =
         add_role_for_user_command.get<std::string>(ROLE_LONG);
     auto config = open_configuration(config_file);
-    this->add_role_for_user(config.value(), user, role);
-    return;
+    return this->add_role_for_user(config.value(), user, role);
   }
 
   if (program.is_subcommand_used(remove_role_from_user_command)) {
@@ -227,9 +224,9 @@ void chrysanthemum::Application::launch(int argc, char** argv) const {
     const std::string role =
         remove_role_from_user_command.get<std::string>(ROLE_LONG);
     auto config = open_configuration(config_file);
-    this->remove_role_from_user(config.value(), user, role);
-    return;
+    return this->remove_role_from_user(config.value(), user, role);
   }
 
   std::cout << program.help().str() << std::endl;
+  return EXIT_SUCCESS;
 }

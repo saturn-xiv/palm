@@ -123,6 +123,11 @@ function build_maven() {
 
 # -----------------------------------------------------------------------------
 
+if [[ ! -f $WORK_DIR/vcpkg/vcpkg ]]
+then
+  $WORK_DIR/vcpkg/bootstrap-vcpkg.sh
+fi
+
 cd $WORK_DIR/chrysanthemum/
 if [[ ! -d node_modules ]]
 then

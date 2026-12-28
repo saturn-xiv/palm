@@ -41,7 +41,7 @@ class Jwt {
                          Jwt::epoch(expired_at), payload);
   }
   static inline std::optional<std::string> token(const std::string& auth) {
-    if (auth.starts_with(BEARER)) {
+    if (boost::algorithm::starts_with(auth, BEARER)) {
       const std::string it =
           boost::algorithm::erase_head_copy(auth, BEARER.size());
       return {it};

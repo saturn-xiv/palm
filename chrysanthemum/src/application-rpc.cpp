@@ -1,13 +1,9 @@
-
-#include "chrysanthemum/accounting.hpp"
 #include "chrysanthemum/application.hpp"
-#include "chrysanthemum/cms.hpp"
-#include "chrysanthemum/curricula.hpp"
-#include "chrysanthemum/forum.hpp"
 #include "chrysanthemum/hydrangea.hpp"
 
 #include <grpcpp/ext/proto_server_reflection_plugin.h>
 #include <grpcpp/health_check_service_interface.h>
+#include <cstdlib>
 
 static std::atomic<bool> gl_shutdown_requested{false};
 static void signal_handler(int signum) {
@@ -16,11 +12,8 @@ static void signal_handler(int signum) {
 }
 
 // https://grpc.io/docs/guides/server-graceful-stop/#language-support
-void chrysanthemum::Application::rpc(const toml::table& config,
-                                     uint16_t port) const {
-  std::signal(SIGINT, signal_handler);
-  std::signal(SIGTERM, signal_handler);
-
+int chrysanthemum::Application::rpc(const toml::table& config,
+                                    uint16_t port) const {
   const std::string address = std::format("0.0.0.0:{}", port);
   chrysanthemum::portal::SiteService portal_site_service;
   chrysanthemum::portal::UserService portal_user_service;
@@ -67,8 +60,13 @@ void chrysanthemum::Application::rpc(const toml::table& config,
   std::unique_ptr<grpc::Server> server(builder.BuildAndStart());
   if (!server) {
     spdlog::error("failed to start gRPC server");
-    return;
+    return EXIT_FAILURE;
   }
+
+  spdlog::info("server listening on http://{}", address);
+  std::signal(SIGINT, signal_handler);
+  std::signal(SIGTERM, signal_handler);
+
   std::jthread shutdown_watcher([&server](std::stop_token stoken) {
     while (!gl_shutdown_requested.load(std::memory_order_acquire) &&
            !stoken.stop_requested()) {
@@ -83,7 +81,9 @@ void chrysanthemum::Application::rpc(const toml::table& config,
     }
   });
 
-  spdlog::info("server listening on http://{}", address);
   server->Wait();
   shutdown_watcher.request_stop();
+  spdlog::info("server gracefully shut down.");
+
+  return EXIT_SUCCESS;
 }

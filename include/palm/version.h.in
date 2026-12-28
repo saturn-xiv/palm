@@ -1,7 +1,12 @@
 #pragma once
 
-#include <format>
 #include <string>
+
+#if __cplusplus > 201703L
+#include <format>
+#else
+#include <fmt/format.h>
+#endif
 
 // clang-format off
 namespace palm {
@@ -16,7 +21,11 @@ inline static const std::string PROJECT_DESCRIPTION = "@CMAKE_PROJECT_DESCRIPTIO
 inline static const std::string PROJECT_HOME = "https://github.com/saturn-xiv/palm";
 
 inline std::string version() {
+#if __cplusplus > 201703L
   const std::string it = std::format("{}({})", GIT_VERSION, BUILD_TIME);
+#else
+  const std::string it = fmt::format("{}({})", GIT_VERSION, BUILD_TIME);
+#endif
   return it;
 }
 

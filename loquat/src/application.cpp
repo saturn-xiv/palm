@@ -18,9 +18,10 @@
 #include <palm/version.hpp>
 
 static std::atomic<bool> gl_shutdown_requested{false};
+
 static void signal_handler(int signum) {
   spdlog::warn("receive signal {}", signum);
-  gl_shutdown_requested.store(true, std::memory_order_release);
+  gl_shutdown_requested.store(true, std::memory_order_relaxed);
 }
 
 static bool init(bool debug) {
@@ -92,10 +93,7 @@ int loquat::Application::launch(int argc, char** argv) const {
 }
 
 int loquat::Application::rpc(uint16_t port) const {
-  std::signal(SIGINT, signal_handler);
-  std::signal(SIGTERM, signal_handler);
-
-  const std::string address = std::format("0.0.0.0:{}", port);
+  const std::string address = fmt::format("0.0.0.0:{}", port);
   loquat::AeadService aead_service("aead");
   loquat::JwtService jwt_service("jwt");
   loquat::MacService mac_service("mac");
@@ -116,23 +114,24 @@ int loquat::Application::rpc(uint16_t port) const {
     spdlog::error("failed to start gRPC server");
     return EXIT_FAILURE;
   }
-  std::jthread shutdown_watcher([&server](std::stop_token stoken) {
-    while (!gl_shutdown_requested.load(std::memory_order_acquire) &&
-           !stoken.stop_requested()) {
+  spdlog::info("server({}) listening on http://{}", palm::version(), address);
+  std::signal(SIGINT, signal_handler);
+  std::signal(SIGTERM, signal_handler);
+
+  std::thread shutdown_watcher([&server]() {
+    while (!gl_shutdown_requested.load(std::memory_order_relaxed)) {
       std::this_thread::sleep_for(std::chrono::milliseconds(100));
     }
 
-    if (gl_shutdown_requested.load(std::memory_order_acquire)) {
-      spdlog::warn("draining active RPCs...");
-      auto deadline =
-          std::chrono::system_clock::now() + std::chrono::seconds(5);
-      server->Shutdown(deadline);
-    }
+    spdlog::warn("draining active RPCs...");
+    auto deadline = std::chrono::system_clock::now() + std::chrono::seconds(5);
+    server->Shutdown(deadline);
   });
 
-  spdlog::info("server({}) listening on http://{}", palm::version(), address);
   server->Wait();
-  shutdown_watcher.request_stop();
-
+  if (shutdown_watcher.joinable()) {
+    shutdown_watcher.join();
+  }
+  spdlog::info("server gracefully shut down.");
   return EXIT_SUCCESS;
 }
