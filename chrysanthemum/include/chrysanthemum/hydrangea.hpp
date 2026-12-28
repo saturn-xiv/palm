@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cstdint>
 #include "chrysanthemum/portal.hpp"
 #include "hydrangea.grpc.pb.h"
 
@@ -92,5 +93,24 @@ class JobService final : public palm::hydrangea::v1::JobService::Service {
 
  private:
 };
+
+namespace dao {
+namespace job {
+void create(pqxx::work& tx, const std::string& sn, const std::string& ip,
+            const std::string& name,
+            const chrysanthemum::hydrangea::Webhook::Job& job,
+            const std::vector<std::string>& args = {});
+void create(pqxx::work& tx, uint32_t user, const std::string& sn,
+            const std::string& ip, const std::string& name,
+            const chrysanthemum::hydrangea::Webhook::Job& job,
+            const std::vector<std::string>& args = {});
+std::expected<void, std::string> finish(
+    pqxx::work& tx, const std::string& sn,
+    const std::chrono::time_point<std::chrono::system_clock>& launched_at,
+    const std::chrono::seconds& elapsed, int32_t status_code,
+    const std::string& stdout, const std::string& stderr);
+}  // namespace job
+
+}  // namespace dao
 }  // namespace hydrangea
 }  // namespace chrysanthemum

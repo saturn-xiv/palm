@@ -52,6 +52,11 @@ std::optional<std::string> to_string(T* message) {
 }  // namespace palm
 
 namespace camellia {
+inline std::string iso8601(
+    const std::chrono::time_point<std::chrono::system_clock>& tp) {
+  std::string it = std::format("{:%FT%TZ}", tp);
+  return it;
+}
 
 namespace gravatar {
 // https://docs.gravatar.com/rest/hash/

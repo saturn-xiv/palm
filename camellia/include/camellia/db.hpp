@@ -79,5 +79,6 @@ std::shared_ptr<Pool> open(const std::string& host, uint16_t port,
                            const std::optional<std::string> password,
                            const std::string& db_name, size_t pool_size);
 std::shared_ptr<Pool> open(const toml::table& config);
+
 }  // namespace postgresql
 }  // namespace camellia
