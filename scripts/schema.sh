@@ -21,7 +21,7 @@ fi
 
 if [[ ! -f $PYTHON_HOME/bin/python-grpc-tools-protoc ]]
 then
-  echo "Couldn't found protoc plugin for Python: pip install 'grpcio-tools~=1.82'"
+  echo "Couldn't found protoc plugin for Python: pip install 'grpcio-tools~=1.86'"
   exit 1
 fi
 

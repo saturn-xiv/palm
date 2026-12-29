@@ -1,33 +1,34 @@
 import logging
 
-from dahlia.protocols import (
+from google.protobuf.empty_pb2 import Empty
+from grpc import StatusCode
+
+from ..protocols import (
     from_str,
     permission_from_line,
-    rbac_pb2,
-    rbac_pb2_grpc,
     role_from_str,
     to_str,
     user_from_str,
 )
-from google.protobuf.empty_pb2 import Empty
-from grpc import StatusCode
+from ..protocols.dahlia_pb2 import ObjectsResponse, SubjectsResponse
+from ..protocols.dahlia_pb2_grpc import EnforcerServiceServicer
 
 logger = logging.getLogger(__name__)
 
 
-class Server(rbac_pb2_grpc.EnforcerServiceServicer):
+class Server(EnforcerServiceServicer):
     def __init__(self, enforcer):
         self.enforcer = enforcer
 
     def GetAllSubjects(self, request, context):
-        res = rbac_pb2.SubjectsResponse()
+        res = SubjectsResponse()
         for it in self.enforcer.get_all_subjects():
             sub = res.items.add()
             from_str(it, sub)
         return res
 
     def GetAllObjects(self, request, context):
-        res = rbac_pb2.ObjectsResponse()
+        res = ObjectsResponse()
         for it in self.enforcer.get_all_objects():
             obj = res.items.add()
             from_str(it, obj)
