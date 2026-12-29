@@ -13,13 +13,7 @@
 
 var jspb = require('google-protobuf');
 var goog = jspb;
-var global =
-    (typeof globalThis !== 'undefined' && globalThis) ||
-    (typeof window !== 'undefined' && window) ||
-    (typeof global !== 'undefined' && global) ||
-    (typeof self !== 'undefined' && self) ||
-    (function () { return this; }).call(null) ||
-    Function('return this')();
+var global = globalThis;
 
 var google_protobuf_empty_pb = require('google-protobuf/google/protobuf/empty_pb.js');
 goog.object.extend(proto, google_protobuf_empty_pb);
@@ -587,7 +581,7 @@ all: (f = msg.getAll()) && google_protobuf_empty_pb.Empty.toObject(includeInstan
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Object}
  */
 proto.palm.dahlia.v1.Object.deserializeBinary = function(bytes) {
@@ -612,7 +606,7 @@ proto.palm.dahlia.v1.Object.deserializeBinaryFromReader = function(msg, reader) 
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setType(value);
       break;
     case 11:
@@ -620,7 +614,7 @@ proto.palm.dahlia.v1.Object.deserializeBinaryFromReader = function(msg, reader) 
       msg.setId(value);
       break;
     case 12:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setCode(value);
       break;
     case 19:
@@ -888,7 +882,7 @@ role: (f = msg.getRole()) && proto.palm.dahlia.v1.Subject.Role.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Subject}
  */
 proto.palm.dahlia.v1.Subject.deserializeBinary = function(bytes) {
@@ -1046,7 +1040,7 @@ code: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Subject.Role}
  */
 proto.palm.dahlia.v1.Subject.Role.deserializeBinary = function(bytes) {
@@ -1085,7 +1079,7 @@ proto.palm.dahlia.v1.Subject.Role.deserializeBinaryFromReader = function(msg, re
       msg.setId(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setCode(value);
       break;
     default:
@@ -1195,7 +1189,7 @@ proto.palm.dahlia.v1.Subject.Role.Root.toObject = function(includeInstance, msg)
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Subject.Role.Root}
  */
 proto.palm.dahlia.v1.Subject.Role.Root.deserializeBinary = function(bytes) {
@@ -1296,7 +1290,7 @@ proto.palm.dahlia.v1.Subject.Role.Administrator.toObject = function(includeInsta
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Subject.Role.Administrator}
  */
 proto.palm.dahlia.v1.Subject.Role.Administrator.deserializeBinary = function(bytes) {
@@ -1570,7 +1564,7 @@ code: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Subject.User}
  */
 proto.palm.dahlia.v1.Subject.User.deserializeBinary = function(bytes) {
@@ -1599,7 +1593,7 @@ proto.palm.dahlia.v1.Subject.User.deserializeBinaryFromReader = function(msg, re
       msg.setId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setCode(value);
       break;
     default:
@@ -1878,7 +1872,7 @@ code: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Action}
  */
 proto.palm.dahlia.v1.Action.deserializeBinary = function(bytes) {
@@ -1938,7 +1932,7 @@ proto.palm.dahlia.v1.Action.deserializeBinaryFromReader = function(msg, reader) 
       msg.setInquiry(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setCode(value);
       break;
     default:
@@ -2081,7 +2075,7 @@ proto.palm.dahlia.v1.Action.Read.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Action.Read}
  */
 proto.palm.dahlia.v1.Action.Read.deserializeBinary = function(bytes) {
@@ -2182,7 +2176,7 @@ proto.palm.dahlia.v1.Action.Write.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Action.Write}
  */
 proto.palm.dahlia.v1.Action.Write.deserializeBinary = function(bytes) {
@@ -2283,7 +2277,7 @@ proto.palm.dahlia.v1.Action.Append.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Action.Append}
  */
 proto.palm.dahlia.v1.Action.Append.deserializeBinary = function(bytes) {
@@ -2384,7 +2378,7 @@ proto.palm.dahlia.v1.Action.Execute.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Action.Execute}
  */
 proto.palm.dahlia.v1.Action.Execute.deserializeBinary = function(bytes) {
@@ -2485,7 +2479,7 @@ proto.palm.dahlia.v1.Action.Credit.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Action.Credit}
  */
 proto.palm.dahlia.v1.Action.Credit.deserializeBinary = function(bytes) {
@@ -2586,7 +2580,7 @@ proto.palm.dahlia.v1.Action.Debit.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Action.Debit}
  */
 proto.palm.dahlia.v1.Action.Debit.deserializeBinary = function(bytes) {
@@ -2687,7 +2681,7 @@ proto.palm.dahlia.v1.Action.Inquiry.toObject = function(includeInstance, msg) {
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Action.Inquiry}
  */
 proto.palm.dahlia.v1.Action.Inquiry.deserializeBinary = function(bytes) {
@@ -3085,7 +3079,7 @@ action: (f = msg.getAction()) && proto.palm.dahlia.v1.Action.toObject(includeIns
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.Permission}
  */
 proto.palm.dahlia.v1.Permission.deserializeBinary = function(bytes) {
@@ -3337,7 +3331,7 @@ role: (f = msg.getRole()) && proto.palm.dahlia.v1.Subject.Role.toObject(includeI
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.UserRoleRequest}
  */
 proto.palm.dahlia.v1.UserRoleRequest.deserializeBinary = function(bytes) {
@@ -3546,7 +3540,7 @@ itemsList: jspb.Message.toObjectList(msg.getItemsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.RolesResponse}
  */
 proto.palm.dahlia.v1.RolesResponse.deserializeBinary = function(bytes) {
@@ -3706,7 +3700,7 @@ itemsList: jspb.Message.toObjectList(msg.getItemsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.UsersResponse}
  */
 proto.palm.dahlia.v1.UsersResponse.deserializeBinary = function(bytes) {
@@ -3866,7 +3860,7 @@ itemsList: jspb.Message.toObjectList(msg.getItemsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.SubjectsResponse}
  */
 proto.palm.dahlia.v1.SubjectsResponse.deserializeBinary = function(bytes) {
@@ -4026,7 +4020,7 @@ itemsList: jspb.Message.toObjectList(msg.getItemsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.ObjectsResponse}
  */
 proto.palm.dahlia.v1.ObjectsResponse.deserializeBinary = function(bytes) {
@@ -4186,7 +4180,7 @@ itemsList: jspb.Message.toObjectList(msg.getItemsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.ActionsResponse}
  */
 proto.palm.dahlia.v1.ActionsResponse.deserializeBinary = function(bytes) {
@@ -4346,7 +4340,7 @@ itemsList: jspb.Message.toObjectList(msg.getItemsList(),
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.dahlia.v1.PermissionsResponse}
  */
 proto.palm.dahlia.v1.PermissionsResponse.deserializeBinary = function(bytes) {

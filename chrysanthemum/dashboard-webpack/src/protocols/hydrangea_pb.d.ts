@@ -6,6 +6,8 @@ import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/t
 
 
 export class Task extends jspb.Message {
+  constructor();
+  constructor(opt_data?: Task.AsObject);
   getSn(): string;
   setSn(value: string): Task;
 
@@ -46,6 +48,8 @@ export namespace Task {
 }
 
 export class JobReportRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: JobReportRequest.AsObject);
   getSn(): string;
   setSn(value: string): JobReportRequest;
 

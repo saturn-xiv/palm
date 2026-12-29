@@ -13,13 +13,7 @@
 
 var jspb = require('google-protobuf');
 var goog = jspb;
-var global =
-    (typeof globalThis !== 'undefined' && globalThis) ||
-    (typeof window !== 'undefined' && window) ||
-    (typeof global !== 'undefined' && global) ||
-    (typeof self !== 'undefined' && self) ||
-    (function () { return this; }).call(null) ||
-    Function('return this')();
+var global = globalThis;
 
 var google_protobuf_empty_pb = require('google-protobuf/google/protobuf/empty_pb.js');
 goog.object.extend(proto, google_protobuf_empty_pb);
@@ -379,7 +373,7 @@ associatedData: msg.getAssociatedData_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.AeadEncryptRequest}
  */
 proto.palm.loquat.v1.AeadEncryptRequest.deserializeBinary = function(bytes) {
@@ -586,7 +580,7 @@ cipher: msg.getCipher_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.AeadEncryptResponse}
  */
 proto.palm.loquat.v1.AeadEncryptResponse.deserializeBinary = function(bytes) {
@@ -741,7 +735,7 @@ associatedData: msg.getAssociatedData_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.AeadDecryptRequest}
  */
 proto.palm.loquat.v1.AeadDecryptRequest.deserializeBinary = function(bytes) {
@@ -948,7 +942,7 @@ plain: msg.getPlain_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.AeadDecryptResponse}
  */
 proto.palm.loquat.v1.AeadDecryptResponse.deserializeBinary = function(bytes) {
@@ -1117,7 +1111,7 @@ payload: (f = jspb.Message.getField(msg, 9)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.JwtComputeRequest}
  */
 proto.palm.loquat.v1.JwtComputeRequest.deserializeBinary = function(bytes) {
@@ -1142,23 +1136,23 @@ proto.palm.loquat.v1.JwtComputeRequest.deserializeBinaryFromReader = function(ms
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setJwtId(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setKeyId(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setIssuer(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setSubject(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.addAudiences(value);
       break;
     case 6:
@@ -1177,7 +1171,7 @@ proto.palm.loquat.v1.JwtComputeRequest.deserializeBinaryFromReader = function(ms
       msg.setExpiredAt(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setPayload(value);
       break;
     default:
@@ -1615,7 +1609,7 @@ token: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.JwtComputeResponse}
  */
 proto.palm.loquat.v1.JwtComputeResponse.deserializeBinary = function(bytes) {
@@ -1640,7 +1634,7 @@ proto.palm.loquat.v1.JwtComputeResponse.deserializeBinaryFromReader = function(m
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setToken(value);
       break;
     default:
@@ -1747,7 +1741,7 @@ audience: jspb.Message.getFieldWithDefault(msg, 3, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.JwtVerifyRequest}
  */
 proto.palm.loquat.v1.JwtVerifyRequest.deserializeBinary = function(bytes) {
@@ -1772,15 +1766,15 @@ proto.palm.loquat.v1.JwtVerifyRequest.deserializeBinaryFromReader = function(msg
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setToken(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setIssuer(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setAudience(value);
       break;
     default:
@@ -1936,7 +1930,7 @@ payload: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.JwtVerifyResponse}
  */
 proto.palm.loquat.v1.JwtVerifyResponse.deserializeBinary = function(bytes) {
@@ -1961,11 +1955,11 @@ proto.palm.loquat.v1.JwtVerifyResponse.deserializeBinaryFromReader = function(ms
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setSubject(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setPayload(value);
       break;
     default:
@@ -2113,7 +2107,7 @@ plain: msg.getPlain_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.MacComputeRequest}
  */
 proto.palm.loquat.v1.MacComputeRequest.deserializeBinary = function(bytes) {
@@ -2267,7 +2261,7 @@ code: msg.getCode_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.MacComputeResponse}
  */
 proto.palm.loquat.v1.MacComputeResponse.deserializeBinary = function(bytes) {
@@ -2422,7 +2416,7 @@ code: msg.getCode_asB64()
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.MacVerifyRequest}
  */
 proto.palm.loquat.v1.MacVerifyRequest.deserializeBinary = function(bytes) {
@@ -2629,7 +2623,7 @@ password: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.Argon2idComputeRequest}
  */
 proto.palm.loquat.v1.Argon2idComputeRequest.deserializeBinary = function(bytes) {
@@ -2654,7 +2648,7 @@ proto.palm.loquat.v1.Argon2idComputeRequest.deserializeBinaryFromReader = functi
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setPassword(value);
       break;
     default:
@@ -2759,7 +2753,7 @@ hashed: jspb.Message.getFieldWithDefault(msg, 1, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.Argon2idComputeResponse}
  */
 proto.palm.loquat.v1.Argon2idComputeResponse.deserializeBinary = function(bytes) {
@@ -2784,7 +2778,7 @@ proto.palm.loquat.v1.Argon2idComputeResponse.deserializeBinaryFromReader = funct
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setHashed(value);
       break;
     default:
@@ -2890,7 +2884,7 @@ hashed: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.loquat.v1.Argon2idVerifyRequest}
  */
 proto.palm.loquat.v1.Argon2idVerifyRequest.deserializeBinary = function(bytes) {
@@ -2915,11 +2909,11 @@ proto.palm.loquat.v1.Argon2idVerifyRequest.deserializeBinaryFromReader = functio
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setPassword(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setHashed(value);
       break;
     default:

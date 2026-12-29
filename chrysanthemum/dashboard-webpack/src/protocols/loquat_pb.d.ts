@@ -5,6 +5,8 @@ import * as google_protobuf_timestamp_pb from 'google-protobuf/google/protobuf/t
 
 
 export class AeadEncryptRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: AeadEncryptRequest.AsObject);
   getPlain(): Uint8Array | string;
   getPlain_asU8(): Uint8Array;
   getPlain_asB64(): string;
@@ -31,6 +33,8 @@ export namespace AeadEncryptRequest {
 }
 
 export class AeadEncryptResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: AeadEncryptResponse.AsObject);
   getCipher(): Uint8Array | string;
   getCipher_asU8(): Uint8Array;
   getCipher_asB64(): string;
@@ -51,6 +55,8 @@ export namespace AeadEncryptResponse {
 }
 
 export class AeadDecryptRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: AeadDecryptRequest.AsObject);
   getCipher(): Uint8Array | string;
   getCipher_asU8(): Uint8Array;
   getCipher_asB64(): string;
@@ -77,6 +83,8 @@ export namespace AeadDecryptRequest {
 }
 
 export class AeadDecryptResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: AeadDecryptResponse.AsObject);
   getPlain(): Uint8Array | string;
   getPlain_asU8(): Uint8Array;
   getPlain_asB64(): string;
@@ -97,6 +105,8 @@ export namespace AeadDecryptResponse {
 }
 
 export class JwtComputeRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: JwtComputeRequest.AsObject);
   getJwtId(): string;
   setJwtId(value: string): JwtComputeRequest;
   hasJwtId(): boolean;
@@ -176,6 +186,8 @@ export namespace JwtComputeRequest {
 }
 
 export class JwtComputeResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: JwtComputeResponse.AsObject);
   getToken(): string;
   setToken(value: string): JwtComputeResponse;
 
@@ -194,6 +206,8 @@ export namespace JwtComputeResponse {
 }
 
 export class JwtVerifyRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: JwtVerifyRequest.AsObject);
   getToken(): string;
   setToken(value: string): JwtVerifyRequest;
 
@@ -220,6 +234,8 @@ export namespace JwtVerifyRequest {
 }
 
 export class JwtVerifyResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: JwtVerifyResponse.AsObject);
   getSubject(): string;
   setSubject(value: string): JwtVerifyResponse;
 
@@ -249,6 +265,8 @@ export namespace JwtVerifyResponse {
 }
 
 export class MacComputeRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: MacComputeRequest.AsObject);
   getPlain(): Uint8Array | string;
   getPlain_asU8(): Uint8Array;
   getPlain_asB64(): string;
@@ -269,6 +287,8 @@ export namespace MacComputeRequest {
 }
 
 export class MacComputeResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: MacComputeResponse.AsObject);
   getCode(): Uint8Array | string;
   getCode_asU8(): Uint8Array;
   getCode_asB64(): string;
@@ -289,6 +309,8 @@ export namespace MacComputeResponse {
 }
 
 export class MacVerifyRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: MacVerifyRequest.AsObject);
   getPlain(): Uint8Array | string;
   getPlain_asU8(): Uint8Array;
   getPlain_asB64(): string;
@@ -315,6 +337,8 @@ export namespace MacVerifyRequest {
 }
 
 export class Argon2idComputeRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: Argon2idComputeRequest.AsObject);
   getPassword(): string;
   setPassword(value: string): Argon2idComputeRequest;
 
@@ -333,6 +357,8 @@ export namespace Argon2idComputeRequest {
 }
 
 export class Argon2idComputeResponse extends jspb.Message {
+  constructor();
+  constructor(opt_data?: Argon2idComputeResponse.AsObject);
   getHashed(): string;
   setHashed(value: string): Argon2idComputeResponse;
 
@@ -351,6 +377,8 @@ export namespace Argon2idComputeResponse {
 }
 
 export class Argon2idVerifyRequest extends jspb.Message {
+  constructor();
+  constructor(opt_data?: Argon2idVerifyRequest.AsObject);
   getPassword(): string;
   setPassword(value: string): Argon2idVerifyRequest;
 

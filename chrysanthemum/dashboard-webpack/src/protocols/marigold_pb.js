@@ -13,13 +13,7 @@
 
 var jspb = require('google-protobuf');
 var goog = jspb;
-var global =
-    (typeof globalThis !== 'undefined' && globalThis) ||
-    (typeof window !== 'undefined' && window) ||
-    (typeof global !== 'undefined' && global) ||
-    (typeof self !== 'undefined' && self) ||
-    (function () { return this; }).call(null) ||
-    Function('return this')();
+var global = globalThis;
 
 goog.exportSymbol('proto.palm.marigold.v1.GoogleFetchTokenRequest', null, global);
 goog.exportSymbol('proto.palm.marigold.v1.GoogleFetchTokenResponse', null, global);
@@ -264,7 +258,7 @@ proto.palm.marigold.v1.WechatPayBillPullRequest.toObject = function(includeInsta
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.WechatPayBillPullRequest}
  */
 proto.palm.marigold.v1.WechatPayBillPullRequest.deserializeBinary = function(bytes) {
@@ -365,7 +359,7 @@ proto.palm.marigold.v1.WechatPayBillPullResponse.toObject = function(includeInst
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.WechatPayBillPullResponse}
  */
 proto.palm.marigold.v1.WechatPayBillPullResponse.deserializeBinary = function(bytes) {
@@ -474,7 +468,7 @@ scopesList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.GoogleSignInUrlRequest}
  */
 proto.palm.marigold.v1.GoogleSignInUrlRequest.deserializeBinary = function(bytes) {
@@ -499,11 +493,11 @@ proto.palm.marigold.v1.GoogleSignInUrlRequest.deserializeBinaryFromReader = func
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setRedirectUri(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.addScopes(value);
       break;
     default:
@@ -654,7 +648,7 @@ clientId: jspb.Message.getFieldWithDefault(msg, 3, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.GoogleSignInUrlResponse}
  */
 proto.palm.marigold.v1.GoogleSignInUrlResponse.deserializeBinary = function(bytes) {
@@ -679,15 +673,15 @@ proto.palm.marigold.v1.GoogleSignInUrlResponse.deserializeBinaryFromReader = fun
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setAuthorizationUrl(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setState(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setClientId(value);
       break;
     default:
@@ -851,7 +845,7 @@ scopesList: (f = jspb.Message.getRepeatedField(msg, 3)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.GoogleFetchTokenRequest}
  */
 proto.palm.marigold.v1.GoogleFetchTokenRequest.deserializeBinary = function(bytes) {
@@ -876,15 +870,15 @@ proto.palm.marigold.v1.GoogleFetchTokenRequest.deserializeBinaryFromReader = fun
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setAuthorizationResponse(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setState(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.addScopes(value);
       break;
     default:
@@ -1059,7 +1053,7 @@ clientId: jspb.Message.getFieldWithDefault(msg, 2, "")
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.GoogleFetchTokenResponse}
  */
 proto.palm.marigold.v1.GoogleFetchTokenResponse.deserializeBinary = function(bytes) {
@@ -1089,7 +1083,7 @@ proto.palm.marigold.v1.GoogleFetchTokenResponse.deserializeBinaryFromReader = fu
       msg.setCredentials(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setClientId(value);
       break;
     default:
@@ -1193,7 +1187,7 @@ grantedScopesList: (f = jspb.Message.getRepeatedField(msg, 3)) == null ? undefin
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.GoogleFetchTokenResponse.Credentials}
  */
 proto.palm.marigold.v1.GoogleFetchTokenResponse.Credentials.deserializeBinary = function(bytes) {
@@ -1218,15 +1212,15 @@ proto.palm.marigold.v1.GoogleFetchTokenResponse.Credentials.deserializeBinaryFro
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setToken(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setRefreshToken(value);
       break;
     case 3:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.addGrantedScopes(value);
       break;
     default:
@@ -1455,7 +1449,7 @@ proto.palm.marigold.v1.GoogleRevokeResponse.toObject = function(includeInstance,
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.GoogleRevokeResponse}
  */
 proto.palm.marigold.v1.GoogleRevokeResponse.deserializeBinary = function(bytes) {
@@ -1566,7 +1560,7 @@ link: (f = jspb.Message.getField(msg, 11)) == null ? undefined : f
 
 /**
  * Deserializes binary data (in protobuf wire format).
- * @param {jspb.ByteSource} bytes The bytes to deserialize.
+ * @param {jspb.binary.bytesource.ByteSource} bytes The bytes to deserialize.
  * @return {!proto.palm.marigold.v1.GoogleUserInfoResponse}
  */
 proto.palm.marigold.v1.GoogleUserInfoResponse.deserializeBinary = function(bytes) {
@@ -1591,11 +1585,11 @@ proto.palm.marigold.v1.GoogleUserInfoResponse.deserializeBinaryFromReader = func
     var field = reader.getFieldNumber();
     switch (field) {
     case 1:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setSub(value);
       break;
     case 2:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setEmail(value);
       break;
     case 3:
@@ -1603,35 +1597,35 @@ proto.palm.marigold.v1.GoogleUserInfoResponse.deserializeBinaryFromReader = func
       msg.setEmailVerified(value);
       break;
     case 4:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setName(value);
       break;
     case 5:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setGivenName(value);
       break;
     case 6:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setFamilyName(value);
       break;
     case 7:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setPicture(value);
       break;
     case 8:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setLocale(value);
       break;
     case 9:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setHostedDomain(value);
       break;
     case 10:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setGender(value);
       break;
     case 11:
-      var value = /** @type {string} */ (reader.readString());
+      var value = /** @type {string} */ (reader.readStringRequireUtf8());
       msg.setLink(value);
       break;
     default:
