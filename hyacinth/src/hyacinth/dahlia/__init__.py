@@ -44,12 +44,12 @@ def open_enforcer(db, rabbitmq):
         username=rabbitmq["user"],
         password=rabbitmq["password"],
         virtual_host=rabbitmq["virtual-host"],
-        key="dahlia.casbin",
+        key="hyacinth.casbin",
     )
     watcher.set_update_callback(update_callback_func)
 
     # https://casbin.apache.org/docs/supported-models/
-    model_file = resources.files("dahlia.assets").joinpath("rbac_model.conf")
+    model_file = resources.files(__package__).joinpath("rbac_model.conf")
     logger.debug("load casbin model from %s", model_file)
     with resources.as_file(model_file) as model:
         enforcer = casbin.Enforcer(model.as_posix(), adapter)

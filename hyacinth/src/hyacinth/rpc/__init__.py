@@ -9,24 +9,25 @@ import grpc
 from grpc_health.v1 import health, health_pb2, health_pb2_grpc
 from grpc_reflection.v1alpha import reflection
 
+from ..dahlia import open_enforcer
+from ..dahlia.enforcer import Server as EnforcerServer
+from ..protocols.dahlia_pb2 import DESCRIPTOR as DAHLIA_DESCRIPTOR
+from ..protocols.dahlia_pb2_grpc import (
+    add_EnforcerServiceServicer_to_server,
+)
+
 logger = logging.getLogger(__name__)
 
 
 def launch(config, port: int, workers: int, tls: bool):
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=workers))
 
-    #     enforcer = rbac.open_enforcer(config["postgresql"], config["rabbitmq"])
-    #     rbac_pb2_grpc.add_EnforcerServiceServicer_to_server(
-    #         RbacServer(enforcer), server)
-    #     oauth2_pb2_grpc.add_GoogleServiceServicer_to_server(
-    #         GoogleOauth2Server(config["google-oauth2"]
-    #                            ["client-secret-file"]), server
-    #     )
-    #
+    enforcer = open_enforcer(config["postgresql"], config["rabbitmq"])
+    add_EnforcerServiceServicer_to_server(EnforcerServer(enforcer), server)
+
     reflection.enable_server_reflection(
         (
-            # rbac_pb2.DESCRIPTOR.services_by_name["EnforcerService"].full_name,
-            # oauth2_pb2.DESCRIPTOR.services_by_name["GoogleService"].full_name,
+            DAHLIA_DESCRIPTOR.services_by_name["EnforcerService"].full_name,
             reflection.SERVICE_NAME,
         ),
         server,
