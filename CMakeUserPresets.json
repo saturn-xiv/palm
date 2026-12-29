@@ -2,7 +2,7 @@
   "version": 6,
   "configurePresets": [
     {
-      "name": "arch",
+      "name": "arch-x86_64",
       "inherits": "vcpkg",
       "environment": {
         "VCPKG_ROOT": "${sourceDir}/vcpkg"
