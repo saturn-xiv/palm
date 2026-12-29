@@ -77,7 +77,7 @@ function build_deb() {
   cp staging.properties ${target_dir}/etc/palm/marigold/config.properties
 
   cd $WORK_DIR/hyacinth/
-  cp dist/hyacinth-*-py3-none-any.whl ${target_dir}/user/share/palm
+  cp dist/hyacinth-*-py3-none-any.whl ${target_dir}/usr/share/palm
   mkdir -p ${target_dir}/etc/palm/hyacinth/
   cp README.md ${target_dir}/etc/palm/hyacinth/
   cp staging.toml ${target_dir}/etc/palm/hyacinth/config.toml
