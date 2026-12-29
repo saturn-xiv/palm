@@ -8,8 +8,6 @@ export WORK_DIR=$PWD
 export PACKAGE_NAME=palm_"$(git describe --tags --always --dirty)+${VERSION_CODENAME}"
 export TARGET_DIR=$WORK_DIR/tmp
 
-export CC=/usr/bin/clang
-export CXX=/usr/bin/clang++
 export VCPKG_DISABLE_METRICS=1
 export VCPKG_DEFAULT_BINARY_CACHE=$PWD/.cache
 mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
@@ -37,7 +35,7 @@ function build_python3() {
 }
 
 function build_cpp() {
-  cmake --preset=$1
+  cmake --preset $1
   cmake --build build/$1
 }
 
@@ -162,7 +160,9 @@ case "$ID" in
     build_deb riscv64
     ;;
   arch)
-    build_cpp $(uname -m)
+    export CC=/usr/bin/clang
+    export CXX=/usr/bin/clang++
+    build_cpp arch-$(uname -m)
     ;;
   *)
     echo "Unsupported: $PRETTY_NAME"

@@ -4,6 +4,7 @@ import os
 import tomllib
 from importlib.metadata import metadata, version
 
+from .hydrangea.task_consumer import launch as launch_task_consumer
 from .rpc import launch as launch_grpc_server
 
 logger = logging.getLogger(__name__)
@@ -57,24 +58,19 @@ def main():
     )
     rpc_server_parser.set_defaults(func=__handle_rpc_server)
 
-    hydrangea_task_worker_parser = subparsers.add_parser(
-        "hydrangea-task-worker", help="Launch a hydrangea-task worker"
+    hydrangea_task_consumer_parser = subparsers.add_parser(
+        "hydrangea-task-consumer", help="Launch a hydrangea-task consumer"
     )
-    hydrangea_task_worker_parser.add_argument(
+    hydrangea_task_consumer_parser.add_argument(
         debug_short, debug_long, action="store_true", help=debug_help
     )
-    hydrangea_task_worker_parser.add_argument(
+    hydrangea_task_consumer_parser.add_argument(
         config_short, config_long, default=config_default_value, help=config_help
     )
-    hydrangea_task_worker_parser.add_argument(
-        "-t", "--task-queue", required=True, help="task queue's name"
+    hydrangea_task_consumer_parser.add_argument(
+        "-q", "--queue", required=True, help="task queue's name"
     )
-    hydrangea_task_worker_parser.add_argument(
-        "-e", "--report-queue", required=True, help="email queue's name"
-    )
-    hydrangea_task_worker_parser.set_defaults(
-        func=__handle_hydrangea_task_worker_parser
-    )
+    hydrangea_task_consumer_parser.set_defaults(func=__handle_hydrangea_task_consumer)
 
     args = parser.parse_args()
     if hasattr(args, "func"):
@@ -91,12 +87,12 @@ def __handle_rpc_server(args: argparse.Namespace) -> None:
     launch_grpc_server(config, args.port, args.workers, args.tls)
 
 
-def __handle_hydrangea_task_worker_parser(args: argparse.Namespace) -> None:
+def __handle_hydrangea_task_consumer(args: argparse.Namespace) -> None:
     __setup_logger(args)
     logger.debug("load configuration from %s", args.config)
     with open(args.config, "rb") as file:
         config = tomllib.load(file)
-    print(args)
+    launch_task_consumer(config, args.queue)
 
 
 def __setup_logger(args: argparse.Namespace) -> None:
