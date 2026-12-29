@@ -85,7 +85,7 @@ function generate_hyacinth() {
   PYTHON_GIL=0 python3 -m grpc_tools.protoc \
     -Ihyacinth/protocols=$WORK_DIR/protocols -I $VCPKG_PACKAGES_HOME/protobuf_x64-linux-release/include/google/protobuf \
     --python_out=. --pyi_out=. --grpc_python_out=. \
-    $WORK_DIR/protocols/hydrangea.proto $WORK_DIR/protocols/portal.proto
+    $WORK_DIR/protocols/hydrangea.proto $WORK_DIR/protocols/dahlia.proto $WORK_DIR/protocols/portal.proto
 }
 
 generate_hyacinth

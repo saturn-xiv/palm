@@ -60,11 +60,3 @@ source = "vcs"
 [tool.hatch.version.raw-options]
 root = ".."
 version_scheme = "no-guess-dev"
-
-[tool.pyright]
-include = ["src"]
-exclude = ["**/__pycache__", "tmp"]
-venvPath = "."
-venv = "../tmp/python"
-pythonVersion = "3.14"
-typeCheckingMode = "basic"

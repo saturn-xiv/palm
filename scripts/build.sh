@@ -160,8 +160,6 @@ case "$ID" in
     build_deb riscv64
     ;;
   arch)
-    export CC=/usr/bin/clang
-    export CXX=/usr/bin/clang++
     build_cpp $(uname -m)
     ;;
   *)

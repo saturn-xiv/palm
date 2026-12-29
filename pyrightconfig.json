@@ -1,0 +1,8 @@
+{
+  "venvPath": "hyacinth",
+  "venv": ".venv",
+  "extraPaths": [
+    "hyacinth"
+  ],
+  "typeCheckingMode": "standard"
+}

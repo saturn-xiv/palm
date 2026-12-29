@@ -4,7 +4,6 @@ import os
 import tomllib
 from importlib.metadata import metadata, version
 
-
 from .rpc import launch as launch_grpc_server
 
 logger = logging.getLogger(__name__)
@@ -32,26 +31,38 @@ def main():
     config_default_value = "config.toml"
     config_help = f"config file path(default: {config_default_value})"
 
-    rpc_server_parser = subparsers.add_parser(
-        "rpc-server", help="Launch a gRPC server")
-    rpc_server_parser.add_argument(debug_short, debug_long, action="store_true",
-                                   help=debug_help)
+    rpc_server_parser = subparsers.add_parser("rpc-server", help="Launch a gRPC server")
+    rpc_server_parser.add_argument(
+        debug_short, debug_long, action="store_true", help=debug_help
+    )
     rpc_server_parser.add_argument(
         config_short, config_long, default=config_default_value, help=config_help
     )
-    rpc_server_parser.add_argument("-s", "--tls", action="store_true",
-                                   help="with mutal-TLS mode")
-    rpc_server_parser.add_argument("-p", "--port", type=int,
-                                   default=port_default_value, help=f"port to listen(default: {port_default_value})")
     rpc_server_parser.add_argument(
-        "-w", "--workers", type=int, default=os.cpu_count(), help="max of thread workers"
+        "-s", "--tls", action="store_true", help="with mutal-TLS mode"
+    )
+    rpc_server_parser.add_argument(
+        "-p",
+        "--port",
+        type=int,
+        default=port_default_value,
+        help=f"port to listen(default: {port_default_value})",
+    )
+    rpc_server_parser.add_argument(
+        "-w",
+        "--workers",
+        type=int,
+        default=os.cpu_count(),
+        help="max of thread workers",
     )
     rpc_server_parser.set_defaults(func=__handle_rpc_server)
 
     hydrangea_task_worker_parser = subparsers.add_parser(
-        "hydrangea-task-worker", help="Launch a hydrangea-task worker")
-    hydrangea_task_worker_parser.add_argument(debug_short, debug_long, action="store_true",
-                                              help=debug_help)
+        "hydrangea-task-worker", help="Launch a hydrangea-task worker"
+    )
+    hydrangea_task_worker_parser.add_argument(
+        debug_short, debug_long, action="store_true", help=debug_help
+    )
     hydrangea_task_worker_parser.add_argument(
         config_short, config_long, default=config_default_value, help=config_help
     )
@@ -62,7 +73,8 @@ def main():
         "-e", "--report-queue", required=True, help="email queue's name"
     )
     hydrangea_task_worker_parser.set_defaults(
-        func=__handle_hydrangea_task_worker_parser)
+        func=__handle_hydrangea_task_worker_parser
+    )
 
     args = parser.parse_args()
     if hasattr(args, "func"):

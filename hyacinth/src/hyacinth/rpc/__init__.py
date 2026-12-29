@@ -1,8 +1,9 @@
 import logging
-import threading
 import signal
+import threading
 from concurrent import futures
 from time import sleep
+from types import FrameType
 
 import grpc
 from grpc_health.v1 import health, health_pb2, health_pb2_grpc
@@ -11,17 +12,17 @@ from grpc_reflection.v1alpha import reflection
 logger = logging.getLogger(__name__)
 
 
-def launch(config, port, workers, tls):
+def launch(config, port: int, workers: int, tls: bool):
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=workers))
 
-#     enforcer = rbac.open_enforcer(config["postgresql"], config["rabbitmq"])
-#     rbac_pb2_grpc.add_EnforcerServiceServicer_to_server(
-#         RbacServer(enforcer), server)
-#     oauth2_pb2_grpc.add_GoogleServiceServicer_to_server(
-#         GoogleOauth2Server(config["google-oauth2"]
-#                            ["client-secret-file"]), server
-#     )
-#
+    #     enforcer = rbac.open_enforcer(config["postgresql"], config["rabbitmq"])
+    #     rbac_pb2_grpc.add_EnforcerServiceServicer_to_server(
+    #         RbacServer(enforcer), server)
+    #     oauth2_pb2_grpc.add_GoogleServiceServicer_to_server(
+    #         GoogleOauth2Server(config["google-oauth2"]
+    #                            ["client-secret-file"]), server
+    #     )
+    #
     reflection.enable_server_reflection(
         (
             # rbac_pb2.DESCRIPTOR.services_by_name["EnforcerService"].full_name,
@@ -30,11 +31,10 @@ def launch(config, port, workers, tls):
         ),
         server,
     )
-#
+
     health_servicer = health.HealthServicer(
         experimental_non_blocking=True,
-        experimental_thread_pool=futures.ThreadPoolExecutor(
-            max_workers=workers),
+        experimental_thread_pool=futures.ThreadPoolExecutor(max_workers=workers),
     )
     health_pb2_grpc.add_HealthServicer_to_server(health_servicer, server)
 
@@ -65,13 +65,12 @@ def launch(config, port, workers, tls):
         )
         server.add_secure_port(addr, credentials)
     else:
-        logger.info(
-            "start gRPC server on tcp://%s with %d workers", addr, workers)
+        logger.info("start gRPC server on tcp://%s with %d workers", addr, workers)
         server.add_insecure_port(addr)
 
     server.start()
 
-    def handle_shutdown(signum, frame):
+    def handle_shutdown(signum: int, _frame: FrameType | None) -> None:
         logger.warning("received signal %d, waiting for shutdown...", signum)
         shutdown_event = server.stop(10)
         shutdown_event.wait(10)

@@ -5,11 +5,10 @@
 ```bash
 # Initial python3 virtual env
 $ sudo apt install python3-full python3-dev build-essential libpq-dev libmysql-client-dev
-$ python3 -m venv $PWD/tmp/python
+$ python3 -m venv .venv
 
 # Load virtual env vars
-$ source $PWD/tmp/python/bin/activate
-$ cd hyacinth/
+$ source .venv/bin/activate
 # Install dependencies for development
 > python3 -m pip install -e .
 > python3 -m hyacinth -h
