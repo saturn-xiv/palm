@@ -15,6 +15,7 @@
 #include "camellia/sha.hpp"
 #include "portal.grpc.pb.h"
 
+#include <chrono>
 #include <concepts>
 
 #include <boost/type_index.hpp>
@@ -24,6 +25,20 @@
 #include <cppcodec/base64_url_unpadded.hpp>
 
 namespace palm {
+inline std::chrono::nanoseconds to_nanoseconds(
+    const google::protobuf::Duration& duration) {
+  return std::chrono::nanoseconds(
+      google::protobuf::util::TimeUtil::DurationToNanoseconds(duration));
+  // return std::chrono::seconds(duration.seconds()) +
+  //        std::chrono::nanoseconds(duration.nanos());
+}
+inline std::chrono::time_point<std::chrono::system_clock> to_timestamp(
+    const google::protobuf::Timestamp& timestamp) {
+  std::chrono::nanoseconds ns(
+      google::protobuf::util::TimeUtil::TimestampToNanoseconds(timestamp));
+  return std::chrono::system_clock::time_point(
+      duration_cast<std::chrono::system_clock::duration>(ns));
+}
 
 template <std::derived_from<google::protobuf::Message> T>
 bool from_string(T* message, const std::string payload) {

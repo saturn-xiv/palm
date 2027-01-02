@@ -1,5 +1,6 @@
 #include "chrysanthemum/application.hpp"
 #include "chrysanthemum/hydrangea.hpp"
+#include "chrysanthemum/portal.hpp"
 
 #include <grpcpp/ext/proto_server_reflection_plugin.h>
 #include <grpcpp/health_check_service_interface.h>
@@ -14,6 +15,25 @@ static void signal_handler(int signum) {
 // https://grpc.io/docs/guides/server-graceful-stop/#language-support
 int chrysanthemum::Application::rpc(const toml::table& config,
                                     uint16_t port) const {
+  auto db = this->open_postgresql(config);
+  if (!db) {
+    spdlog::error("{}", db.error());
+    return EXIT_FAILURE;
+  }
+
+  auto rabbitmq = config[RABBITMQ].as_table();
+  if (rabbitmq == nullptr) {
+    spdlog::error("couldn't found {} field", RABBITMQ);
+    return EXIT_FAILURE;
+  }
+  {
+    const auto res = this->init_rabbitmq(*rabbitmq);
+    if (!res) {
+      spdlog::error("{}", res.error());
+      return EXIT_FAILURE;
+    }
+  }
+
   const std::string address = std::format("0.0.0.0:{}", port);
   chrysanthemum::portal::SiteService portal_site_service;
   chrysanthemum::portal::UserService portal_user_service;
@@ -33,7 +53,7 @@ int chrysanthemum::Application::rpc(const toml::table& config,
   chrysanthemum::portal::VoteService portal_vote_service;
   chrysanthemum::portal::CommentService portal_comment_service;
   chrysanthemum::hydrangea::StashService hydrangea_stash_service;
-  chrysanthemum::hydrangea::JobService hydrangea_job_service;
+  chrysanthemum::hydrangea::JobService hydrangea_job_service(db.value());
 
   grpc::EnableDefaultHealthCheckService(true);
   grpc::reflection::InitProtoReflectionServerBuilderPlugin();

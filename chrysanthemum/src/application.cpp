@@ -1,8 +1,11 @@
 #include <cstdlib>
+#include <expected>
 #include <filesystem>
+#include <memory>
 
 #include "chrysanthemum/application.hpp"
 
+#include <hydrangea.grpc.pb.h>
 #include <argparse/argparse.hpp>
 #include <camellia/camellia.hpp>
 #include <palm/version.hpp>
@@ -229,4 +232,36 @@ int chrysanthemum::Application::launch(int argc, char** argv) const {
 
   std::cout << program.help().str() << std::endl;
   return EXIT_SUCCESS;
+}
+
+std::expected<std::shared_ptr<camellia::postgresql::Pool>, std::string>
+chrysanthemum::Application::open_postgresql(const toml::table& config) const {
+  const std::string key = "postgresql";
+  auto postgresql = config[key].as_table();
+  if (postgresql == nullptr) {
+    const std::string err = std::format("couldn't found {} field", key);
+    return std::unexpected(err);
+  }
+  return camellia::postgresql::open(*postgresql);
+}
+
+std::expected<void, std::string> chrysanthemum::Application::init_rabbitmq(
+    const toml::table& config) const {
+  auto client = camellia::rabbitmq::Client::open(config);
+  if (!client) {
+    return std::unexpected(client.error());
+  }
+  std::vector<std::string> queues{
+      boost::typeindex::type_id_with_cvr<palm::hydrangea::v1::Task>()
+          .pretty_name(),
+      boost::typeindex::type_id_with_cvr<palm::portal::v1::EmailTask>()
+          .pretty_name()};
+  for (const auto& it : queues) {
+    const auto res = client->declare_queue(it);
+    if (!res) {
+      return std::unexpected(res.error());
+    }
+  }
+
+  return {};
 }

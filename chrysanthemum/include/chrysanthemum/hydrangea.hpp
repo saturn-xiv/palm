@@ -1,11 +1,31 @@
 #pragma once
 
 #include <cstdint>
-#include "chrysanthemum/portal.hpp"
-#include "hydrangea.grpc.pb.h"
+
+#include <hydrangea.grpc.pb.h>
+#include <camellia/camellia.hpp>
 
 namespace chrysanthemum {
 namespace hydrangea {
+namespace dao {
+namespace job {
+void create(pqxx::work& tx, const std::string& sn, const std::string& ip,
+            const std::string& name, const std::string& version,
+            const std::string& summary, const std::vector<std::string>& args,
+            const std::string& script);
+void create(pqxx::work& tx, uint32_t user, const std::string& sn,
+            const std::string& ip, const std::string& name,
+            const std::string& version, const std::string& summary,
+            const std::vector<std::string>& args, const std::string& script);
+std::expected<void, std::string> finish(
+    pqxx::work& tx, const std::string& sn,
+    const std::chrono::time_point<std::chrono::system_clock>& launched_at,
+    const std::chrono::nanoseconds& elapsed, int32_t status_code,
+    const std::string& stdout, const std::string& stderr);
+
+}  // namespace job
+
+}  // namespace dao
 
 class Webhook {
  public:
@@ -17,7 +37,8 @@ class Webhook {
     std::string secret;
     std::string script;
   };
-  Webhook(const toml::table& config);
+  Webhook(std::shared_ptr<camellia::postgresql::Pool> db,
+          const toml::table& config);
 
   int github(const toml::table& rabbitmq, const std::string& id,
              const httplib::Request& request) const;
@@ -25,11 +46,12 @@ class Webhook {
            const httplib::Request& request) const;
 
   template <typename T>
-  int execute(const toml::table& rabbitmq_config, const std::string& id,
-              const T& header, const std::string& body) const {
-    auto job = this->_jobs.find(id);
+  int execute(const toml::table& rabbitmq_config, const std::string& ip,
+              const std::string& name, const T& header,
+              const std::string& body) const {
+    auto job = this->_jobs.find(name);
     if (job == this->_jobs.end()) {
-      spdlog::warn("couldn't found job {}", id);
+      spdlog::warn("couldn't found job {}", name);
       return httplib::StatusCode::NotFound_404;
     }
     if (!header.verify(job->second.secret, body)) {
@@ -37,7 +59,7 @@ class Webhook {
       return httplib::StatusCode::Forbidden_403;
     }
 
-    nlohmann::json data = {{"id", id},
+    nlohmann::json data = {{"id", name},
                            {"version", job->second.version},
                            {"header", header},
                            {"payload", nlohmann::json::parse(body)}};
@@ -46,10 +68,20 @@ class Webhook {
     const auto script = env.render_file(job->second.script, data);
     palm::hydrangea::v1::Task task;
     task.set_sn(camellia::uuid());
-    task.set_name(id);
+    task.set_name(name);
     task.set_summary(job->second.summary);
     task.set_version(job->second.version);
     task.set_script(script);
+
+    {
+      auto cx = this->_db->acquire();
+      pqxx::work tx(cx.get());
+      chrysanthemum::hydrangea::dao::job::create(tx, task.sn(), ip, task.name(),
+                                                 task.version(), task.summary(),
+                                                 {}, task.script());
+
+      tx.commit();
+    }
 
     auto rabbitmq = camellia::rabbitmq::Client::open(rabbitmq_config);
     if (!rabbitmq) {
@@ -78,6 +110,7 @@ class Webhook {
   std::set<std::string> _cc;
   std::set<std::string> _bcc;
   std::map<std::string, Job> _jobs;
+  std::shared_ptr<camellia::postgresql::Pool> _db;
 };
 
 class StashService final : public palm::hydrangea::v1::StashService::Service {
@@ -87,30 +120,14 @@ class StashService final : public palm::hydrangea::v1::StashService::Service {
 
 class JobService final : public palm::hydrangea::v1::JobService::Service {
  public:
+  JobService(std::shared_ptr<camellia::postgresql::Pool> db) : _db(db) {}
   grpc::Status Report(grpc::ServerContext* context,
                       const palm::hydrangea::v1::JobReportRequest* request,
                       google::protobuf::Empty* reply) override;
 
  private:
+  std::shared_ptr<camellia::postgresql::Pool> _db;
 };
 
-namespace dao {
-namespace job {
-void create(pqxx::work& tx, const std::string& sn, const std::string& ip,
-            const std::string& name,
-            const chrysanthemum::hydrangea::Webhook::Job& job,
-            const std::vector<std::string>& args = {});
-void create(pqxx::work& tx, uint32_t user, const std::string& sn,
-            const std::string& ip, const std::string& name,
-            const chrysanthemum::hydrangea::Webhook::Job& job,
-            const std::vector<std::string>& args = {});
-std::expected<void, std::string> finish(
-    pqxx::work& tx, const std::string& sn,
-    const std::chrono::time_point<std::chrono::system_clock>& launched_at,
-    const std::chrono::seconds& elapsed, int32_t status_code,
-    const std::string& stdout, const std::string& stderr);
-}  // namespace job
-
-}  // namespace dao
 }  // namespace hydrangea
 }  // namespace chrysanthemum

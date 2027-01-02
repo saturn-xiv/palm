@@ -1,4 +1,5 @@
 #include "chrysanthemum/hydrangea.hpp"
+#include "camellia/http.hpp"
 
 chrysanthemum::hydrangea::Webhook::Job::Job(const toml::table& config)
     : version(config["version"].value<std::string>().value()),
@@ -6,8 +7,10 @@ chrysanthemum::hydrangea::Webhook::Job::Job(const toml::table& config)
       secret(config["secret"].value<std::string>().value()),
       script(config["script"].value<std::string>().value()) {}
 
-chrysanthemum::hydrangea::Webhook::Webhook(const toml::table& config)
-    : _working_dir(
+chrysanthemum::hydrangea::Webhook::Webhook(
+    std::shared_ptr<camellia::postgresql::Pool> db, const toml::table& config)
+    : _db(db),
+      _working_dir(
           config["working-dir"].value<std::string>().value_or("webhooks/run")) {
   if (const toml::array* cc = config["cc"].as_array()) {
     for (const toml::node& node : *cc) {
@@ -40,18 +43,22 @@ chrysanthemum::hydrangea::Webhook::Webhook(const toml::table& config)
 }
 
 int chrysanthemum::hydrangea::Webhook::github(
-    const toml::table& rabbitmq, const std::string& id,
+    const toml::table& rabbitmq, const std::string& name,
     const httplib::Request& request) const {
+  camellia::Session ss(request);
   camellia::github::webhook::Header header(request);
   spdlog::info("receive github webhook {} {} {}", header.hook_id, header.event,
                header.delivery);
-  return this->execute(rabbitmq, id, header, request.body);
+  return this->execute(rabbitmq, ss.client_ip.value_or(""), name, header,
+                       request.body);
 }
 
 int chrysanthemum::hydrangea::Webhook::gogs(
-    const toml::table& rabbitmq, const std::string& id,
+    const toml::table& rabbitmq, const std::string& name,
     const httplib::Request& request) const {
+  camellia::Session ss(request);
   camellia::gogs::webhook::Header header(request);
   spdlog::info("receive gogs webhook {} {}", header.event, header.delivery);
-  return this->execute(rabbitmq, id, header, request.body);
+  return this->execute(rabbitmq, name, ss.client_ip.value_or(""), header,
+                       request.body);
 }
