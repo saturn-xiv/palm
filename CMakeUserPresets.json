@@ -14,6 +14,18 @@
       }
     },
     {
+      "name": "llvm-x86_64",
+      "inherits": "llvm",
+      "environment": {
+        "VCPKG_ROOT": "${sourceDir}/vcpkg"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_TARGET_TRIPLET": "x64-linux-llvm",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/llvm/x86_64.cmake"
+      }
+    },
+    {
       "name": "llvm-aarch64",
       "inherits": "llvm",
       "environment": {
@@ -23,6 +35,18 @@
         "CMAKE_BUILD_TYPE": "Release",
         "VCPKG_TARGET_TRIPLET": "arm64-linux-llvm",
         "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/llvm/aarch64.cmake"
+      }
+    },
+    {
+      "name": "llvm-riscv64",
+      "inherits": "llvm",
+      "environment": {
+        "VCPKG_ROOT": "${sourceDir}/vcpkg"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_TARGET_TRIPLET": "riscv64-linux-llvm",
+        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/llvm/riscv64.cmake"
       }
     },
     {
