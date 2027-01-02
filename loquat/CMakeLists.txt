@@ -8,7 +8,6 @@ set_target_properties(loquat PROPERTIES LINK_FLAGS_RELEASE -s)
 target_link_options(loquat PRIVATE -static-libgcc -static-libstdc++)
 
 find_package(Boost CONFIG REQUIRED COMPONENTS exception algorithm)
-find_package(unofficial-sodium CONFIG REQUIRED)
 find_package(unofficial-argon2 CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
 find_package(httplib CONFIG REQUIRED)
@@ -30,7 +29,6 @@ target_link_libraries(loquat PRIVATE bougainvillea
   argparse::argparse
   spdlog::spdlog_header_only
   Boost::exception Boost::algorithm
-  unofficial-sodium::sodium
   unofficial::argon2::libargon2
   tink::tink
 )

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <climits>
 #include <format>
 #include <random>
 #include <ranges>
@@ -29,7 +30,8 @@ std::string camellia::uuid() {
 
 std::vector<uint8_t> camellia::random::bytes(size_t len) {
   thread_local std::random_device rd;
-  thread_local std::independent_bits_engine<std::mt19937, 8, uint8_t> gen(rd());
+  thread_local std::independent_bits_engine<std::mt19937, CHAR_BIT, uint8_t>
+      gen(rd());
   std::vector<uint8_t> buf(len);
   std::ranges::generate(buf, [] { return static_cast<uint8_t>(gen()); });
   return buf;

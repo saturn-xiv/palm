@@ -9,7 +9,6 @@
 #include <grpcpp/grpcpp.h>
 #include <grpcpp/health_check_service_interface.h>
 #include <openssl/opensslv.h>
-#include <sodium.h>
 #include <spdlog/spdlog.h>
 #include <tink/config/tink_config.h>
 #include <tink/jwt/jwt_mac_config.h>
@@ -30,16 +29,10 @@ static bool init(bool debug) {
   {
     spdlog::debug("{}", OPENSSL_VERSION_TEXT);
     spdlog::debug("Tink v{}", crypto::tink::Version::kTinkVersion);
-    spdlog::debug("Libsodium v{}", SODIUM_VERSION_STRING);
     spdlog::debug(
         "Protocol Buffers v{}",
         google::protobuf::internal::VersionString(GOOGLE_PROTOBUF_VERSION));
     spdlog::debug("gRPC v{}", grpc::Version());
-  }
-  if (sodium_init() < 0) {
-    spdlog::error(
-        "the libsodium couldn't be initialized; it is not safe to use");
-    return false;
   }
   {
     const auto status = crypto::tink::TinkConfig::Register();

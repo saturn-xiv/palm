@@ -16,7 +16,6 @@
     "yaml-cpp",
     "pugixml",
     "openssl",
-    "libsodium",
     "argon2",
     "mailio",
     "cpr",
