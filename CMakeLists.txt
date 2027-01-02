@@ -5,7 +5,7 @@ project(
     palm
     VERSION 2027.1.2
     DESCRIPTION "An open-source online education solution."
-    LANGUAGES C CXX)
+    LANGUAGES C CXX ASM)
 # --------------------------------------------------------
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
