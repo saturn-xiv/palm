@@ -9,10 +9,22 @@
       "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
       "cacheVariables": {
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "VCPKG_HOST_TRIPLET": "x64-linux-release",
         "TINK_USE_INSTALLED_ABSEIL": "ON",
         "TINK_USE_INSTALLED_PROTOBUF": "ON",
         "TINK_BUILD_TESTS": "OFF",
         "TINK_BUILD_TESTONLY": "OFF"
+      }
+    },
+    {
+      "name": "llvm",
+      "hidden": true,
+      "inherits": "vcpkg",
+      "environment": {
+        "LLVM_HOME": "${sourceDir}/LLVM-23.1.8-Linux-X64"
+      },
+      "cacheVariables": {
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/triplets"
       }
     }
   ]

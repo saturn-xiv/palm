@@ -3,6 +3,7 @@
 /build/
 /.cache/
 /.m2/
+/LLVM-*/
 /include/palm/version.hpp
 
 /*.bin
