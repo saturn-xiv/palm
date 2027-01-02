@@ -2,15 +2,25 @@
   "version": 6,
   "configurePresets": [
     {
-      "name": "arch-x86_64",
-      "inherits": "vcpkg",
+      "name": "clang-x86_64",
+      "inherits": "llvm",
       "environment": {
         "VCPKG_ROOT": "${sourceDir}/vcpkg"
       },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "VCPKG_TARGET_TRIPLET": "x64-linux-release",
-        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/clang/x86_64.cmake"
+        "VCPKG_TARGET_TRIPLET": "x64-linux-clang"
+      }
+    },
+    {
+      "name": "llvm-aarch64",
+      "inherits": "llvm",
+      "environment": {
+        "VCPKG_ROOT": "${sourceDir}/vcpkg"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_TARGET_TRIPLET": "arm64-linux-llvm"
       }
     },
     {
@@ -21,8 +31,7 @@
       },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "VCPKG_TARGET_TRIPLET": "x64-linux-release",
-        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/gcc/x86_64.cmake"
+        "VCPKG_TARGET_TRIPLET": "x64-linux-release"
       }
     },
     {
@@ -33,8 +42,7 @@
       },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "VCPKG_TARGET_TRIPLET": "arm64-linux-release",
-        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/gcc/aarch64.cmake"
+        "VCPKG_TARGET_TRIPLET": "arm64-linux-release"
       }
     },
     {
@@ -45,8 +53,7 @@
       },
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release",
-        "VCPKG_TARGET_TRIPLET": "riscv64-linux-release",
-        "VCPKG_CHAINLOAD_TOOLCHAIN_FILE": "${sourceDir}/toolchains/gcc/riscv64.cmake"
+        "VCPKG_TARGET_TRIPLET": "riscv64-linux-release"
       }
     }
   ]

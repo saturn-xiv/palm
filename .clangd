@@ -1,2 +1,2 @@
 CompileFlags:
-  CompilationDatabase: build/arch-x86_64
+  CompilationDatabase: build/clang-x86_64

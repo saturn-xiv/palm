@@ -3,7 +3,7 @@ include(FetchContent)
 
 project(
     palm
-    VERSION 2026.12.29
+    VERSION 2027.1.2
     DESCRIPTION "An open-source online education solution."
     LANGUAGES C CXX)
 # --------------------------------------------------------
