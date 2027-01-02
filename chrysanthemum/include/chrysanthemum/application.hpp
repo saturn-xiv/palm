@@ -1,9 +1,6 @@
 #pragma once
 
-#include <cstdint>
-#include <string>
-
-#include <toml++/toml.hpp>
+#include <camellia/camellia.hpp>
 
 namespace chrysanthemum {
 
@@ -25,6 +22,11 @@ class Application {
                         const std::string& role) const;
   int remove_role_from_user(const toml::table& config, const std::string& user,
                             const std::string& role) const;
+
+  std::expected<std::shared_ptr<camellia::postgresql::Pool>, std::string>
+  open_postgresql(const toml::table& config) const;
+  std::expected<void, std::string> init_rabbitmq(
+      const toml::table& config) const;
 
   inline static const std::string RABBITMQ = "rabbitmq";
   inline static const std::string REDIS = "redis";

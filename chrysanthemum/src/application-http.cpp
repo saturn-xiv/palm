@@ -2,6 +2,7 @@
 #include <csignal>
 
 #include "chrysanthemum/application.hpp"
+#include "chrysanthemum/env.hpp"
 #include "chrysanthemum/hydrangea.hpp"
 
 #include <boost/exception/diagnostic_information.hpp>
@@ -15,6 +16,25 @@ static void signal_handler(int signum) {
 
 int chrysanthemum::Application::http(const toml::table& config,
                                      uint16_t port) const {
+  auto db = this->open_postgresql(config);
+  if (!db) {
+    spdlog::error("{}", db.error());
+    return EXIT_FAILURE;
+  }
+
+  auto rabbitmq = config[RABBITMQ].as_table();
+  if (rabbitmq == nullptr) {
+    spdlog::error("couldn't found {} field", RABBITMQ);
+    return EXIT_FAILURE;
+  }
+  {
+    const auto res = this->init_rabbitmq(*rabbitmq);
+    if (!res) {
+      spdlog::error("{}", res.error());
+      return EXIT_FAILURE;
+    }
+  }
+
   auto hydrangea_config = config[HYDRANGEA].as_table();
 
   if (hydrangea_config == nullptr) {
@@ -27,30 +47,7 @@ int chrysanthemum::Application::http(const toml::table& config,
     return EXIT_FAILURE;
   }
   const chrysanthemum::hydrangea::Webhook hydrangea_webhook(
-      *hydrangea_webhook_config);
-
-  auto rabbitmq = config[RABBITMQ].as_table();
-  if (rabbitmq == nullptr) {
-    spdlog::warn("couldn't found {} field", RABBITMQ);
-  } else {
-    auto client = camellia::rabbitmq::Client::open(*rabbitmq);
-    if (!client) {
-      spdlog::error("{}", client.error());
-      return EXIT_FAILURE;
-    }
-    std::vector<std::string> queues{
-        boost::typeindex::type_id_with_cvr<palm::hydrangea::v1::Task>()
-            .pretty_name(),
-        boost::typeindex::type_id_with_cvr<palm::portal::v1::EmailTask>()
-            .pretty_name()};
-    for (const auto& it : queues) {
-      const auto res = client->declare_queue(it);
-      if (!res) {
-        spdlog::error("{}", client.error());
-        return EXIT_FAILURE;
-      }
-    }
-  }
+      db.value(), *hydrangea_webhook_config);
 
   auto context = std::make_shared<chrysanthemum::Context>(config);
 
